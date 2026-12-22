@@ -1,0 +1,30 @@
+<h2>L'idée</h2>
+<p>La dérivation mesure la vitesse instantanée de variation d'une fonction : c'est la pente de la tangente au graphe. La primitive est l'opération inverse : étant donnée une fonction f, on cherche une fonction F telle que F′ = f. Toute fonction continue sur un intervalle admet des primitives, et deux primitives diffèrent d'une constante. Le lien fondamental entre les deux notions est donné par le théorème fondamental de l'analyse : si F est une primitive de f continue sur [a, b], alors l'intégrale de f de a à b vaut F(b) − F(a).</p>
+<h2>Méthode</h2>
+<p>Pour dériver, on part du taux d'accroissement : le nombre dérivé en a est la limite, quand h tend vers 0, de (f(a+h) − f(a))/h. On applique ensuite les règles de calcul : dérivée d'une somme, d'un produit par un scalaire, règle du produit (uv)′ = u′v + uv′, règle du quotient (u/v)′ = (u′v − uv′)/v², et règle de la chaîne pour les composées : (f∘g)′(x) = g′(x)·f′(g(x)). Pour trouver une primitive, on reconnaît les formes usuelles ou on utilise l'intégration par parties, ∫u v′ = uv − ∫u′v, utile quand l'une des deux fonctions se simplifie en dérivant, et le changement de variable u = g(x), qui transforme ∫f(g(x))g′(x)dx en ∫f(u)du.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Dérivées usuelles : <span class="f">(xⁿ)′ = n·xⁿ⁻¹ ; (eˣ)′ = eˣ ; (ln x)′ = 1/x ; (sin x)′ = cos x ; (cos x)′ = −sin x ; (√x)′ = 1/(2√x) ; (1/x)′ = −1/x²</span>.</li>
+<li>Règles : <span class="f">(uv)′ = u′v + uv′ ; (u/v)′ = (u′v − uv′)/v² ; (f(g(x)))′ = g′(x)·f′(g(x))</span>.</li>
+<li>Primitives usuelles : <span class="f">∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1) ; ∫eˣ dx = eˣ + C ; ∫(1/x) dx = ln|x| + C ; ∫cos x dx = sin x + C ; ∫sin x dx = −cos x + C ; ∫(1/√x) dx = 2√x + C</span>.</li>
+<li>Intégration par parties : ∫<span class="f">u v′ dx = uv − ∫ u′ v dx</span>. Changement de variable : ∫<span class="f">f(g(x)) g′(x) dx = ∫ f(u) du</span> avec <span class="f">u = g(x)</span>.</li>
+<li>Lien intégrale/primitive : ∫<span class="f">ₐᵇ f(x) dx = F(b) − F(a)</span> où <span class="f">F′ = f</span>.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Dérivons <span class="f">f(x) = (x² + 1)e⁻ˣ</span>. C'est un produit : avec <span class="f">u = x² + 1</span> et <span class="f">v = e⁻ˣ</span>, on a <span class="f">u′ = 2x</span> et <span class="f">v′ = −e⁻ˣ</span>. Donc <span class="f">f′(x) = 2x·e⁻ˣ + (x²+1)(−e⁻ˣ) = e⁻ˣ(2x − x² − 1) = −e⁻ˣ(x − 1)²</span>. On remarque que f′ s'annule en x = 1 et est toujours négative ailleurs : f est décroissante sur ℝ, avec un point d'inflexion horizontal en 1.</p>
+<p>Cherchons une primitive de <span class="f">x·eˣ</span> par parties. On pose <span class="f">u = x</span> (qui se simplifie en dérivant) et <span class="f">v′ = eˣ</span>, donc <span class="f">u′ = 1</span> et <span class="f">v = eˣ</span>. Alors ∫<span class="f">x eˣ dx = x eˣ − ∫ eˣ dx = x eˣ − eˣ + C = (x − 1)eˣ + C</span>. Vérification : la dérivée de <span class="f">(x−1)eˣ</span> vaut <span class="f">eˣ + (x−1)eˣ = x eˣ</span>, c'est correct.</p>
+<h2>Exercice</h2>
+<p>1. Dériver la fonction <span class="f">g(x) = ln(1 + x²)</span> en utilisant la règle de la chaîne.</p>
+<p>2. En déduire la valeur exacte de l'intégrale ∫<span class="f">₀¹ 2x/(1 + x²) dx</span>.</p>
+<details><summary>Correction</summary>
+<p>1. On écrit <span class="f">g = ln ∘ h</span> avec <span class="f">h(x) = 1 + x²</span>, donc <span class="f">h′(x) = 2x</span>. La règle de la chaîne donne <span class="f">g′(x) = h′(x)/h(x) = 2x/(1 + x²)</span>.</p>
+<p>2. La fonction <span class="f">x ↦ ln(1 + x²)</span> est une primitive de <span class="f">x ↦ 2x/(1 + x²)</span>. Par le théorème fondamental, ∫<span class="f">₀¹ 2x/(1 + x²) dx = [ln(1 + x²)]₀¹ = ln 2 − ln 1 = ln 2</span>. Le résultat exact est donc <span class="f">ln 2 ≈ 0,6931</span>.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Oublier le terme <span class="f">g′(x)</span> dans la dérivée d'une composée : la dérivée de <span class="f">ln(1+x²)</span> n'est pas <span class="f">1/(1+x²)</span> mais <span class="f">2x/(1+x²)</span>.</li>
+<li>Mal choisir u et v′ dans l'intégration par parties : prendre u = eˣ dans ∫x eˣ dx fait tourner en rond ; il faut dériver le polynôme.</li>
+<li>Oublier la constante C sur les primitives, ou croire que deux primitives sont égales : elles diffèrent d'une constante.</li>
+<li>Confondre dérivée et primitive : la dérivée de <span class="f">x³</span> est <span class="f">3x²</span>, la primitive de <span class="f">3x²</span> est <span class="f">x³ + C</span>.</li>
+<li>Dans le quotient, inverser le numérateur : c'est <span class="f">u′v − uv′</span> et non <span class="f">uv′ − u′v</span>.</li>
+</ul>

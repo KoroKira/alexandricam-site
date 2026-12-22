@@ -1,0 +1,29 @@
+<h2>L'idée</h2>
+<p>Une machine thermique cyclique échange de la chaleur avec deux sources, chaude à <span class="f">Tc</span> et froide à <span class="f">Tf</span>, et fournit ou reçoit du travail. Sur un cycle complet, l'énergie interne revient à sa valeur initiale : <span class="f">ΔU = 0</span>. Le rendement d'un moteur mesure la part de la chaleur reçue à la source chaude qui est convertie en travail utile. Le cycle de Carnot fixe la borne supérieure de ce rendement.</p>
+<h2>Méthode</h2>
+<p>Avec la convention des signes reçus (chaleur et travail reçus par le système positifs), le premier principe sur un cycle s'écrit <span class="f">W + Q_chaude + Q_froide = 0</span>. Le rendement moteur est <span class="f">η = |W_fourni| / Q_reçue_source_chaude</span>.</p>
+<p>Le cycle de Carnot comporte deux isothermes (aux températures <span class="f">Tc</span> et <span class="f">Tf</span>) et deux adiabatiques réversibles. Son rendement vaut <span class="f">η_C = 1 − Tf/Tc</span>, températures obligatoirement en kelvins. C'est la borne supérieure pour tout moteur fonctionnant entre ces deux sources.</p>
+<p>Pour une machine frigorifique, on définit le coefficient de performance <span class="f">COP_frigo = Q_froide/|W|</span>, avec la valeur de Carnot <span class="f">COP_Carnot_frigo = Tf/(Tc − Tf)</span>. Pour une pompe à chaleur, <span class="f">COP_pompe = COP_frigo + 1</span>. Le cycle d'Otto (moteur à essence idéalisé) a pour rendement <span class="f">η = 1 − r^(1−γ)</span>, où <span class="f">r = V_max/V_min</span> est le taux de compression volumétrique.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li><span class="f">Sur un cycle : W + Q_chaude + Q_froide = 0</span></li>
+<li><span class="f">η = |W_fourni| / Q_reçue</span></li>
+<li><span class="f">η_C = 1 − Tf/Tc</span> (kelvins)</li>
+<li><span class="f">COP_frigo = Q_froide/|W|</span>, <span class="f">COP_Carnot_frigo = Tf/(Tc − Tf)</span>, <span class="f">COP_pompe = COP_frigo + 1</span></li>
+<li><span class="f">Cycle d'Otto : η = 1 − r^(1−γ)</span></li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Un moteur de Carnot fonctionne entre <span class="f">Tc = 600 K</span> et <span class="f">Tf = 300 K</span> et reçoit <span class="f">Q_chaude = 1000 J</span> par cycle. Son rendement est <span class="f">η = 1 − 300/600 = 0,50</span>. Le travail fourni vaut <span class="f">500 J</span> et la chaleur rejetée à la source froide <span class="f">500 J</span>. Un réfrigérateur de Carnot entre <span class="f">Tf = 260 K</span> et <span class="f">Tc = 300 K</span> a pour COP <span class="f">COP = 260/(300 − 260) = 260/40 = 6,5</span>.</p>
+<p><strong>Repère numérique :</strong> pour un cycle d'Otto idéal avec un taux de compression <span class="f">r = 10</span> et <span class="f">γ = 1,4</span>, le rendement théorique vaut <span class="f">η = 1 − 10^(−0,4) ≈ 1 − 0,398 ≈ 60 %</span>. Un moteur à essence réel atteint plutôt 30 à 40 % : l'écart vient des irréversibilités (frottements, échanges thermiques à écart de température fini, combustion non instantanée, pertes par les parois). Augmenter <span class="f">r</span> améliore le rendement idéal, mais favorise l'auto-allumage du mélange, ce qui limite les moteurs à essence.</p>
+<h2>Exercice</h2>
+<p>Un moteur réel reçoit <span class="f">Q = 2000 J</span> de la source chaude, fournit <span class="f">W = 600 J</span> et fonctionne entre des sources à <span class="f">800 K</span> et <span class="f">300 K</span>. Calculer son rendement réel, la chaleur rejetée, et le rendement de Carnot entre ces mêmes sources. Ce moteur est-il possible ? Un rendement annoncé de 70 % le serait-il ?</p>
+<details><summary>Correction</summary>
+<p>Rendement réel : <span class="f">η_réel = 600/2000 = 30 %</span>. Chaleur rejetée à la source froide : <span class="f">|Q_froide| = 2000 − 600 = 1400 J</span>. Rendement de Carnot : <span class="f">η_Carnot = 1 − 300/800 = 0,625 = 62,5 %</span>. Comme <span class="f">30 % ≤ 62,5 %</span>, le moteur est possible, mais loin de l'idéal. Un rendement de 70 % dépasserait <span class="f">η_Carnot</span> : il serait impossible, interdit par le second principe.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Introduire des températures en °C dans <span class="f">η_C = 1 − Tf/Tc</span> : convertir en kelvins.</li>
+<li>Proposer un rendement supérieur à <span class="f">η_Carnot</span> ou supérieur à 1.</li>
+<li>Confondre COP (qui peut dépasser 1) et rendement (toujours ≤ 1 pour un moteur).</li>
+<li>Se tromper sur les signes de <span class="f">W</span> et des <span class="f">Q</span> dans le bilan <span class="f">W + Q_chaude + Q_froide = 0</span>.</li>
+</ul>

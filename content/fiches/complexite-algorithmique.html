@@ -1,0 +1,30 @@
+<h2>L'idée</h2>
+<p>La complexité algorithmique mesure les ressources consommées par un algorithme — essentiellement le temps d'exécution et l'espace mémoire — en fonction de la taille <span class="f">n</span> des données traitées. On ne mesure pas des secondes : on compte des opérations élémentaires (comparaisons, affectations, calculs) et on s'intéresse au comportement lorsque <span class="f">n</span> devient très grand, c'est-à-dire à la croissance asymptotique. L'objectif est de comparer des algorithmes indépendamment de la machine, du langage ou de l'implémentation, et de prédire si un programme restera utilisable quand les données passeront de mille à un milliard d'éléments.</p>
+<h2>Méthode</h2>
+<p>Pour analyser un algorithme, on compte d'abord les opérations dominantes : celles qui s'exécutent le plus souvent. On élimine ensuite les constantes multiplicatives et les termes de degré inférieur, car ils deviennent négligeables devant le terme dominant quand <span class="f">n → ∞</span>. Il faut aussi distinguer trois situations : le meilleur cas, le cas moyen et le pire cas, car un même algorithme peut être rapide sur certaines données et catastrophique sur d'autres. Enfin, pour les algorithmes récursifs, on établit une relation de récurrence sur le temps <span class="f">T(n)</span>, que l'on résout à la main ou à l'aide du Master theorem.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Notations : <span class="f">f(n) = O(g(n))</span> signifie que <span class="f">f</span> est majorée à une constante près par <span class="f">g</span> ; <span class="f">f(n) = Ω(g(n))</span> signifie qu'elle est minorée ; <span class="f">f(n) = Θ(g(n))</span> signifie les deux à la fois, donc un encadrement exact à constantes près.</li>
+<li>Complexités usuelles croissantes : <span class="f">O(1)</span>, <span class="f">O(log n)</span>, <span class="f">O(n)</span>, <span class="f">O(n log n)</span>, <span class="f">O(n²)</span>, <span class="f">O(n³)</span>, <span class="f">O(2ⁿ)</span>.</li>
+<li>Récurrence générale : <span class="f">T(n) = a·T(n/b) + f(n)</span> avec <span class="f">a ≥ 1</span>, <span class="f">b > 1</span>. Master theorem : si <span class="f">f(n) = O(n^(log_b a − ε))</span>, alors <span class="f">T(n) = Θ(n^(log_b a))</span> ; si <span class="f">f(n) = Θ(n^(log_b a))</span>, alors <span class="f">T(n) = Θ(n^(log_b a) · log n)</span> ; si <span class="f">f(n) = Ω(n^(log_b a + ε))</span> avec condition de régularité, alors <span class="f">T(n) = Θ(f(n))</span>.</li>
+<li>Complexité spatiale : on applique le même raisonnement à la mémoire auxiliaire occupée.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Recherche dichotomique dans un tableau trié de <span class="f">1 000 000</span> éléments. À chaque étape, on compare l'élément recherché à l'élément central et l'on ne conserve que la moitié restante : la taille du problème est divisée par deux à chaque itération. Le nombre maximal de comparaisons est donc <span class="f">⌈log₂ 1 000 000⌉ = 20</span>, car <span class="f">2¹⁹ = 524 288 &lt; 1 000 000 ≤ 2²⁰ = 1 048 576</span>. La complexité est <span class="f">O(log n)</span>. En recherche linéaire, le pire cas exige <span class="f">1 000 000</span> comparaisons, soit <span class="f">O(n)</span> : la différence est spectaculaire. Pour le tri par fusion, la récurrence <span class="f">T(n) = 2T(n/2) + O(n)</span> tombe dans le deuxième cas du Master theorem avec <span class="f">log₂ 2 = 1</span>, d'où <span class="f">T(n) = Θ(n log n)</span>, contre <span class="f">Θ(n²)</span> pour le tri par insertion dans le pire cas.</p>
+<h2>Exercice</h2>
+<p>On considère une double boucle qui parcourt toutes les paires d'indices <span class="f">i &lt; j</span> :</p>
+<pre><code>for i in range(n):
+    for j in range(i + 1, n):
+        traiter(i, j)</code></pre>
+<p>Pour <span class="f">n = 1000</span>, combien d'itérations la boucle interne exécute-t-elle au total, et quelle est la complexité asymptotique de l'algorithme ?</p>
+<details><summary>Correction</summary>
+<p>Pour chaque <span class="f">i</span>, la boucle interne tourne <span class="f">n − 1 − i</span> fois. Le total vaut <span class="f">Σ (n − 1 − i) = (n−1) + (n−2) + … + 1 + 0 = n(n−1)/2</span>. Avec <span class="f">n = 1000</span> : <span class="f">1000 × 999 / 2 = 499 500</span> itérations. La complexité est <span class="f">Θ(n²)</span> : on garde le terme dominant <span class="f">n²/2</span> et l'on ignore la constante <span class="f">1/2</span> et le terme <span class="f">−n/2</span>.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre <span class="f">O</span> et <span class="f">Θ</span> : dire « cet algorithme est en O(n²) » ne dit pas qu'il est exactement quadratique, seulement qu'il ne dépasse pas cette croissance.</li>
+<li>Compter toutes les opérations une à une au lieu de ne retenir que le terme dominant.</li>
+<li>Oublier d'analyser le pire cas, pourtant déterminant pour garantir des performances.</li>
+<li>Croire qu'un algorithme en <span class="f">O(n log n)</span> est « linéaire » : ce n'est vrai que si l'on néglige le facteur logarithmique, ce qui est abusif pour de grands <span class="f">n</span>.</li>
+<li>Négliger la complexité spatiale : un algorithme rapide mais gourmand en mémoire peut être inutilisable.</li>
+</ul>
