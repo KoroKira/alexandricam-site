@@ -6,6 +6,7 @@ const path = require('path');
 const outils = require('./outils.js');
 const dem = require('./demineur.js');
 const rec = require('./recettes.js');
+const fav = require('./favoris.js');
 
 const proche = (a, b, tol = 1e-9) =>
   assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${a} ≠ ${b}`);
@@ -73,8 +74,9 @@ g2[0][0].drapeau = true;
 assert.strictEqual(dem.revelerCascade(g2, 0, 0), 0);   /* drapeau protège */
 console.log('cascade 5×5 (1 mine) : 24 cases ouvertes, victoire détectée ✓');
 
-/* Recettes : 8 recettes, prix cohérents, JSON identique à la copie embarquée. */
-assert.strictEqual(rec.RECETTES.length, 8);
+/* Recettes : 16 recettes, prix cohérents, JSON identique à la copie embarquée. */
+assert.strictEqual(rec.RECETTES.length, 16);
+assert.strictEqual(new Set(rec.RECETTES.map(r => r.id)).size, 16);
 for (const r of rec.RECETTES) proche(rec.prixRecette(r), r.prixParPortion, 1e-9);
 const json = JSON.parse(fs.readFileSync(path.join(__dirname, 'recettes-data.json'), 'utf8'));
 assert.deepStrictEqual(json, rec.RECETTES);
@@ -84,6 +86,104 @@ rec.ajouterAuPanier(panier, rec.RECETTES[5], 1);   /* gratin : pâtes cumulées 
 const pates = panier.find(a => a.nom === 'Pâtes');
 assert.strictEqual(pates.quantite, 300);
 proche(rec.totalPanier(panier), 2 * 1.06 + 1.64, 1e-9);
-console.log(`recettes : 8 recettes, panier test = ${rec.totalPanier(panier).toFixed(2)} €, pâtes cumulées 300 g ✓`);
+console.log(`recettes : 16 recettes, panier test = ${rec.totalPanier(panier).toFixed(2)} €, pâtes cumulées 300 g ✓`);
+
+/* Statistiques : série classique 2 4 4 4 5 5 7 9 (vérifiée à la main).
+   Moyenne 40/8 = 5 ; médiane (4+5)/2 = 4,5 ; écarts carrés : 9+1+1+1+0+0+4+16
+   = 32, variance population 32/8 = 4, écart-type 2, échantillon 32/7.
+   Quartiles type 7 : Q1 position 1,75 -> 4 ; Q3 position 5,25 -> 5,5. */
+const st = outils.statistiques([2, 4, 4, 4, 5, 5, 7, 9]);
+proche(st.moyenne, 5); proche(st.mediane, 4.5);
+proche(st.variance, 4); proche(st.ecartType, 2);
+proche(st.varianceEchantillon, 32 / 7, 1e-12);
+proche(st.q1, 4); proche(st.q3, 5.5); proche(st.ecartInterquartile, 1.5);
+proche(st.min, 2); proche(st.max, 9); proche(st.etendue, 7);
+const st5 = outils.statistiques([5, 1, 4, 2, 3]);   /* non triée */
+proche(st5.moyenne, 3); proche(st5.mediane, 3);
+proche(st5.q1, 2); proche(st5.q3, 4); proche(st5.variance, 2);
+proche(st5.varianceEchantillon, 2.5);
+assert.strictEqual(outils.statistiques([7]).varianceEchantillon, null);
+assert.deepStrictEqual(outils.parseSerie('1,5 ; 2,5\n3,5'), [1.5, 2.5, 3.5]);
+assert.deepStrictEqual(outils.parseSerie('1, 2, 3'), [1, 2, 3]);
+assert.throws(() => outils.parseSerie('1 deux 3'), RangeError);
+assert.throws(() => outils.statistiques([]), RangeError);
+console.log('statistiques 2 4 4 4 5 5 7 9 : moyenne 5, médiane 4,5, σ 2, Q1 4, Q3 5,5 ✓');
+
+/* Second degré : x²-5x+6 (Δ=1, racines 2 et 3, sommet 2,5 / -0,25),
+   x²+1 (Δ=-4, racines ±i), 2x²+4x+2 (Δ=0, racine double -1),
+   -x²+4 (racines -2 et 2, maximum 4). */
+const q1 = outils.secondDegre(1, -5, 6);
+proche(q1.discriminant, 1); assert.strictEqual(q1.nature, 'deux-racines-reelles');
+proche(q1.racines[0].re, 2); proche(q1.racines[1].re, 3);
+proche(q1.alpha, 2.5); proche(q1.beta, -0.25);
+assert.strictEqual(q1.extremum.nature, 'minimum');
+proche(q1.sommeRacines, 5); proche(q1.produitRacines, 6);
+const q2 = outils.secondDegre(1, 0, 1);
+proche(q2.discriminant, -4); assert.strictEqual(q2.nature, 'complexes-conjuguees');
+proche(q2.racines[0].re, 0); proche(q2.racines[0].im, 1); proche(q2.racines[1].im, -1);
+proche(q2.beta, 1);
+const q3 = outils.secondDegre(2, 4, 2);
+proche(q3.discriminant, 0); assert.strictEqual(q3.nature, 'racine-double');
+proche(q3.racines[0].re, -1); proche(q3.beta, 0);
+const q4 = outils.secondDegre(-1, 0, 4);
+proche(q4.racines[0].re, -2); proche(q4.racines[1].re, 2);
+assert.strictEqual(q4.extremum.nature, 'maximum'); proche(q4.beta, 4);
+assert.throws(() => outils.secondDegre(0, 1, 1), RangeError);
+console.log('second degré : x²-5x+6 -> 2 et 3 ; x²+1 -> ±i ; 2x²+4x+2 -> -1 double ✓');
+
+/* Torseurs, vérifiés à la main.
+   F1 = (0,10,0) en (1,0,0) : M_O = (1,0,0)∧F1 = (0,0,10).
+   F2 = (5,0,0) en (0,2,0) : M_O = (0,2,0)∧F2 = (0,0,-10).
+   R = (5,10,0), M_O = 0, glisseur. Transport en B=(1,1,0) :
+   M_B = (O-B)∧R = (-1,-1,0)∧(5,10,0) = (0,0,-10+5) = (0,0,-5). */
+const t1 = outils.torseur(
+  [{ point: [1, 0, 0], force: [0, 10, 0] }, { point: [0, 2, 0], force: [5, 0, 0] }],
+  [0, 0, 0], [1, 1, 0]);
+assert.deepStrictEqual(t1.resultante, [5, 10, 0]);
+assert.deepStrictEqual(t1.moment, [0, 0, 0]);
+assert.deepStrictEqual(t1.momentTransporte, [0, 0, -5]);
+proche(t1.invariant, 0); assert.strictEqual(t1.type, 'glisseur');
+proche(t1.normeResultante, Math.sqrt(125), 1e-12);
+/* Couple pur : (0,10,0) en (1,0,0) et (0,-10,0) en (-1,0,0) donnent
+   chacun (0,0,10) ; R = 0, M = (0,0,20), identique après transport. */
+const t2 = outils.torseur(
+  [{ point: [1, 0, 0], force: [0, 10, 0] }, { point: [-1, 0, 0], force: [0, -10, 0] }],
+  [0, 0, 0], [3, -2, 5]);
+assert.deepStrictEqual(t2.resultante, [0, 0, 0]);
+assert.deepStrictEqual(t2.moment, [0, 0, 20]);
+assert.deepStrictEqual(t2.momentTransporte, [0, 0, 20]);
+assert.strictEqual(t2.type, 'couple');
+/* Force unique (0,0,10) en (1,0,0) : M_O = (1,0,0)∧(0,0,10) = (0,-10,0),
+   invariant nul ; transport direct par transporterMoment en (1,0,0) -> 0. */
+const t3 = outils.torseur([{ point: [1, 0, 0], force: [0, 0, 10] }]);
+assert.deepStrictEqual(t3.moment, [0, -10, 0]);
+assert.deepStrictEqual(
+  outils.transporterMoment(t3.moment, [0, 0, 0], [1, 0, 0], t3.resultante), [0, 0, 0]);
+assert.deepStrictEqual(outils.parseForces('1 0 0 0 10 0\n0 2 0 5 0 0'),
+  [{ point: [1, 0, 0], force: [0, 10, 0] }, { point: [0, 2, 0], force: [5, 0, 0] }]);
+assert.throws(() => outils.parseForces('1 0 0 0 10'), RangeError);
+assert.throws(() => outils.torseur([]), RangeError);
+console.log('torseurs : R=(5,10,0), M_O=0, M_B=(0,0,-5) ; couple pur M=(0,0,20) ✓');
+
+/* Favoris : bascule, persistance simulée, slug depuis href. */
+let listeFav = fav.basculerFavori([], 'torseurs');
+assert.ok(fav.estFavori(listeFav, 'torseurs'));
+listeFav = fav.basculerFavori(listeFav, 'torseurs');
+assert.ok(!fav.estFavori(listeFav, 'torseurs'));
+const fauxStockage = { _v: null,
+  getItem() { return this._v; }, setItem(k, v) { this._v = v; } };
+fav.ecrireFavoris(fauxStockage, ['torseurs', 'ondes']);
+assert.deepStrictEqual(fav.lireFavoris(fauxStockage), ['torseurs', 'ondes']);
+assert.deepStrictEqual(fav.lireFavoris({ getItem: () => 'pas du json' }), []);
+assert.strictEqual(fav.slugDepuisHref('../fiches/torseurs.html'), 'torseurs');
+assert.strictEqual(fav.slugDepuisHref('fiches/ondes.html'), 'ondes');
+assert.strictEqual(fav.slugDepuisHref('outils.html'), null);
+console.log('favoris : bascule, localStorage simulé, slugs ✓');
+
+/* Polish : print.css présent et bien scopé impression. */
+const printCss = fs.readFileSync(path.join(__dirname, 'print.css'), 'utf8');
+assert.ok(printCss.includes('@media print') && printCss.includes('.pub'));
+console.log('print.css : @media print présent ✓');
+
 
 console.log('TOUS LES TESTS PASSENT');

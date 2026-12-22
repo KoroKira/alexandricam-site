@@ -1,0 +1,32 @@
+<!-- AlexandrIcam — fragment tetris. À inclure avec tetris.js (defer).
+     CSS à ajouter dans style.css (voir rapport du lot jeux) :
+     .tet-zone, #tet-canvas, #tet-suivante, .tet-boutons, .jeu-bar -->
+<section class="outil" id="tet-section" aria-labelledby="tet-titre">
+  <h2 id="tet-titre">Tetris</h2>
+  <p>Empile les pièces, complète des lignes. Au clavier : flèches gauche/droite pour déplacer, bas pour descendre plus vite, haut pour tourner, espace pour la chute, P pour la pause. Le clavier agit quand le plateau a le focus (clique dessus). Sur tactile, les boutons sous le plateau font la même chose.</p>
+  <div class="jeu-bar">
+    <button type="button" class="action" id="tet-nouvelle">Jouer</button>
+    <button type="button" class="secondaire" id="tet-pause" aria-pressed="false">Pause</button>
+    <span id="tet-score" role="status">Score : 0</span>
+    <span id="tet-niveau" role="status">Niveau : 1</span>
+    <span id="tet-lignes" role="status">Lignes : 0</span>
+  </div>
+  <div class="tet-zone">
+    <canvas id="tet-canvas" width="300" height="600" tabindex="0"
+      aria-label="Plateau de Tetris, 10 colonnes et 20 lignes. Clique puis utilise les flèches."></canvas>
+    <div>
+      <p class="small muted" id="tet-suivante-label">Pièce suivante</p>
+      <canvas id="tet-suivante" width="96" height="96" role="img"
+        aria-labelledby="tet-suivante-label"></canvas>
+    </div>
+  </div>
+  <div class="tet-boutons" role="group" aria-label="Commandes tactiles">
+    <button type="button" id="tet-gauche" aria-label="Déplacer à gauche">←</button>
+    <button type="button" id="tet-tourner" aria-label="Tourner la pièce">Tourner</button>
+    <button type="button" id="tet-droite" aria-label="Déplacer à droite">→</button>
+    <button type="button" id="tet-bas" aria-label="Descendre d'une case">↓</button>
+    <button type="button" id="tet-chute" aria-label="Chute immédiate">Chute</button>
+  </div>
+  <p class="small muted">Barème : 100, 300, 500 ou 800 points par ligne complétée selon le nombre d'un coup, multiplié par le niveau. La vitesse augmente toutes les 10 lignes.</p>
+  <p class="resultat" id="tet-message" role="status" aria-live="polite">Appuie sur Jouer pour commencer.</p>
+</section>
