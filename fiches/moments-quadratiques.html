@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moments quadratiques de section · AlexandrIcam</title>
+<meta name="description" content="Définition, formules des sections usuelles, théorème de Huygens et rayon de giration.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Mécanique">Mécanique</a> · Niveau A2 · 4 min de lecture</p>
+<h1>Moments quadratiques de section</h1>
+<p class="baseline">Définition, formules des sections usuelles, théorème de Huygens et rayon de giration.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Le moment quadratique d'une section <span class="f">I = ∫ y² dS</span> mesure la répartition de la matière par rapport à un axe : plus la matière est éloignée de l'axe, plus <span class="f">I</span> est grand et plus la section résiste à la flexion ou au flambement. L'unité SI est le <span class="f">m⁴</span>, souvent exprimé en <span class="f">cm⁴</span>.</p>
+<h2>Méthode</h2>
+<p>On choisit l'axe utile, on applique la formule de la forme simple, ou le théorème de Huygens pour décaler un axe passant par le centre de gravité. Pour une section composée, on additionne (ou soustrait) les moments quadratiques des formes élémentaires.</p>
+<p>Pour une section composée (profilé en I, tube, assemblage de rectangles), la méthode est toujours la même : découper la section en formes simples, calculer le moment quadratique de chacune par rapport à l'axe visé en appliquant le théorème de Huygens si son centre de gravité n'est pas sur l'axe, puis additionner, en soustrayant les évidements. Il faut d'abord connaître la position du centre de gravité de l'ensemble, car les formules de flexion supposent l'axe neutre passant par ce centre.</p>
+<p>Deux notions complètent le tableau. Le <strong>produit d'inertie</strong> <span class="f">I_xy = ∫ x·y dS</span> mesure le défaut de symétrie de la section par rapport aux axes choisis ; il est nul si l'un des axes est un axe de symétrie. Les <strong>axes principaux</strong> sont les axes, passant par le centre de gravité, pour lesquels le produit d'inertie s'annule : c'est par rapport à eux que la flexion simple s'écrit sans couplage. Le rayon de giration <span class="f">i = √(I/S)</span> sert notamment en flambement, où l'élancement d'une pièce vaut <span class="f">λ = L/i</span>.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Définition : <span class="f">I = ∫ y² dS</span>, unité <span class="f">m⁴</span>.</li>
+<li>Rectangle (axe horizontal par le centre, h vertical) : <span class="f">I = b·h³/12</span>.</li>
+<li>Cercle plein : <span class="f">I = π·d⁴/64</span>.</li>
+<li>Triangle (axe par le centre de gravité, parallèle à la base) : <span class="f">I = b·h³/36</span>.</li>
+<li>Théorème de Huygens : <span class="f">I = I_G + S·d²</span>.</li>
+<li>Rayon de giration : <span class="f">i = √(I/S)</span> ; moment polaire : <span class="f">J = Ix + Iy</span>.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Rectangle <span class="f">b = 60 mm</span>, <span class="f">h = 120 mm</span>.</p>
+<ul>
+<li><span class="f">I = 0,060×0,120³/12 = 8,64×10⁻⁶ m⁴ = 864 cm⁴</span>.</li>
+<li><span class="f">S = 0,060×0,120 = 7,2×10⁻³ m²</span> ; <span class="f">i = √(I/S) = √(8,64×10⁻⁶/7,2×10⁻³) = 34,6 mm = h/√12</span>.</li>
+<li>Axe parallèle décalé de <span class="f">d = 50 mm</span> : <span class="f">I = 8,64×10⁻⁶ + 7,2×10⁻³×0,050² = 8,64×10⁻⁶ + 1,80×10⁻⁵ = 2,66×10⁻⁵ m⁴</span>.</li>
+</ul>
+<p><strong>Lecture du résultat :</strong> dans le calcul avec axe décalé, le terme de Huygens <span class="f">S·d² = 1,80×10⁻⁵ m⁴</span> représente plus des deux tiers du total <span class="f">2,66×10⁻⁵ m⁴</span>. C'est exactement le principe des profilés en I : éloigner la matière de l'axe neutre augmente fortement <span class="f">I</span> sans ajouter beaucoup de matière. Attention toutefois : ce <span class="f">I</span> décalé ne doit pas être injecté tel quel dans la formule de flexion <span class="f">σ = Mf·y/I</span>, qui suppose l'axe neutre central.</p>
+<h2>Exercice</h2>
+<p>Cercle plein de diamètre <span class="f">d = 40 mm</span>. Calculer <span class="f">I</span>, le moment polaire <span class="f">J</span> et le rayon de giration <span class="f">i</span>.</p>
+<details><summary>Correction</summary>
+<p><span class="f">I = π·d⁴/64 = π×(0,040)⁴/64 ≈ 1,26×10⁻⁷ m⁴ = 12,6 cm⁴</span>. <span class="f">J = Ix + Iy = 2I ≈ 2,51×10⁻⁷ m⁴</span>. <span class="f">S = π·d²/4 ≈ 1,257×10⁻³ m²</span>, d'où <span class="f">i = √(I/S) = d/4 = 10 mm</span>.</p>
+</details>
+<p>En pratique, les catalogues de profilés donnent directement <span class="f">I</span>, <span class="f">W</span> et <span class="f">i</span> pour chaque profilé normalisé : le calcul à la main sert surtout à vérifier un ordre de grandeur ou à traiter une section non standard.</p>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre moment quadratique de section (<span class="f">m⁴</span>) et moment d'inertie de masse (<span class="f">kg·m²</span>).</li>
+<li>Appliquer Huygens depuis un axe qui n'est pas un axe central de gravité.</li>
+<li>Inverser <span class="f">b</span> et <span class="f">h</span> dans <span class="f">b·h³/12</span>.</li>
+<li>Se tromper en conversion : <span class="f">1 m⁴ = 10⁸ cm⁴</span>.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="torseurs.html">← Les torseurs en mécanique du solide</a><span class="meta">Fiche précédente</span></li><li><a href="rdm-flexion.html">RDM : flexion des poutres →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

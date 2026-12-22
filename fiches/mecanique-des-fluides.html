@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mécanique des fluides · AlexandrIcam</title>
+<meta name="description" content="Hydrostatique, poussée d&#x27;Archimède, continuité, Bernoulli, Torricelli et nombre de Reynolds.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Physique">Physique</a> · Niveau A2 · 6 min de lecture</p>
+<h1>Mécanique des fluides</h1>
+<p class="baseline">Hydrostatique, poussée d&#x27;Archimède, continuité, Bernoulli, Torricelli et nombre de Reynolds.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>La mécanique des fluides étudie les liquides et les gaz au repos ou en écoulement. À l'échelle macroscopique, on décrit un fluide par sa masse volumique <span class="f">ρ</span> et la pression <span class="f">p</span> qu'il exerce sur les parois. En hydrostatique, la pression augmente avec la profondeur selon <span class="f">p = p₀ + ρgh</span>, et un corps immergé subit la poussée d'Archimède égale au poids du fluide déplacé. En écoulement, le débit volumique se conserve le long d'une conduite : <span class="f">S₁v₁ = S₂v₂</span>. Pour un fluide parfait (incompressible, non visqueux) en régime permanent, le théorème de Bernoulli exprime la conservation de l'énergie le long d'une ligne de courant : <span class="f">p + ½ρv² + ρgz = constante</span>. La viscosité introduit des pertes de charge : le nombre de Reynolds <span class="f">Re = ρvD/η</span> distingue le régime laminaire du régime turbulent, et la loi de Poiseuille décrit l'écoulement laminaire dans un capillaire.</p>
+<h2>Méthode</h2>
+<p>Commencez par choisir le système et le niveau de modélisation : fluide réel ou parfait, écoulement permanent ou non. En hydrostatique, appliquez la loi fondamentale en deux points de même fluide au repos, en écrivant <span class="f">p₂ − p₁ = ρg(z₁ − z₂)</span>. Pour la poussée d'Archimède, calculez le volume immergé et appliquez <span class="f">Π = ρ_fluide V_immergé g</span>. En écoulement, vérifiez d'abord la conservation du débit <span class="f">Qv = Sv</span>, puis appliquez Bernoulli entre deux points d'une même ligne de courant en précisant les hypothèses (fluide parfait, permanent, incompressible). La vidange d'un réservoir troué se traite par Bernoulli entre la surface libre et l'orifice, ce qui donne la loi de Torricelli <span class="f">v = √(2gh)</span>. Le nombre de Reynolds <span class="f">Re = ρvD/η</span> indique le régime dans une conduite : laminaire si <span class="f">Re ≲ 2000</span>, turbulent au-delà d'environ 4000, avec une zone de transition entre les deux.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Masse volumique : <span class="f">ρ = m/V</span> (en kg/m³) ; pression : <span class="f">p = F/S</span> (en Pa)</li>
+<li>Hydrostatique : <span class="f">p = p₀ + ρgh</span></li>
+<li>Poussée d'Archimède : <span class="f">Π = ρ_fluide V_immergé g</span>, verticale ascendante</li>
+<li>Débit et continuité : <span class="f">Qv = Sv</span>, donc <span class="f">S₁v₁ = S₂v₂</span></li>
+<li>Bernoulli (fluide parfait, permanent) : <span class="f">p + ½ρv² + ρgz = constante</span></li>
+<li>Torricelli : <span class="f">v = √(2gh)</span></li>
+<li>Nombre de Reynolds : <span class="f">Re = ρvD/η</span> ; laminaire si <span class="f">Re ≲ 2000</span>, turbulent si <span class="f">Re ≳ 4000</span> (conduite)</li>
+<li>Loi de Poiseuille (écoulement laminaire en capillaire) : <span class="f">Qv = πR⁴ Δp/(8ηL)</span></li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Un réservoir ouvert est percé d'un petit orifice situé à une hauteur <span class="f">h = 1,25 m</span> sous la surface libre. Avec <span class="f">g = 9,81 m/s²</span>, la loi de Torricelli donne la vitesse de sortie : <span class="f">v = √(2gh) = √(2 × 9,81 × 1,25) = √24,525 ≈ 4,95 m/s</span>. Ce résultat s'obtient en appliquant Bernoulli entre la surface libre (pression atmosphérique, vitesse négligeable) et l'orifice (pression atmosphérique également), les deux points étant à la pression <span class="f">p₀</span> : <span class="f">p₀ + ρgh = p₀ + ½ρv²</span>, d'où <span class="f">v² = 2gh</span>.</p>
+<h2>Exercice</h2>
+<p>Calculer la pression à <span class="f">10 m</span> de profondeur dans l'eau douce (<span class="f">ρ = 1000 kg/m³</span>, <span class="f">g = 9,81 m/s²</span>) : d'abord la surpression <span class="f">ρgh</span> en pascals puis en bars, ensuite la pression totale en tenant compte de la pression atmosphérique <span class="f">p₀ = 101 325 Pa</span>, exprimée en pascals puis en bars (<span class="f">1 bar = 10⁵ Pa</span>).</p>
+<details><summary>Correction</summary>
+<p>Surpression : <span class="f">ρgh = 1000 × 9,81 × 10 = 98 100 Pa = 0,981 bar</span>. Pression totale : <span class="f">p = p₀ + ρgh = 101 325 + 98 100 = 199 425 Pa ≈ 1,99 × 10⁵ Pa</span>, soit <span class="f">199 425 / 10⁵ ≈ 1,99 bar</span> (environ 2,0 bar).</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Dans <span class="f">p = p₀ + ρgh</span>, oublier la pression atmosphérique <span class="f">p₀</span> quand on demande la pression absolue, ou la compter deux fois.</li>
+<li>Confondre pression et force : la pression est une force par unité de surface ; une même pression sur une grande surface exerce une grande force.</li>
+<li>Appliquer Bernoulli entre deux points qui ne sont pas sur la même ligne de courant, ou sans vérifier que le fluide est parfait et l'écoulement permanent.</li>
+<li>Dans la continuité <span class="f">S₁v₁ = S₂v₂</span>, inverser les sections : la vitesse augmente là où la section diminue.</li>
+<li>Confondre masse volumique du fluide déplacé (Archimède) et masse volumique du corps immergé : la poussée ne dépend que du fluide.</li>
+<li>Oublier que la loi de Poiseuille ne vaut qu'en régime laminaire, où <span class="f">Re</span> est faible.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="magnetisme.html">← Magnétisme</a><span class="meta">Fiche précédente</span></li><li><a href="ondes.html">Ondes →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

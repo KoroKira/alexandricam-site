@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optique géométrique · AlexandrIcam</title>
+<meta name="description" content="Réflexion, réfraction et lentilles minces : conjugaison algébrique, grandissement et construction graphique.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Physique">Physique</a> · Niveau A1 · 6 min de lecture</p>
+<h1>Optique géométrique</h1>
+<p class="baseline">Réflexion, réfraction et lentilles minces : conjugaison algébrique, grandissement et construction graphique.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>L'optique géométrique décrit la propagation de la lumière par des rayons, valable lorsque les obstacles sont grands devant la longueur d'onde. Deux phénomènes fondamentaux : la réflexion (le rayon rebondit) et la réfraction (le rayon change de direction en changeant de milieu). Les lentilles minces, par réfraction, forment des images d'objets, caractérisées par leur position et leur taille via des relations algébriques simples.</p>
+<h2>Méthode</h2>
+<p><strong>Lois de Snell-Descartes</strong> : à la réflexion, l'angle d'incidence égale l'angle de réflexion (i = r). À la réfraction entre deux milieux d'indices n₁ et n₂, la loi est n₁ sin i₁ = n₂ sin i₂. Si n₂ &gt; n₁, le rayon se rapproche de la normale ; s'il passe d'un milieu plus réfringent vers un milieu moins réfringent (n₁ &gt; n₂), il existe un <strong>angle limite</strong> i<sub>lim</sub> = arcsin(n₂/n₁) au-delà duquel il y a réflexion totale. <strong>Lentilles minces</strong> : on utilise les conventions algébriques : l'axe orienté dans le sens de la lumière, origine au centre optique O ; OA, OA′, OF′ = f′ sont des mesures algébriques (négatives si à gauche de O pour un objet réel). Une lentille convergente a f′ &gt; 0, une divergente f′ &lt; 0. La <strong>relation de conjugaison</strong> : 1/OA′ − 1/OA = 1/f′. Le <strong>grandissement</strong> γ = OA′/OA donne le rapport des tailles (γ &lt; 0 : image renversée). La <strong>vergence</strong> C = 1/f′ s'exprime en dioptries (δ) avec f′ en mètres. L'œil et l'appareil photo fonctionnent comme une lentille convergente (cristallin/objectif) formant une image réelle sur la rétine/le capteur.</p>
+<p><strong>Construction graphique</strong> : trois rayons suffisent pour placer l'image. Un rayon parallèle à l'axe ressort en passant par le foyer image F′ ; un rayon passant par le centre optique O n'est pas dévié ; un rayon passant par le foyer objet F ressort parallèle à l'axe. L'intersection de deux de ces rayons donne le point image B′, et le calcul par la relation de conjugaison doit confirmer la position lue sur le schéma. Si les rayons émergents divergent, leurs prolongements se croisent du côté de l'objet : l'image est alors virtuelle (cas typique d'une lentille divergente ou d'une loupe), avec OA′ &lt; 0.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Réflexion : i = r ; Réfraction : <span class="f">n₁ sin i₁ = n₂ sin i₂</span></li>
+<li>Angle limite : <span class="f">sin i_lim = n₂/n₁</span> (si n₁ &gt; n₂)</li>
+<li>Conjugaison : <span class="f">1/OA′ − 1/OA = 1/f′</span></li>
+<li>Grandissement : <span class="f">γ = OA′/OA = A′B′/AB</span> (rapport algébrique des tailles)</li>
+<li>Vergence : <span class="f">C = 1/f′</span> en dioptries (m⁻¹)</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Lentille convergente de focale f′ = +10 cm, objet réel placé en OA = −30 cm. La conjugaison donne 1/OA′ = 1/f′ + 1/OA = 1/10 + 1/(−30) = 3/30 − 1/30 = 2/30 = 1/15, donc <span class="f">OA′ = +15 cm</span> : l'image est réelle (à droite de la lentille), située à 15 cm. Le grandissement vaut γ = OA′/OA = 15/(−30) = <span class="f">−0,5</span> : l'image est réelle, renversée, et deux fois plus petite que l'objet.</p>
+<h2>Exercice</h2>
+<p>Une lentille convergente a pour focale f′ = +20 cm. Un objet réel est placé en OA = −40 cm. Déterminer la position OA′ de l'image et le grandissement γ.</p>
+<details><summary>Correction</summary>
+<p>1/OA′ = 1/f′ + 1/OA = 1/20 + 1/(−40) = 2/40 − 1/40 = 1/40, donc <span class="f">OA′ = +40 cm</span> : image réelle à 40 cm à droite de la lentille. Grandissement : γ = OA′/OA = 40/(−40) = <span class="f">−1</span> : image réelle, renversée, de même taille que l'objet (cas particulier où l'objet est au double de la focale, 2f′ = 40 cm).</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Oublier le signe algébrique de OA (négatif pour un objet réel) dans la relation de conjugaison, ce qui inverse le signe de f′.</li>
+<li>Écrire 1/OA′ + 1/OA = 1/f′ au lieu de 1/OA′ − 1/OA = 1/f′.</li>
+<li>Confondre vergence et focale : C = 1/f′, avec f′ en mètres pour obtenir des dioptries.</li>
+<li>Oublier que γ &lt; 0 signifie image renversée, et que |γ| &gt; 1 signifie image agrandie.</li>
+<li>Appliquer la loi de Snell-Descartes avec les angles mesurés par rapport à la surface et non à la normale.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="ondes.html">← Ondes</a><span class="meta">Fiche précédente</span></li><li><a href="electrocinetique.html">Électrocinétique →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

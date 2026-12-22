@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lois de Kirchhoff et réseaux résistifs · AlexandrIcam</title>
+<meta name="description" content="Lois des nœuds et des mailles, diviseurs de tension et de courant, Thévenin, Norton et bilan de puissance.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Électricité">Électricité</a> · Niveau A1 · 5 min de lecture</p>
+<h1>Lois de Kirchhoff et réseaux résistifs</h1>
+<p class="baseline">Lois des nœuds et des mailles, diviseurs de tension et de courant, Thévenin, Norton et bilan de puissance.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Un réseau électrique se décrit par trois notions de topologie. Un <strong>nœud</strong> est un point de jonction d'au moins trois branches. Une <strong>branche</strong> est un tronçon entre deux nœuds, parcouru par un seul courant. Une <strong>maille</strong> est un chemin fermé formé de branches. Les lois de Kirchhoff traduisent deux principes de conservation : la charge ne s'accumule pas dans un nœud, et l'énergie le long d'une maille fermée est nulle.</p>
+<h2>Méthode</h2>
+<p>On oriente arbitrairement les courants et les tensions, puis on applique les deux lois avec une convention de signe fixe. Convention récepteur : dans un dipôle récepteur, courant et tension sont de sens opposés sur le schéma ; convention générateur : ils sont de même sens. Pour résoudre un réseau : compter les inconnues, écrire une loi des nœuds par nœud indépendant, compléter par des lois des mailles, résoudre le système linéaire, puis vérifier par le bilan de puissance.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Loi des nœuds : <span class="f">Σ I_entrants − Σ I_sortants = 0</span> (somme algébrique nulle).</li>
+<li>Loi des mailles : <span class="f">Σ U = 0</span> le long de toute maille fermée, signes selon le sens de parcours.</li>
+<li>Résistances en série : <span class="f">R_éq = R₁ + R₂ + …</span></li>
+<li>Résistances en parallèle : <span class="f">1/R_éq = 1/R₁ + 1/R₂ + …</span> ; pour deux résistances <span class="f">R_éq = R₁·R₂/(R₁+R₂)</span>.</li>
+<li>Diviseur de tension (série) : <span class="f">V₂ = V·R₂/(R₁+R₂)</span>.</li>
+<li>Diviseur de courant (parallèle) : <span class="f">I₁ = I·R₂/(R₁+R₂)</span>.</li>
+<li>Théorème de Thévenin : tout réseau linéaire vu de deux bornes équivaut à une source <span class="f">E_th</span> en série avec <span class="f">R_th</span> ; théorème de Norton : source de courant <span class="f">I_N = E_th/R_th</span> en parallèle avec <span class="f">R_th</span>.</li>
+<li>Bilan de puissance : <span class="f">Σ P_fournie = Σ P_reçue</span>, avec <span class="f">P = U·I = R·I² = U²/R</span>.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Source de <span class="f">12 V</span>, <span class="f">R₁ = 100 Ω</span> en série avec le parallèle de <span class="f">R₂ = R₃ = 200 Ω</span>.</p>
+<ol>
+<li>Parallèle : <span class="f">R₂₃ = (200×200)/(200+200) = 100 Ω</span>.</li>
+<li>Total : <span class="f">R_tot = 100 + 100 = 200 Ω</span>.</li>
+<li>Courant principal : <span class="f">I = 12/200 = 0,060 A = 60 mA</span>.</li>
+<li>Tension aux bornes du parallèle : <span class="f">U₂₃ = 60 mA × 100 Ω = 6 V</span> (et <span class="f">U₁ = 60 mA × 100 Ω = 6 V</span>, cohérence maille : <span class="f">6 + 6 = 12 V</span>).</li>
+<li>Courants de branche : <span class="f">I₂ = I₃ = 6/200 = 30 mA</span>. Loi des nœuds : <span class="f">30 + 30 = 60 mA</span>. ✓</li>
+<li>Puissance fournie : <span class="f">P = 12 × 0,060 = 0,72 W</span>. Dissipée : <span class="f">R₁ : 0,0036×100 = 0,36 W</span> ; <span class="f">R₂ : 0,0009×200 = 0,18 W</span> ; <span class="f">R₃ : 0,18 W</span>. Total <span class="f">0,36 + 0,18 + 0,18 = 0,72 W</span>. ✓</li>
+</ol>
+<h2>Exercice</h2>
+<p>Un diviseur de tension est alimenté sous <span class="f">9 V</span> avec <span class="f">R₁ = 1 kΩ</span> en haut et <span class="f">R₂ = 2 kΩ</span> en bas, la sortie étant prise aux bornes de <span class="f">R₂</span>. Calculer le courant et la tension de sortie. Puis on branche une charge de <span class="f">2 kΩ</span> en parallèle sur <span class="f">R₂</span> : calculer la nouvelle tension de sortie et expliquer l'effet de charge.</p>
+<details><summary>Correction</summary>
+<p>Sans charge : <span class="f">I = 9/(1000+2000) = 3 mA</span> ; <span class="f">V_sortie = 3 mA × 2 kΩ = 6 V</span> (diviseur : <span class="f">9×2/(1+2) = 6 V</span>).</p>
+<p>Avec charge : <span class="f">R_éq,bas = (2 kΩ × 2 kΩ)/(4 kΩ) = 1 kΩ</span> ; total <span class="f">1 kΩ + 1 kΩ = 2 kΩ</span> ; <span class="f">I = 9/2000 = 4,5 mA</span> ; <span class="f">V_sortie = 4,5 mA × 1 kΩ = 4,5 V</span>. La charge « tire » du courant, la résistance équivalente du bas diminue, donc la tension de sortie chute : c'est l'effet de charge, inévitable dès qu'un récepteur prélève du courant.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Changer de signe en cours de maille : fixer le sens de parcours une fois pour toutes et s'y tenir.</li>
+<li>Appliquer le diviseur de tension à des résistances qui ne sont pas strictement en série (courants différents).</li>
+<li>Oublier l'effet d'une charge branchée sur un diviseur de tension.</li>
+<li>Confondre série et parallèle pour les conductances : en parallèle, ce sont les conductances <span class="f">G = 1/R</span> qui s'ajoutent.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="amplificateur-operationnel.html">← Amplificateur opérationnel</a><span class="meta">Fiche précédente</span></li><li><a href="regime-sinusoidal-impedances.html">Régime sinusoïdal et impédances complexes →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

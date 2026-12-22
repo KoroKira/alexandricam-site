@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espaces vectoriels · AlexandrIcam</title>
+<meta name="description" content="Familles libres, bases, dimension, noyau, image et théorème du rang, testés sur des exemples en ℝ² et ℝ³.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Maths">Maths</a> · Niveau A2 · 7 min de lecture</p>
+<h1>Espaces vectoriels</h1>
+<p class="baseline">Familles libres, bases, dimension, noyau, image et théorème du rang, testés sur des exemples en ℝ² et ℝ³.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Un espace vectoriel est un ensemble E muni de deux lois : une addition interne et une multiplication par un scalaire (les scalaires forment un corps K, souvent ℝ ou ℂ), satisfaisant huit axiomes (commutativité, associativité, élément neutre 0, opposé, distributivités, etc.). Les exemples fondamentaux sont ℝⁿ, l'ensemble des fonctions de ℝ dans ℝ, ou des polynômes. Toute l'algèbre linéaire consiste à comprendre la structure de ces espaces : combien de vecteurs « indépendants » faut-il pour tout engendrer ? C'est la notion de base, et le nombre de ces vecteurs est la dimension.</p>
+<h2>Méthode</h2>
+<p>Pour montrer qu'une partie F de E est un sous-espace vectoriel, on vérifie que F est non vide et stable par combinaison linéaire : pour tous u, v ∈ F et tous scalaires λ, μ, on a λu + μv ∈ F. Une famille (v₁,…,vₚ) est libre si la seule combinaison linéaire nulle est la combinaison triviale : λ₁v₁ + … + λₚvₚ = 0 ⇒ λ₁ = … = λₚ = 0. Elle est liée sinon. Elle est génératrice de E si tout vecteur de E s'écrit comme combinaison linéaire des vᵢ. Une base est une famille à la fois libre et génératrice. En dimension finie, toutes les bases ont le même cardinal, appelé dimension de E. Les coordonnées d'un vecteur dans une base (e₁,…,eₙ) sont les uniques scalaires xᵢ tels que v = x₁e₁ + … + xₙeₙ. Une application linéaire f : E → F conserve les combinaisons linéaires : f(λu + μv) = λf(u) + μf(v). Son noyau Ker f = {x ∈ E : f(x) = 0} est un sous-espace de E, son image Im f = {f(x) : x ∈ E} un sous-espace de F, et le théorème du rang affirme dim E = dim Ker f + dim Im f.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Sous-espace : F ≠ ∅ et ∀(u,v)∈F², ∀(λ,μ)∈K², <span class="f">λu + μv ∈ F</span>.</li>
+<li>Famille libre : <span class="f">Σ λᵢvᵢ = 0 ⇒ ∀i, λᵢ = 0</span> ; liée sinon.</li>
+<li>Base de E : libre + génératrice ; coordonnées uniques.</li>
+<li>Application linéaire : <span class="f">f(λu + μv) = λf(u) + μf(v)</span>.</li>
+<li>Théorème du rang : <span class="f">dim E = dim Ker f + dim Im f</span>.</li>
+<li>En dimension n, une famille de n vecteurs est une base si et seulement si elle est libre (ou génératrice), et on teste la liberté par un déterminant non nul.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Montrons que les vecteurs e₁ = (1,1,0), e₂ = (0,1,1), e₃ = (1,0,1) forment une base de ℝ³. Comme il y a 3 vecteurs en dimension 3, il suffit de montrer qu'ils sont libres. On écrit λ₁e₁ + λ₂e₂ + λ₃e₃ = 0, ce qui donne le système : λ₁ + λ₃ = 0 ; λ₁ + λ₂ = 0 ; λ₂ + λ₃ = 0. La matrice des vecteurs en colonnes a pour déterminant <span class="f">det = 1×(1×1 − 1×0) − 1×(0×1 − 1×1) + 0 = 1 + 1 = 2 ≠ 0</span>. Le système admet donc seulement la solution triviale λ₁ = λ₂ = λ₃ = 0 : la famille est libre, c'est donc une base de ℝ³. Les coordonnées de v = (x,y,z) dans cette base s'obtiennent en résolvant le système correspondant.</p>
+<h2>Exercice</h2>
+<p>Dans ℝ², on considère u = (1,2), v = (2,4) et w = (1,0). Quelles familles extraites de {u, v, w} sont libres ? Lesquelles sont des bases de ℝ² ?</p>
+<details><summary>Correction</summary>
+<p>On remarque que v = 2u, donc {u, v} est liée (2u − v = 0 avec des coefficients non tous nuls). Toute famille contenant u et v est donc liée, en particulier {u, v, w}. Les singletons {u}, {v}, {w} sont libres (vecteurs non nuls). Pour {u, w} : le déterminant <span class="f">det [[1, 1], [2, 0]] = 1×0 − 1×2 = −2 ≠ 0</span>, donc {u, w} est libre ; deux vecteurs libres de ℝ² forment une base. De même {v, w} : <span class="f">det [[2, 1], [4, 0]] = −4 ≠ 0</span>, c'est une base. Conclusion : familles libres : {u}, {v}, {w}, {u, w}, {v, w} ; bases de ℝ² : {u, w} et {v, w} ; {u, v}, {u, v, w} sont liées.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre « famille liée » et « vecteur nul » : une famille peut être liée sans contenir le vecteur nul (exemple u et 2u).</li>
+<li>Oublier qu'en dimension n, n vecteurs libres forment une base : inutile de vérifier la génération.</li>
+<li>Penser que « génératrice » implique « libre » : une famille génératrice peut être liée (elle contient alors une base extraite).</li>
+<li>Dans le théorème du rang, oublier que dim E est la dimension de l'espace de départ, pas celle d'arrivée.</li>
+<li>Erreur de signe dans le calcul d'un déterminant 3×3.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="developpements-limites.html">← Développements limités</a><span class="meta">Fiche précédente</span></li><li><a href="integrales-doubles.html">Intégrales doubles →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

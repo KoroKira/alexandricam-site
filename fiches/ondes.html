@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondes · AlexandrIcam</title>
+<meta name="description" content="Onde progressive, longueur d&#x27;onde, interférences, modes d&#x27;une corde et effet Doppler.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Physique">Physique</a> · Niveau A1 · 6 min de lecture</p>
+<h1>Ondes</h1>
+<p class="baseline">Onde progressive, longueur d&#x27;onde, interférences, modes d&#x27;une corde et effet Doppler.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Une onde est la propagation d'une perturbation sans transport de matière : l'énergie se déplace, les particules du milieu oscillent autour de leur position d'équilibre. Une onde progressive périodique se décrit par une fonction du type <span class="f">y(x,t) = A cos(ωt − kx + φ)</span>, où l'amplitude <span class="f">A</span>, la pulsation <span class="f">ω = 2πf = 2π/T</span> et le nombre d'onde <span class="f">k = 2π/λ</span> caractérisent l'onde. La célérité <span class="f">c</span> relie espace et temps : <span class="f">λ = c/f</span>. Lorsque deux ondes cohérentes se rencontrent, elles interfèrent : selon leur différence de marche, l'amplitude résultante est renforcée (interférences constructives) ou annulée (interférences destructives), ce qui produit les figures d'interférence. Lorsqu'une onde se réfléchit sur une extrémité fixe, l'onde incidente et l'onde réfléchie se superposent pour former une onde stationnaire, dont les ventres et nœuds sont fixes : c'est le principe des modes propres d'une corde ou d'un tuyau sonore.</p>
+<h2>Méthode</h2>
+<p>Pour caractériser une onde, identifiez d'abord <span class="f">A</span>, <span class="f">f</span> (ou <span class="f">T</span>), <span class="f">λ</span> et <span class="f">c</span>, en vérifiant la cohérence <span class="f">c = λf</span>. Le nombre d'onde s'obtient par <span class="f">k = 2π/λ</span> et la pulsation par <span class="f">ω = 2πf</span>. Pour les interférences de deux sources identiques séparées de <span class="f">d</span>, la différence de marche en un point <span class="f">M</span> vaut <span class="f">δ = S₂M − S₁M</span> ; les interférences sont constructives si <span class="f">δ = mλ</span> et destructives si <span class="f">δ = (m + ½)λ</span>. Pour une corde fixée aux deux extrémités de longueur <span class="f">L</span>, les modes propres vérifient <span class="f">L = n λₙ/2</span>, donc <span class="f">fₙ = n c/(2L)</span> : la fondamentale correspond à <span class="f">n = 1</span>.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Onde progressive : <span class="f">y(x,t) = A cos(ωt − kx + φ)</span></li>
+<li>Période et fréquence : <span class="f">T = 1/f</span>, pulsation <span class="f">ω = 2π/T = 2πf</span></li>
+<li>Longueur d'onde : <span class="f">λ = c/f</span>, nombre d'onde <span class="f">k = 2π/λ</span></li>
+<li>Célérités usuelles : corde <span class="f">c = √(F/μ)</span> (F tension, μ masse linéique), son dans l'air ≈ 340 m/s, lumière <span class="f">c ≈ 3,00 × 10⁸ m/s</span></li>
+<li>Interférences : constructives si <span class="f">δ = mλ</span>, destructives si <span class="f">δ = (m + ½)λ</span></li>
+<li>Corde fixée aux deux bouts : <span class="f">fₙ = n c/(2L)</span>, <span class="f">n = 1, 2, 3, …</span></li>
+<li>Effet Doppler (source mobile, observateur fixe) : <span class="f">f′ = f c/(c − v)</span> si la source s'approche, <span class="f">f′ = f c/(c + v)</span> si elle s'éloigne</li>
+<li>Intensité : <span class="f">I = P/S</span>, niveau sonore <span class="f">L = 10 log(I/I₀)</span> en dB avec <span class="f">I₀ = 10⁻¹² W/m²</span></li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Un diapason émet un la de fréquence <span class="f">f = 440 Hz</span> dans l'air, où la célérité du son vaut <span class="f">c = 340 m/s</span>. La longueur d'onde vaut <span class="f">λ = c/f = 340/440 ≈ 0,773 m</span>, soit environ 77,3 cm. La période vaut <span class="f">T = 1/f = 1/440 ≈ 2,27 × 10⁻³ s = 2,27 ms</span>. On vérifie la cohérence : <span class="f">λf = 0,773 × 440 ≈ 340 m/s = c</span>. Le nombre d'onde vaut <span class="f">k = 2π/λ ≈ 6,28/0,773 ≈ 8,13 rad/m</span>.</p>
+<h2>Exercice</h2>
+<p>Une corde de longueur <span class="f">L = 0,65 m</span>, fixée à ses deux extrémités, a une célérité d'onde <span class="f">c = 260 m/s</span>. Calculer la fréquence du mode fondamental (<span class="f">n = 1</span>) et celle de l'harmonique de rang 3 (<span class="f">n = 3</span>). Combien de ventres présente la corde dans le mode <span class="f">n = 3</span> ?</p>
+<details><summary>Correction</summary>
+<p>Les fréquences propres d'une corde fixée aux deux bouts sont <span class="f">fₙ = n c/(2L)</span>. Le mode fondamental : <span class="f">f₁ = 1 × 260/(2 × 0,65) = 260/1,3 = 200 Hz</span>. L'harmonique de rang 3 : <span class="f">f₃ = 3 × 200 = 600 Hz</span>. Dans le mode <span class="f">n</span>, la corde présente <span class="f">n</span> ventres ; pour <span class="f">n = 3</span>, il y a donc <span class="f">3 ventres</span> (et 4 nœuds, extrémités comprises).</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre période <span class="f">T</span> et fréquence <span class="f">f</span> : <span class="f">T = 1/f</span>, pas l'inverse dans les calculs numériques.</li>
+<li>Dans <span class="f">y(x,t) = A cos(ωt − kx + φ)</span>, oublier que <span class="f">ω</span> et <span class="f">k</span> sont liés par la célérité : <span class="f">ω/k = c</span>.</li>
+<li>Pour les ondes stationnaires, écrire <span class="f">L = nλ</span> au lieu de <span class="f">L = nλ/2</span> : une demi-longueur d'onde occupe chaque fuseau entre deux nœuds.</li>
+<li>Dans l'effet Doppler, inverser les signes : la fréquence reçue augmente quand la source s'approche.</li>
+<li>Confondre intensité (puissance par unité de surface, en W/m²) et niveau sonore (en dB, échelle logarithmique).</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="mecanique-des-fluides.html">← Mécanique des fluides</a><span class="meta">Fiche précédente</span></li><li><a href="optique-geometrique.html">Optique géométrique →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frottements de Coulomb : adhérence et glissement · AlexandrIcam</title>
+<meta name="description" content="Loi de Coulomb, angle de frottement, auto-blocage et distance de freinage.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Mécanique">Mécanique</a> · Niveau A1 · 4 min de lecture</p>
+<h1>Frottements de Coulomb : adhérence et glissement</h1>
+<p class="baseline">Loi de Coulomb, angle de frottement, auto-blocage et distance de freinage.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Lorsqu'un solide est en contact avec un support, la réaction du support se décompose en une composante normale <span class="f">N</span> et une composante tangentielle <span class="f">T</span> (ou <span class="f">f</span>), appelée force de frottement. La loi de Coulomb distingue deux régimes : l'adhérence (pas de glissement) et le glissement.</p>
+<h2>Méthode</h2>
+<ul>
+<li>Isoler le solide, projeter le poids pour obtenir <span class="f">N</span> à l'équilibre perpendiculairement au support.</li>
+<li>En adhérence, <span class="f">T</span> s'ajuste à la valeur juste nécessaire : comparer la composante motrice au seuil <span class="f">μs·N</span>.</li>
+<li>En glissement, <span class="f">T = μk·N</span>, dirigée à l'opposé du mouvement relatif.</li>
+<li>Utiliser l'angle de frottement <span class="f">φ</span> avec <span class="f">tanφ = μs</span> pour tester l'auto-blocage sur un plan incliné.</li>
+</ul>
+<p>Quelques ordres de grandeur de coefficients de frottement statique, à titre indicatif car ils dépendent fortement de l'état des surfaces : acier sur acier sec, environ <span class="f">0,3</span> à <span class="f">0,5</span> ; acier lubrifié, environ <span class="f">0,05</span> à <span class="f">0,1</span> ; pneumatique sur route sèche, environ <span class="f">0,7</span> à <span class="f">1,0</span> ; glace sur glace, environ <span class="f">0,05</span> à <span class="f">0,1</span>. On retient que lubrifier divise le frottement par un facteur de l'ordre de 5 à 10, ce qui explique son rôle dans toutes les liaisons mécaniques.</p>
+<p>En glissement, la force de frottement dissipe de l'énergie mécanique sous forme de chaleur : sur une distance <span class="f">d</span>, le travail dissipé vaut <span class="f">T·d = μk·N·d</span>. C'est ce mécanisme qui arrête un véhicule en freinage bloqué : avec <span class="f">μk = 0,7</span> et une vitesse initiale de <span class="f">50 km/h ≈ 13,9 m/s</span>, la distance de freinage vaut <span class="f">v²/(2·μk·g) = 13,9²/(2×0,7×9,81) ≈ 14 m</span>, hors temps de réaction du conducteur.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Adhérence : <span class="f">|T| ≤ μs·N</span> (<span class="f">T</span> ne vaut pas toujours <span class="f">μs·N</span>).</li>
+<li>Glissement : <span class="f">T = μk·N</span>, opposée au mouvement ; en général <span class="f">μk ≤ μs</span>.</li>
+<li>Angle de frottement : <span class="f">tanφ = μs</span> ; cône de frottement de demi-angle <span class="f">φ</span> autour de la normale.</li>
+<li>Auto-blocage sur plan incliné d'angle <span class="f">α</span> : <span class="f">α ≤ φ</span>.</li>
+<li>À première approximation, le frottement ne dépend pas de l'aire de contact ; le frottement de roulement, bien plus faible, intervient pour les roues.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Bloc de <span class="f">m = 10 kg</span> sur un plan incliné à <span class="f">15°</span>, <span class="f">μs = 0,40</span>, <span class="f">g = 9,81 m/s²</span>. Normale : <span class="f">N = m·g·cos15° = 10·9,81·0,966 ≈ 94,7 N</span>. Composante motrice du poids : <span class="f">T = m·g·sin15° = 10·9,81·0,259 ≈ 25,4 N</span>. Seuil d'adhérence : <span class="f">T_max = μs·N = 0,40·94,7 ≈ 37,9 N</span>. Comme <span class="f">25,4 ≤ 37,9</span>, le bloc reste en adhérence. Angle critique : <span class="f">φ = arctan(0,40) ≈ 21,8°</span>, supérieur à <span class="f">15°</span>, ce qui confirme l'immobilité.</p>
+<p><strong>Lecture du résultat :</strong> la force de frottement réelle vaut <span class="f">25,4 N</span>, et non <span class="f">37,9 N</span> : en adhérence, elle s'ajuste exactement à ce qu'exige l'équilibre. Si l'on inclinait progressivement le plan, <span class="f">T</span> croîtrait jusqu'à atteindre le seuil <span class="f">μs·N</span> à <span class="f">21,8°</span>, puis le bloc se mettrait à glisser, avec un frottement alors fixé par <span class="f">μk</span>, légèrement plus faible : le bloc accélérerait donc dès le départ du glissement.</p>
+<h2>Exercice</h2>
+<p>Un bloc de <span class="f">m = 20 kg</span> repose sur un sol horizontal (<span class="f">μs = 0,30</span>, <span class="f">μk = 0,25</span>). Quelle force horizontale minimale faut-il pour le mettre en mouvement ? Une fois en mouvement avec une poussée de <span class="f">F = 80 N</span>, quelle est son accélération ?</p>
+<details><summary>Correction</summary>
+<p>Démarrage : <span class="f">F_min = μs·m·g = 0,30·20·9,81 ≈ 58,9 N</span>. En glissement : <span class="f">T = μk·m·g = 0,25·20·9,81 ≈ 49,1 N</span>. Le PFD donne <span class="f">m·a = F − T</span>, donc <span class="f">a = (80 − 49,1)/20 = 30,9/20 ≈ 1,55 m/s²</span>.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Écrire <span class="f">T = μ·N</span> en adhérence sans vérifier l'inégalité ; ce n'est vrai qu'au seuil du glissement.</li>
+<li>Se tromper sur le sens de <span class="f">T</span> : opposée au glissement (ou au glissement imminent), pas toujours opposée à la poussée.</li>
+<li>Utiliser <span class="f">μk</span> pour calculer le démarrage.</li>
+<li>Croire que doubler l'aire de contact double le frottement.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="dynamique-du-point.html">← Dynamique du point matériel</a><span class="meta">Fiche précédente</span></li><li><a href="torseurs.html">Les torseurs en mécanique du solide →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
