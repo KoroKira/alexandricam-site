@@ -1,0 +1,79 @@
+/* AlexandrIcam — impression des fiches.
+   À charger sur toutes les pages avec media="print" (voir note
+   d'intégration) ou à coller en fin de style.css : tout est déjà
+   dans @media print, donc aucun effet à l'écran.
+   Objectif : une fiche propre sur papier, noir sur blanc même en
+   mode sombre, formules et correction d'exercice visibles. */
+
+@page {
+  margin: 16mm 14mm 18mm;
+}
+
+@media print {
+  /* Noir sur blanc, y compris si le visiteur est en mode sombre. */
+  :root {
+    --paper: #fff; --paper2: #fff; --ink: #000; --muted: #333;
+    --line: #999; --brick: #000; --brick-dark: #000; --ok: #000;
+    --field: #fff; --code: #fff;
+  }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .wrap { max-width: none; padding: 0; }
+
+  /* Ce qui ne sert pas sur papier : navigation, pub, recherche,
+     filtres, boutons (dont l'étoile favoris), pied de page,
+     bloc « Continuer » après la fiche. */
+  header.site, footer.site, .pub, .searchbox, .filters,
+  button, .fav-btn, input, select, textarea,
+  article.fiche ~ h2, article.fiche ~ ul.rows {
+    display: none !important;
+  }
+
+  a { color: #000; text-decoration: none; }
+  /* Les liens externes montrent leur adresse ; les liens internes
+     (catalogue, matière…) restent nus pour ne pas polluer la fiche. */
+  article.fiche a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt; word-break: break-all;
+  }
+
+  h1 { font-size: 18pt; margin: 0 0 6pt; }
+  h2 { font-size: 13pt; margin: 16pt 0 6pt; border-bottom: 1pt solid #000; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }
+  .baseline { color: #000; }
+  .muted, .small { color: #333; }
+
+  article.fiche { font-size: 11pt; line-height: 1.55; }
+  /* Formules : plus de fond grisé, juste l'italique serif. */
+  .f { background: none; padding: 0; }
+  article.fiche pre {
+    background: none; border: 0.5pt solid #999;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  table { font-size: 10pt; }
+  th { color: #000; }
+  th, td { border-bottom: 0.5pt solid #999; }
+  article.fiche table { display: table; overflow: visible; }
+  .outil, details { background: none; border: 0.5pt solid #999; }
+  .resultat { background: none; border-left: 2pt solid #000; }
+  .badge { border-color: #000; color: #000; }
+
+  /* Correction de l'exercice : visible sur papier même si le
+     <details> est fermé à l'écran. ::details-content couvre
+     Chrome/Edge récents ; le repli couvre les autres moteurs.
+     Ceinture et bretelles : le snippet beforeprint de la note
+     d'intégration ouvre les <details> avant impression. */
+  details::details-content { content-visibility: visible; }
+  details:not([open]) > *:not(summary) { display: block; }
+  summary { list-style: none; }
+
+  /* Sauts de page propres : pas de titre orphelin en bas de page,
+     pas de tableau, d'encadré ou de correction coupés en deux. */
+  h1, h2, h3, summary { break-after: avoid; }
+  table, details, pre, .outil, .resultat, li { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+
+  /* Liste de courses imprimable : cases à cocher conservées,
+     articles cochés toujours barrés. */
+  #courses-liste input[type="checkbox"] { display: inline-block !important; }
+  .courses-coche { color: #666; }
+}

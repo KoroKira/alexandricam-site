@@ -165,6 +165,189 @@ function rendement(opts) {
   throw new RangeError('Type de rendement inconnu : ' + opts.type);
 }
 
+
+/* ---------- Statistiques d'une série ---------- */
+/** Découpe un texte collé en nombres. Séparateurs : espace, point-virgule,
+ *  tabulation, retour à la ligne. La virgule est le séparateur décimal
+ *  (« 1,5 ; 2,5 ») ; une virgule en fin de nombre (« 1, 2, 3 ») est tolérée,
+ *  ainsi qu'une liste sans espaces (« 1,2,3 » vaut 1, 2, 3). */
+function parseSerie(texte) {
+  if (typeof texte !== 'string') throw new RangeError('Série invalide.');
+  var valeurs = [];
+  texte.replace(/[;\t\n\r]+/g, ' ').split(/\s+/).forEach(function (jeton) {
+    if (!jeton) return;
+    jeton = jeton.replace(/,+$/, '');
+    if (!jeton) return;
+    var morceaux = (jeton.match(/,/g) || []).length > 1
+      ? jeton.split(',') : [jeton];
+    morceaux.forEach(function (m) {
+      var v = Number(m.replace(',', '.'));
+      if (m === '' || !isFinite(v)) {
+        throw new RangeError('Valeur illisible dans la série : « ' + m + ' »');
+      }
+      valeurs.push(v);
+    });
+  });
+  if (!valeurs.length) throw new RangeError('Colle au moins un nombre.');
+  return valeurs;
+}
+/* Quantile par interpolation linéaire (type 7, défaut de NumPy/Excel) :
+   position h = (n-1)·p dans la série triée. */
+function quantileTriee(triee, p) {
+  var h = (triee.length - 1) * p;
+  var bas = Math.floor(h), haut = Math.ceil(h);
+  return triee[bas] + (triee[haut] - triee[bas]) * (h - bas);
+}
+/** Statistiques descriptives. variance/ecartType : population (÷ n) ;
+ *  varianceEchantillon/ecartTypeEchantillon : ÷ (n-1), null si n < 2. */
+function statistiques(valeurs) {
+  if (!Array.isArray(valeurs) || !valeurs.length) {
+    throw new RangeError('Colle au moins un nombre.');
+  }
+  valeurs.forEach(function (v) {
+    if (typeof v !== 'number' || !isFinite(v)) {
+      throw new RangeError('La série ne doit contenir que des nombres finis.');
+    }
+  });
+  var triee = valeurs.slice().sort(function (a, b) { return a - b; });
+  var n = triee.length;
+  var somme = triee.reduce(function (s, v) { return s + v; }, 0);
+  var moyenne = somme / n;
+  var carres = triee.reduce(function (s, v) {
+    return s + (v - moyenne) * (v - moyenne);
+  }, 0);
+  var q1 = quantileTriee(triee, 0.25), q3 = quantileTriee(triee, 0.75);
+  return {
+    n: n, somme: somme, moyenne: moyenne,
+    mediane: quantileTriee(triee, 0.5),
+    min: triee[0], max: triee[n - 1], etendue: triee[n - 1] - triee[0],
+    q1: q1, q3: q3, ecartInterquartile: q3 - q1,
+    variance: carres / n, ecartType: Math.sqrt(carres / n),
+    varianceEchantillon: n > 1 ? carres / (n - 1) : null,
+    ecartTypeEchantillon: n > 1 ? Math.sqrt(carres / (n - 1)) : null
+  };
+}
+
+/* ---------- Équation du second degré ---------- */
+/** a·x² + b·x + c = 0, a ≠ 0. Racines {re, im} triées (réelles croissantes,
+ *  complexes : partie imaginaire positive d'abord). Forme canonique
+ *  a(x-alpha)² + beta ; extremum en (alpha, beta). */
+function secondDegre(a, b, c) {
+  [a, b, c].forEach(function (v) {
+    if (typeof v !== 'number' || !isFinite(v)) {
+      throw new RangeError('a, b et c doivent être des nombres finis.');
+    }
+  });
+  if (a === 0) {
+    throw new RangeError('a doit être non nul (sinon ce n’est plus du second degré).');
+  }
+  var delta = b * b - 4 * a * c;
+  var alpha = -b / (2 * a);
+  var beta = c - b * b / (4 * a);            /* = -delta / (4a) */
+  var racines, nature, signe;
+  var sens = a > 0 ? 'positif' : 'négatif';
+  if (delta > 0) {
+    /* Forme stable : évite la perte de précision quand |b| ≈ racine(delta). */
+    var q = -0.5 * (b + (b >= 0 ? 1 : -1) * Math.sqrt(delta));
+    var r1 = q / a, r2 = q !== 0 ? c / q : 0;
+    racines = [{ re: Math.min(r1, r2), im: 0 }, { re: Math.max(r1, r2), im: 0 }];
+    nature = 'deux-racines-reelles';
+    signe = 'Signe de a (' + sens + ') à l’extérieur des racines, signe contraire entre les racines.';
+  } else if (delta === 0) {
+    racines = [{ re: alpha, im: 0 }];
+    nature = 'racine-double';
+    signe = 'Toujours du signe de a (' + sens + '), nul en la racine double.';
+  } else {
+    var im = Math.sqrt(-delta) / (2 * Math.abs(a));
+    racines = [{ re: alpha, im: im }, { re: alpha, im: -im }];
+    nature = 'complexes-conjuguees';
+    signe = 'Toujours du signe de a (' + sens + '), jamais nul.';
+  }
+  return {
+    a: a, b: b, c: c, discriminant: delta, nature: nature, racines: racines,
+    alpha: alpha, beta: beta,
+    extremum: { x: alpha, y: beta, nature: a > 0 ? 'minimum' : 'maximum' },
+    sommeRacines: -b / a, produitRacines: c / a, signe: signe
+  };
+}
+
+/* ---------- Torseurs ---------- */
+function vecteur3(nom, v) {
+  if (!Array.isArray(v) || v.length !== 3 ||
+      v.some(function (x) { return typeof x !== 'number' || !isFinite(x); })) {
+    throw new RangeError(nom + ' doit être un vecteur de 3 nombres finis.');
+  }
+  return v;
+}
+function produitVectoriel(u, v) {
+  return [u[1] * v[2] - u[2] * v[1],
+          u[2] * v[0] - u[0] * v[2],
+          u[0] * v[1] - u[1] * v[0]];
+}
+function norme(v) { return Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
+/** Transport du moment : M_B = M_A + (A - B) ∧ R.
+ *  Attention au sens : c'est (A - B), pas (B - A). */
+function transporterMoment(momentA, pointA, pointB, resultante) {
+  vecteur3('Le moment', momentA); vecteur3('Le point A', pointA);
+  vecteur3('Le point B', pointB); vecteur3('La résultante', resultante);
+  var ba = [pointA[0] - pointB[0], pointA[1] - pointB[1], pointA[2] - pointB[2]];
+  var t = produitVectoriel(ba, resultante);
+  return [momentA[0] + t[0], momentA[1] + t[1], momentA[2] + t[2]];
+}
+/** forces : [{point:[x,y,z] (m), force:[Fx,Fy,Fz] (N)}].
+ *  point : point de réduction O (défaut origine) ; pointTransport : B
+ *  optionnel, le moment y est aussi calculé. invariant = R · M_O,
+ *  identique en tout point. type : 'nul' | 'couple' (R = 0, M ≠ 0) |
+ *  'glisseur' (R ≠ 0 et invariant nul) | 'quelconque'. */
+function torseur(forces, point, pointTransport) {
+  if (!Array.isArray(forces) || !forces.length) {
+    throw new RangeError('Donne au moins une force.');
+  }
+  var O = point === undefined ? [0, 0, 0] : vecteur3('Le point de réduction', point);
+  var R = [0, 0, 0], M = [0, 0, 0];
+  forces.forEach(function (f, i) {
+    if (!f) throw new RangeError('Force n°' + (i + 1) + ' invalide.');
+    var P = vecteur3('Le point d’application n°' + (i + 1), f.point);
+    var F = vecteur3('La force n°' + (i + 1), f.force);
+    R = [R[0] + F[0], R[1] + F[1], R[2] + F[2]];
+    var m = produitVectoriel([P[0] - O[0], P[1] - O[1], P[2] - O[2]], F);
+    M = [M[0] + m[0], M[1] + m[1], M[2] + m[2]];
+  });
+  var invariant = R[0] * M[0] + R[1] * M[1] + R[2] * M[2];
+  var nR = norme(R), nM = norme(M);
+  var eps = 1e-12 * Math.max(1, nR * Math.max(1, nM));
+  var type = nR <= 1e-12 && nM <= 1e-12 ? 'nul'
+    : nR <= 1e-12 ? 'couple'
+    : Math.abs(invariant) <= eps ? 'glisseur' : 'quelconque';
+  var res = { resultante: R, normeResultante: nR, moment: M,
+    normeMoment: nM, point: O, invariant: invariant, type: type };
+  if (pointTransport !== undefined) {
+    res.pointTransport = vecteur3('Le point de transport', pointTransport);
+    res.momentTransporte = transporterMoment(M, O, pointTransport, R);
+  }
+  return res;
+}
+/** Une force par ligne : « x y z Fx Fy Fz » (m et N), séparateurs libres. */
+function parseForces(texte) {
+  if (typeof texte !== 'string') throw new RangeError('Forces invalides.');
+  var forces = [];
+  texte.split(/\n+/).forEach(function (ligne) {
+    ligne = ligne.trim();
+    if (!ligne) return;
+    var nombres = ligne.split(/[\s;]+/).filter(Boolean).map(function (m) {
+      var v = Number(m.replace(',', '.'));
+      if (!isFinite(v)) throw new RangeError('Valeur illisible : « ' + m + ' »');
+      return v;
+    });
+    if (nombres.length !== 6) {
+      throw new RangeError('Chaque ligne doit contenir 6 nombres : x y z Fx Fy Fz.');
+    }
+    forces.push({ point: nombres.slice(0, 3), force: nombres.slice(3) });
+  });
+  if (!forces.length) throw new RangeError('Donne au moins une force.');
+  return forces;
+}
+
 /* ---------- Branchement DOM ---------- */
 function formater(n, chiffres) {
   if (!isFinite(n)) return '—';
@@ -236,10 +419,77 @@ if (typeof document !== 'undefined') {
     } catch (e) { afficher('rend-resultat', '⚠ ' + e.message); }
   }
 
+
+  function vecteurLisible(v) {
+    return '(' + v.map(function (x) { return formater(x); }).join(' ; ') + ')';
+  }
+  function calculerStatistiques() {
+    try {
+      var r = statistiques(parseSerie($('stats-serie').value));
+      var texte = 'n = ' + r.n + ' · Moyenne : ' + formater(r.moyenne) +
+        ' · Médiane : ' + formater(r.mediane) +
+        ' · Min : ' + formater(r.min) + ' · Max : ' + formater(r.max) +
+        ' · Étendue : ' + formater(r.etendue) +
+        ' · Q1 : ' + formater(r.q1) + ' · Q3 : ' + formater(r.q3) +
+        ' · Écart interquartile : ' + formater(r.ecartInterquartile) +
+        ' · Variance (population) : ' + formater(r.variance) +
+        ' · Écart-type (population) : ' + formater(r.ecartType);
+      if (r.varianceEchantillon !== null) {
+        texte += ' · Variance (échantillon, n−1) : ' + formater(r.varianceEchantillon) +
+          ' · Écart-type (échantillon) : ' + formater(r.ecartTypeEchantillon);
+      }
+      afficher('stats-resultat', texte);
+    } catch (e) { afficher('stats-resultat', '⚠ ' + e.message); }
+  }
+
+  function calculerSecondDegre() {
+    try {
+      var r = secondDegre(valeurNombre('quad-a'), valeurNombre('quad-b'),
+        valeurNombre('quad-c'));
+      var racines = r.racines.map(function (z) {
+        return z.im === 0 ? formater(z.re)
+          : formater(z.re) + (z.im > 0 ? ' + ' : ' − ') +
+            formater(Math.abs(z.im)) + 'i';
+      }).join(' et ');
+      var libelle = r.nature === 'racine-double' ? 'Racine double : '
+        : r.nature === 'complexes-conjuguees' ? 'Racines complexes conjuguées : '
+        : 'Racines réelles : ';
+      afficher('quad-resultat',
+        'Δ = ' + formater(r.discriminant) + ' · ' + libelle + racines +
+        ' · Forme canonique : ' + formater(r.a) + '(x − (' + formater(r.alpha) +
+        '))² + (' + formater(r.beta) + ')' +
+        ' · ' + (r.extremum.nature === 'minimum' ? 'Minimum' : 'Maximum') +
+        ' en (' + formater(r.alpha) + ' ; ' + formater(r.beta) + ')' +
+        ' · ' + r.signe);
+    } catch (e) { afficher('quad-resultat', '⚠ ' + e.message); }
+  }
+
+  function calculerTorseur() {
+    try {
+      var point = function (prefixe) {
+        return [valeurNombre(prefixe + '-x'), valeurNombre(prefixe + '-y'),
+          valeurNombre(prefixe + '-z')];
+      };
+      var r = torseur(parseForces($('tors-forces').value),
+        point('tors-o'), point('tors-b'));
+      var types = { nul: 'torseur nul', couple: 'couple pur (moment identique en tout point)',
+        glisseur: 'glisseur (invariant nul)', quelconque: 'torseur quelconque' };
+      afficher('tors-resultat',
+        'Résultante R = ' + vecteurLisible(r.resultante) + ' N (norme ' +
+        formater(r.normeResultante) + ' N) · Moment en O : M_O = ' +
+        vecteurLisible(r.moment) + ' N·m (norme ' + formater(r.normeMoment) +
+        ' N·m) · Moment transporté en B : M_B = ' +
+        vecteurLisible(r.momentTransporte) + ' N·m · Invariant R·M = ' +
+        formater(r.invariant) + ' · ' + types[r.type] + '.');
+    } catch (e) { afficher('tors-resultat', '⚠ ' + e.message); }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    if (!$('flex-type') && !$('conv-categorie') && !$('rend-type')) return;
+    if (!$('flex-type') && !$('conv-categorie') && !$('rend-type') &&
+        !$('stats-serie') && !$('quad-a') && !$('tors-forces')) return;
     var actions = { flexion: calculerFlexion, conversion: calculerConversion,
-      rendement: calculerRendement };
+      rendement: calculerRendement, statistiques: calculerStatistiques,
+      'second-degre': calculerSecondDegre, torseur: calculerTorseur };
     document.querySelectorAll('[data-action]').forEach(function (btn) {
       var fn = actions[btn.getAttribute('data-action')];
       if (fn) btn.addEventListener('click', fn);
@@ -257,7 +507,15 @@ if (typeof document !== 'undefined') {
       .forEach(function (id) { if ($(id)) $(id).addEventListener('input', calculerConversion); });
     ['rend-type','rend-tc','rend-tf','rend-taux']
       .forEach(function (id) { if ($(id)) $(id).addEventListener('input', calculerRendement); });
+    if ($('stats-serie')) $('stats-serie').addEventListener('input', calculerStatistiques);
+    ['quad-a','quad-b','quad-c']
+      .forEach(function (id) { if ($(id)) $(id).addEventListener('input', calculerSecondDegre); });
+    ['tors-forces','tors-o-x','tors-o-y','tors-o-z','tors-b-x','tors-b-y','tors-b-z']
+      .forEach(function (id) { if ($(id)) $(id).addEventListener('input', calculerTorseur); });
     if ($('flex-type')) calculerFlexion();
+    if ($('stats-serie')) calculerStatistiques();
+    if ($('quad-a')) calculerSecondDegre();
+    if ($('tors-forces')) calculerTorseur();
     if ($('conv-categorie')) calculerConversion();
     if ($('rend-type')) calculerRendement();
   });
@@ -267,5 +525,8 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = { MATERIAUX: MATERIAUX, CONVERSIONS: CONVERSIONS,
     flexion: flexion, convertir: convertir, rendement: rendement,
     rendementCarnot: rendementCarnot, rendementOtto: rendementOtto,
-    rendementDiesel: rendementDiesel };
+    rendementDiesel: rendementDiesel, parseSerie: parseSerie,
+    statistiques: statistiques, secondDegre: secondDegre,
+    torseur: torseur, transporterMoment: transporterMoment,
+    parseForces: parseForces };
 }

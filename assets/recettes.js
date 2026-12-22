@@ -366,6 +366,356 @@ var RECETTES = [
     "nom": "Wok de nouilles aux légumes",
     "prixParPortion": 1.2,
     "tempsMinutes": 20
+  },
+  {
+    "etapes": [
+      "Faire revenir l’oignon émincé 3 min, ajouter le curry 30 s.",
+      "Ajouter courge en dés, lentilles et 400 ml d’eau ; mijoter 18 min.",
+      "Verser le lait de coco, mixer ou écraser à la fourchette, saler."
+    ],
+    "id": "soupe-courge-lentilles",
+    "ingredients": [
+      {
+        "nom": "Courge",
+        "prix": 0.4,
+        "quantite": 200,
+        "unite": "g"
+      },
+      {
+        "nom": "Lentilles corail",
+        "prix": 0.15,
+        "quantite": 50,
+        "unite": "g"
+      },
+      {
+        "nom": "Oignon",
+        "prix": 0.15,
+        "quantite": 0.5,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Lait de coco",
+        "prix": 0.2,
+        "quantite": 50,
+        "unite": "ml"
+      },
+      {
+        "nom": "Curry en poudre",
+        "prix": 0.05,
+        "quantite": 1,
+        "unite": "c. à café"
+      }
+    ],
+    "nom": "Soupe de courge et lentilles corail",
+    "prixParPortion": 0.95,
+    "tempsMinutes": 25
+  },
+  {
+    "etapes": [
+      "Faire revenir oignon et poivron émincés 5 min.",
+      "Ajouter tomates et paprika, mijoter 8 min, saler.",
+      "Creuser deux puits, casser les œufs dedans, couvrir 4 min : le blanc doit être pris, le jaune coulant."
+    ],
+    "id": "shakshuka-express",
+    "ingredients": [
+      {
+        "nom": "Tomates concassées",
+        "prix": 0.45,
+        "quantite": 150,
+        "unite": "g"
+      },
+      {
+        "nom": "Œuf",
+        "prix": 0.5,
+        "quantite": 2,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Poivron",
+        "prix": 0.4,
+        "quantite": 0.5,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Oignon",
+        "prix": 0.15,
+        "quantite": 0.5,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Paprika",
+        "prix": 0.05,
+        "quantite": 1,
+        "unite": "c. à café"
+      }
+    ],
+    "nom": "Shakshuka express",
+    "prixParPortion": 1.55,
+    "tempsMinutes": 20
+  },
+  {
+    "etapes": [
+      "Cuire les pâtes, garder une louche d’eau de cuisson.",
+      "Dorer les lardons à sec 5 min ; battre l’œuf avec crème et parmesan.",
+      "Hors du feu, mélanger pâtes, lardons et sauce avec un peu d’eau de cuisson. Ne pas recuire, sinon l’œuf brouille."
+    ],
+    "id": "pates-carbonara-etudiantes",
+    "ingredients": [
+      {
+        "nom": "Pâtes",
+        "prix": 0.18,
+        "quantite": 100,
+        "unite": "g"
+      },
+      {
+        "nom": "Lardons",
+        "prix": 0.75,
+        "quantite": 75,
+        "unite": "g"
+      },
+      {
+        "nom": "Œuf",
+        "prix": 0.25,
+        "quantite": 1,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Crème fraîche",
+        "prix": 0.2,
+        "quantite": 50,
+        "unite": "ml"
+      },
+      {
+        "nom": "Parmesan râpé",
+        "prix": 0.25,
+        "quantite": 10,
+        "unite": "g"
+      }
+    ],
+    "nom": "Pâtes carbonara étudiantes",
+    "prixParPortion": 1.63,
+    "tempsMinutes": 15
+  },
+  {
+    "etapes": [
+      "Cuire le riz ; émincer le poulet, le sauter 8 min avec les épices jusqu’à cœur cuit.",
+      "Réchauffer haricots et maïs égouttés 3 min.",
+      "Dresser riz, poulet, haricots et maïs en zones, finir par le yaourt en sauce."
+    ],
+    "id": "burrito-bowl-poulet",
+    "ingredients": [
+      {
+        "nom": "Riz",
+        "prix": 0.12,
+        "quantite": 60,
+        "unite": "g"
+      },
+      {
+        "nom": "Blanc de poulet",
+        "prix": 1.1,
+        "quantite": 100,
+        "unite": "g"
+      },
+      {
+        "nom": "Haricots rouges en conserve",
+        "prix": 0.3,
+        "quantite": 100,
+        "unite": "g"
+      },
+      {
+        "nom": "Maïs en conserve",
+        "prix": 0.2,
+        "quantite": 60,
+        "unite": "g"
+      },
+      {
+        "nom": "Yaourt nature",
+        "prix": 0.3,
+        "quantite": 1,
+        "unite": "pot"
+      },
+      {
+        "nom": "Épices chili",
+        "prix": 0.05,
+        "quantite": 1,
+        "unite": "c. à café"
+      }
+    ],
+    "nom": "Burrito bowl au poulet",
+    "prixParPortion": 2.07,
+    "tempsMinutes": 30
+  },
+  {
+    "etapes": [
+      "Préchauffer le four à 180 °C ; râper la courgette et l’essorer dans un torchon.",
+      "Battre œufs, lait et farine, saler, poivrer ; ajouter courgette et chèvre émietté.",
+      "Verser en moule huilé, cuire 25 min jusqu’à surface dorée et centre pris."
+    ],
+    "id": "quiche-sans-pate-courgette-chevre",
+    "ingredients": [
+      {
+        "nom": "Œuf",
+        "prix": 0.5,
+        "quantite": 2,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Lait",
+        "prix": 0.1,
+        "quantite": 10,
+        "unite": "cl"
+      },
+      {
+        "nom": "Courgette",
+        "prix": 0.35,
+        "quantite": 0.5,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Chèvre frais",
+        "prix": 0.7,
+        "quantite": 50,
+        "unite": "g"
+      },
+      {
+        "nom": "Farine",
+        "prix": 0.03,
+        "quantite": 30,
+        "unite": "g"
+      }
+    ],
+    "nom": "Quiche sans pâte courgette-chèvre",
+    "prixParPortion": 1.68,
+    "tempsMinutes": 35
+  },
+  {
+    "etapes": [
+      "Égoutter et rincer les pois chiches.",
+      "Couper concombre en dés, émincer finement l’oignon rouge.",
+      "Mélanger avec feta émiettée et huile d’olive, saler légèrement (la feta sale déjà)."
+    ],
+    "id": "salade-pois-chiches-feta",
+    "ingredients": [
+      {
+        "nom": "Pois chiches en conserve",
+        "prix": 0.4,
+        "quantite": 150,
+        "unite": "g"
+      },
+      {
+        "nom": "Concombre",
+        "prix": 0.35,
+        "quantite": 0.5,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Feta",
+        "prix": 0.6,
+        "quantite": 40,
+        "unite": "g"
+      },
+      {
+        "nom": "Oignon rouge",
+        "prix": 0.15,
+        "quantite": 0.5,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Huile d’olive",
+        "prix": 0.1,
+        "quantite": 1,
+        "unite": "c. à soupe"
+      }
+    ],
+    "nom": "Salade de pois chiches, feta et concombre",
+    "prixParPortion": 1.6,
+    "tempsMinutes": 10
+  },
+  {
+    "etapes": [
+      "Chauffer lait et flocons d’avoine 4 min en remuant, jusqu’à consistance crémeuse.",
+      "Écraser la moitié de la banane dans le porridge chaud.",
+      "Servir avec le reste de banane en rondelles et le beurre de cacahuète."
+    ],
+    "id": "porridge-banane-cacahuete",
+    "ingredients": [
+      {
+        "nom": "Flocons d’avoine",
+        "prix": 0.12,
+        "quantite": 60,
+        "unite": "g"
+      },
+      {
+        "nom": "Lait",
+        "prix": 0.2,
+        "quantite": 20,
+        "unite": "cl"
+      },
+      {
+        "nom": "Banane",
+        "prix": 0.35,
+        "quantite": 1,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Beurre de cacahuète",
+        "prix": 0.15,
+        "quantite": 1,
+        "unite": "c. à soupe"
+      }
+    ],
+    "nom": "Porridge banane et beurre de cacahuète",
+    "prixParPortion": 0.82,
+    "tempsMinutes": 10
+  },
+  {
+    "etapes": [
+      "Faire fondre chocolat et beurre 40 s au micro-ondes, mélanger.",
+      "Ajouter œuf, lait, sucre puis farine ; verser dans un mug.",
+      "Cuire 1 min 30 à 800 W : le centre doit rester légèrement fondant. Laisser tiédir 2 min."
+    ],
+    "id": "mug-cake-chocolat",
+    "ingredients": [
+      {
+        "nom": "Farine",
+        "prix": 0.04,
+        "quantite": 40,
+        "unite": "g"
+      },
+      {
+        "nom": "Sucre",
+        "prix": 0.03,
+        "quantite": 25,
+        "unite": "g"
+      },
+      {
+        "nom": "Chocolat noir",
+        "prix": 0.45,
+        "quantite": 30,
+        "unite": "g"
+      },
+      {
+        "nom": "Œuf",
+        "prix": 0.25,
+        "quantite": 1,
+        "unite": "pièce"
+      },
+      {
+        "nom": "Lait",
+        "prix": 0.03,
+        "quantite": 3,
+        "unite": "cl"
+      },
+      {
+        "nom": "Beurre",
+        "prix": 0.08,
+        "quantite": 10,
+        "unite": "g"
+      }
+    ],
+    "nom": "Mug cake au chocolat",
+    "prixParPortion": 0.88,
+    "tempsMinutes": 10
   }
 ];
 

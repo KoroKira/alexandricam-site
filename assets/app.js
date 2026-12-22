@@ -77,3 +77,25 @@
     });
   }
 })();
+
+window.addEventListener("beforeprint", function () {
+  document.querySelectorAll("details:not([open])").forEach(function (d) { d.open = true; });
+});
+
+// Partage natif / copie du lien sur les pages fiche
+(function () {
+  var h1 = document.querySelector("main h1");
+  if (!h1 || !/\/fiches\/[^/]+\.html$/.test(location.pathname)) return;
+  var b = document.createElement("button");
+  b.className = "fav-fiche"; b.type = "button"; b.textContent = "Partager / copier le lien";
+  b.addEventListener("click", function () {
+    var url = location.href;
+    if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function(){}); return; }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () {
+        b.textContent = "Lien copié"; setTimeout(function(){ b.textContent = "Partager / copier le lien"; }, 2000);
+      });
+    }
+  });
+  h1.insertAdjacentElement("afterend", b);
+})();
