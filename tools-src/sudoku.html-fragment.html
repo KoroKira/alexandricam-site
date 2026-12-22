@@ -1,10 +1,34 @@
 <!-- AlexandrIcam — fragment sudoku. À inclure avec sudoku.js (defer).
-     CSS à ajouter dans style.css (voir rapport du lot jeux) :
-     #sud-grille, .sud-cell, .sud-donne, .sud-sel, .sud-meme, .sud-erreur,
-     .sud-bord-d, .sud-bord-b, .sud-pad, .jeu-bar -->
-<section class="outil" aria-labelledby="sud-titre">
+     Styles de base dans style.css (#sud-grille, .sud-cell, .sud-pad…) ;
+     styles propres aux notes et à l'accessibilité ci-dessous, scopés. -->
+<style>
+  #sud-section button:focus-visible, #sud-section select:focus-visible {
+    outline: 3px solid var(--brick, #a63d2a); outline-offset: 2px;
+  }
+  #sud-section .jeu-bar button, #sud-section .jeu-bar select { min-height: 44px; }
+  #sud-grille { width: min(450px, 100%); }
+  #sud-section .sud-cell { position: relative; min-height: 0; min-width: 0; }
+  #sud-section .sud-cell:focus-visible { outline-offset: -3px; }
+  .sud-notes {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 100%; height: 100%; padding: 1px; box-sizing: border-box;
+    font-size: .62rem; line-height: 1.1; font-weight: 400;
+    color: var(--muted, #6b6257); pointer-events: none;
+  }
+  .sud-notes span { display: flex; align-items: center; justify-content: center; }
+  .sud-pad button { min-height: 48px; }
+  #sud-notes[aria-pressed="true"] {
+    background: var(--brick, #a63d2a); color: var(--on-brick, #fff); border-color: var(--brick, #a63d2a);
+  }
+  @media (max-width: 480px) {
+    .sud-notes { font-size: .58rem; }
+    #sud-section .sud-cell { font-size: 1.05rem; }
+  }
+</style>
+<section class="outil" id="sud-section" aria-labelledby="sud-titre">
   <h2 id="sud-titre">Sudoku</h2>
-  <p>Grilles générées dans ton navigateur, chacune à solution unique. Touche une case puis un chiffre du pavé, ou utilise le clavier : chiffres pour saisir, flèches pour te déplacer, retour arrière pour effacer. Les cases fausses passent en brique.</p>
+  <p>Grilles générées dans ton navigateur, chacune à solution unique. Touche une case puis un chiffre du pavé, ou utilise le clavier : chiffres pour saisir, flèches pour te déplacer, retour arrière pour effacer. Le mode notes (bouton ci-dessous ou touche N) note des candidats en petit dans la case ; Maj+chiffre note un candidat sans basculer. Poser un chiffre retire ce candidat des notes de sa ligne, sa colonne et son bloc. Les cases fausses passent en brique.</p>
   <div class="jeu-bar">
     <div class="champ">
       <label for="sud-niveau">Niveau</label>
@@ -15,12 +39,14 @@
       </select>
     </div>
     <button type="button" class="secondaire" id="sud-nouvelle">Nouvelle partie</button>
+    <button type="button" class="secondaire" id="sud-notes" aria-pressed="false"
+      aria-label="Basculer le mode notes (candidats)">Mode notes</button>
     <button type="button" class="secondaire" id="sud-verifier">Vérifier</button>
     <button type="button" class="secondaire" id="sud-reveler">Révéler</button>
   </div>
   <p>
-    <span id="sud-chrono" role="status">Temps : 0 min 00 s</span> ·
-    <span id="sud-erreurs" role="status">Erreurs : 0</span>
+    <span id="sud-chrono">Temps : 0 min 00 s</span> ·
+    <span id="sud-erreurs">Erreurs : 0</span>
   </p>
   <div id="sud-grille" role="group" aria-label="Grille de sudoku, 9 lignes et 9 colonnes"></div>
   <div class="sud-pad" id="sud-pad" role="group" aria-label="Pavé de chiffres">
@@ -33,7 +59,7 @@
     <button type="button" data-chiffre="7" aria-label="Saisir 7">7</button>
     <button type="button" data-chiffre="8" aria-label="Saisir 8">8</button>
     <button type="button" data-chiffre="9" aria-label="Saisir 9">9</button>
-    <button type="button" data-chiffre="0" aria-label="Effacer la case">Effacer</button>
+    <button type="button" data-chiffre="0" aria-label="Effacer la case ou ses candidats">Effacer</button>
   </div>
   <p class="small muted">« Révéler » donne la case sélectionnée ; sans sélection, il affiche toute la solution.</p>
   <p class="resultat" id="sud-message" role="status" aria-live="polite"></p>

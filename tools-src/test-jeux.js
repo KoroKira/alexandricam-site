@@ -80,6 +80,60 @@ test('grille incohérente : 0 solution, résolution null', function () {
   egal(sudoku.grilleValideSudoku(grille), false);
 });
 
+
+test('notes : bascule candidat, liste triée, effacement, entrée non mutée', function () {
+  var notes = sudoku.notesVidesSudoku();
+  egal(notes.length, 81);
+  notes = sudoku.basculerNoteSudoku(notes, 40, 9);
+  notes = sudoku.basculerNoteSudoku(notes, 40, 2);
+  notes = sudoku.basculerNoteSudoku(notes, 40, 5);
+  egalProfond(sudoku.listeNotesSudoku(notes[40]), [2, 5, 9]);
+  var avantBascule = JSON.stringify(notes);
+  var retire = sudoku.basculerNoteSudoku(notes, 40, 5);
+  egalProfond(sudoku.listeNotesSudoku(retire[40]), [2, 9], 're-bascule retire');
+  egal(JSON.stringify(notes), avantBascule, 'notes d origine mutées');
+  egal(sudoku.effacerNotesSudoku(notes, 40)[40], 0, 'effacement case');
+  egal(sudoku.basculerNoteSudoku(notes, 40, 0)[40], notes[40], 'chiffre 0 ignoré');
+});
+test('notes : poser un chiffre nettoie ligne, colonne et bloc', function () {
+  var notes = sudoku.notesVidesSudoku();
+  /* Case 0 (ligne 0, colonne 0, bloc 0) : 20 paires distinctes. */
+  var pairs = sudoku.pairsSudoku(0);
+  egal(pairs.length, 20, '20 paires');
+  egal(new Set(pairs).size, 20, 'paires distinctes');
+  vrai(pairs.indexOf(8) >= 0 && pairs.indexOf(72) >= 0 && pairs.indexOf(10) >= 0,
+    'ligne, colonne et bloc représentés');
+  vrai(pairs.indexOf(40) < 0, 'case lointaine non paire');
+  [0, 8, 72, 10, 40].forEach(function (i) {
+    notes = sudoku.basculerNoteSudoku(notes, i, 5);
+    notes = sudoku.basculerNoteSudoku(notes, i, 7);
+  });
+  var nettoye = sudoku.nettoyerNotesSudoku(notes, 0, 5);
+  egal(nettoye[0], 0, 'notes de la case posée vidées');
+  [8, 72, 10].forEach(function (i) {
+    egalProfond(sudoku.listeNotesSudoku(nettoye[i]), [7],
+      'candidat 5 retiré de la paire ' + i + ', 7 conservé');
+  });
+  egalProfond(sudoku.listeNotesSudoku(nettoye[40]), [5, 7],
+    'non-paire intacte');
+});
+test('notes : simulation de résolution complète, notes toutes nettoyées', function () {
+  var puzzle = ('530070000600195000098000060800060003400803001700020006' +
+                '060000280000419005000080079').split('').map(Number);
+  var solution = sudoku.resoudreSudoku(puzzle);
+  var notes = sudoku.notesVidesSudoku();
+  for (var i = 0; i < 81; i++) {
+    if (!puzzle[i]) for (var d = 1; d <= 9; d++) {
+      notes = sudoku.basculerNoteSudoku(notes, i, d);
+    }
+  }
+  for (var j = 0; j < 81; j++) {
+    if (!puzzle[j]) notes = sudoku.nettoyerNotesSudoku(notes, j, solution[j]);
+  }
+  vrai(notes.every(function (m) { return m === 0; }),
+    'il reste des candidats après résolution complète');
+});
+
 console.log('Tetris');
 test('7 tétraminos de 4 cellules', function () {
   egal(tetris.TETRIS_ORDRE.length, 7);
@@ -171,6 +225,141 @@ test('score et vitesse', function () {
 test('sac de 7 : chaque pièce une fois', function () {
   var sac = tetris.sacTetris(rngGraine(42));
   egal(sac.slice().sort().join(''), 'IJLOSTZ');
+});
+
+
+test('rotation antihoraire : inverse de l horaire, O immobile en SRS', function () {
+  var plateau = tetris.plateauVideTetris();
+  tetris.TETRIS_ORDRE.forEach(function (lettre) {
+    var forme = tetris.TETRIS_PIECES[lettre];
+    egalProfond(tetris.rotationAntihoraireTetris(
+      tetris.rotationHoraireTetris(forme)), forme, lettre + ' CW puis CCW');
+    var f = forme;
+    for (var k = 0; k < 4; k++) f = tetris.rotationAntihoraireTetris(f);
+    egalProfond(f, forme, lettre + ' 4 CCW');
+  });
+  var o = tetris.essayerRotationTetris(plateau, tetris.TETRIS_PIECES.O, 4, 18,
+    { lettre: 'O', orientation: 0, sens: 1 });
+  egal(o.x, 4); egal(o.y, 18); egal(o.orientation, 0, 'O ne tourne pas');
+});
+test('kicks SRS au sol : T horaire/antihoraire, I horaire (tables officielles)', function () {
+  var plateau = tetris.plateauVideTetris();
+  /* T posé au sol (y=18) : la rotation brute traverse le sol,
+     le 3e kick JLSTZ 0>R est (-1,-1) en coordonnées écran. */
+  var t = tetris.essayerRotationTetris(plateau, tetris.TETRIS_PIECES.T, 4, 18);
+  egal(t.x, 3, 'T CW kick x'); egal(t.y, 17, 'T CW kick y');
+  egal(t.orientation, 1, 'T CW orientation R'); egal(t.kick, 2, 'T CW 3e kick');
+  var t2 = tetris.essayerRotationTetris(plateau, tetris.TETRIS_PIECES.T, 4, 18,
+    { lettre: 'T', orientation: 0, sens: -1 });
+  egal(t2.x, 5, 'T CCW kick x'); egal(t2.y, 17, 'T CCW kick y');
+  egal(t2.orientation, 3, 'T CCW orientation L');
+  /* I horizontal au sol : seul le 5e kick I 0>R, (+1,-2), passe. */
+  var i = tetris.essayerRotationTetris(plateau, tetris.TETRIS_PIECES.I, 3, 18);
+  egal(i.x, 4, 'I CW kick x'); egal(i.y, 16, 'I CW kick y');
+  egal(i.kick, 4, 'I CW 5e kick');
+  /* Cycle complet au centre : 4 rotations horaires reviennent au départ. */
+  tetris.TETRIS_ORDRE.forEach(function (lettre) {
+    var forme = tetris.TETRIS_PIECES[lettre], x = 3, y = 5, orientation = 0;
+    for (var k = 0; k < 4; k++) {
+      var r = tetris.essayerRotationTetris(plateau, forme, x, y,
+        { lettre: lettre, orientation: orientation, sens: 1 });
+      vrai(r, lettre + ' rotation ' + k + ' refusée au centre');
+      forme = r.forme; x = r.x; y = r.y; orientation = r.orientation;
+    }
+    egalProfond(forme, tetris.TETRIS_PIECES[lettre], lettre + ' forme revenue');
+    egal(x, 3, lettre + ' x revenu'); egal(y, 5, lettre + ' y revenu');
+    egal(orientation, 0, lettre + ' orientation revenue');
+  });
+});
+test('réserve (hold) : échange, une fois par pièce, libération au verrouillage', function () {
+  var etat = tetris.nouvelEtatReserveTetris();
+  var premier = tetris.echangerReserveTetris(etat, 'T', 'I');
+  egal(premier.nouvelle, 'I', 'réserve vide : on joue la suivante');
+  egal(premier.consommeSuivante, true);
+  egal(premier.etat.reserve, 'T');
+  egal(tetris.echangerReserveTetris(premier.etat, 'I', 'O'), null,
+    'deuxième hold sur la même pièce refusé');
+  var libere = tetris.libererReserveTetris(premier.etat);
+  var second = tetris.echangerReserveTetris(libere, 'I', 'O');
+  egal(second.nouvelle, 'T', 'échange avec la réserve');
+  egal(second.consommeSuivante, false, 'suivante non consommée');
+  egal(second.etat.reserve, 'I');
+});
+test('délai de verrouillage : 500 ms, 15 resets max, nouveau point bas', function () {
+  egal(tetris.TETRIS_DELAI_VERROUILLAGE, 500);
+  egal(tetris.TETRIS_RESETS_MAX, 15);
+  var v = tetris.toucherSolTetris(tetris.nouvelEtatVerrouillageTetris(), 1000, 18);
+  vrai(!tetris.doitVerrouillerTetris(v, 1499, true), 'verrouillé trop tôt');
+  vrai(tetris.doitVerrouillerTetris(v, 1500, true), 'pas verrouillé à 500 ms');
+  vrai(!tetris.doitVerrouillerTetris(v, 9999, false), 'verrouillé en l air');
+  /* Chaque déplacement au sol relance, mais seulement 15 fois. */
+  for (var k = 0; k < 20; k++) {
+    v = tetris.reinitialiserVerrouillageTetris(v, 1000 + k * 100, true, 18);
+  }
+  egal(v.resets, 15, 'resets plafonnés');
+  egal(v.depuis, 2400, 'le 16e reset ne relance plus le délai');
+  vrai(tetris.doitVerrouillerTetris(v, 2900, true),
+    'verrouillage malgré les déplacements après plafond');
+  /* Descendre plus bas que jamais : compteur et délai repartent. */
+  v = tetris.toucherSolTetris(v, 5000, 19);
+  egal(v.resets, 0, 'resets remis à zéro au nouveau point bas');
+  egal(v.depuis, 5000);
+  /* Quitter le sol arrête le délai. */
+  v = tetris.quitterSolTetris(v, 19);
+  vrai(!tetris.doitVerrouillerTetris(v, 99999, true), 'délai non arrêté');
+});
+test('simulation : 300 pièces posées au mieux, invariants du plateau', function () {
+  var rng = rngGraine(20261222);
+  var plateau = tetris.plateauVideTetris(), sac = [];
+  var posees = 0, lignesSegment = 0, piecesSegment = 0, segments = 1;
+  function cellules(p) {
+    return p.reduce(function (t, ligne) {
+      return t + ligne.filter(function (c) { return c !== 0; }).length;
+    }, 0);
+  }
+  for (var n = 0; n < 300; n++) {
+    if (!sac.length) sac = tetris.sacTetris(rng);
+    var lettre = sac.pop(), meilleur = null;
+    var forme = tetris.TETRIS_PIECES[lettre];
+    for (var rot = 0; rot < 4; rot++) {
+      for (var x = -3; x < 10; x++) {
+        if (tetris.collisionTetris(plateau, forme, x, -2)) continue;
+        var y = -2;
+        while (!tetris.collisionTetris(plateau, forme, x, y + 1)) y++;
+        /* Score : hauteur maximale résultante la plus basse possible. */
+        var hauteur = 0;
+        forme.forEach(function (ligne, dy) {
+          ligne.forEach(function (c) { if (c) hauteur = Math.max(hauteur, 20 - (y + dy)); });
+        });
+        if (!meilleur || hauteur < meilleur.hauteur) {
+          meilleur = { forme: forme, x: x, y: y, hauteur: hauteur };
+        }
+      }
+      forme = tetris.rotationHoraireTetris(forme);
+    }
+    if (!meilleur || meilleur.y < 0) {
+      /* Plateau saturé : on vérifie le segment puis on repart à vide. */
+      egal(cellules(plateau), 4 * piecesSegment - 10 * lignesSegment,
+        'cellules du segment ' + segments);
+      plateau = tetris.plateauVideTetris();
+      piecesSegment = 0; lignesSegment = 0; segments++;
+      n--; continue;
+    }
+    plateau = tetris.poserPieceTetris(plateau, meilleur.forme, meilleur.x,
+      meilleur.y, tetris.TETRIS_ORDRE.indexOf(lettre) + 1);
+    var res = tetris.supprimerLignesTetris(plateau);
+    plateau = res.plateau;
+    lignesSegment += res.lignes; piecesSegment++; posees++;
+  }
+  egal(posees, 300);
+  egal(plateau.length, 20);
+  vrai(plateau.every(function (ligne) {
+    return ligne.length === 10 && ligne.every(function (c) {
+      return c >= 0 && c <= 7;
+    });
+  }), 'plateau final incohérent');
+  egal(cellules(plateau), 4 * piecesSegment - 10 * lignesSegment,
+    'cellules du dernier segment');
 });
 
 console.log('Échecs');
@@ -303,13 +492,168 @@ test('évaluation : position initiale équilibrée, dame en plus = avantage', fu
   vrai(echecs.evaluerEchecs(etat.plateau) > 800, 'dame non comptée');
 });
 
-console.log('Démineur (non-régression, fichier inchangé)');
+
+function partieDepuisCoups(liste) {
+  var partie = echecs.creerPartieEchecs();
+  liste.forEach(function (paire) {
+    var coup = trouverCoup(partie.etat, paire[0], paire[1], paire[2]);
+    vrai(coup, 'coup illégal ' + paire.join('-'));
+    echecs.jouerDansPartieEchecs(partie, coup);
+  });
+  return partie;
+}
+test('notation : ouverture, capture de pion, roque', function () {
+  var partie = partieDepuisCoups(
+    [['e2','e4'], ['d7','d5'], ['e4','d5'], ['d8','d5'], ['g1','f3']]);
+  egalProfond(partie.notations, ['e4', 'd5', 'exd5', 'Dxd5', 'Cf3']);
+  var roque = echecs.creerPartieEchecs(
+    echecs.depuisFENEchecs('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1'));
+  egal(echecs.jouerDansPartieEchecs(roque, trouverCoup(roque.etat, 'e1', 'g1')), 'O-O');
+  egal(echecs.jouerDansPartieEchecs(roque, trouverCoup(roque.etat, 'e8', 'c8')), 'O-O-O');
+});
+test('notation : désambiguïsation, promotion, échec et mat', function () {
+  /* Deux tours blanches peuvent aller en b1 : précision par colonne. */
+  var tours = echecs.creerPartieEchecs(
+    echecs.depuisFENEchecs('4k3/8/8/8/8/8/8/R2R3K w - - 0 1'));
+  egal(echecs.notationCoupEchecs(tours.etat, trouverCoup(tours.etat, 'a1', 'b1')), 'Tab1');
+  egal(echecs.notationCoupEchecs(tours.etat, trouverCoup(tours.etat, 'd1', 'b1')), 'Tdb1');
+  var promo = echecs.creerPartieEchecs(
+    echecs.depuisFENEchecs('1r2k3/P7/8/8/8/8/8/4K3 w - - 0 1'));
+  egal(echecs.jouerDansPartieEchecs(promo,
+    trouverCoup(promo.etat, 'a7', 'b8', 'q')), 'axb8=D+');
+  var berger = partieDepuisCoups(
+    [['e2','e4'], ['e7','e5'], ['f1','c4'], ['b8','c6'],
+     ['d1','h5'], ['g8','f6'], ['h5','f7']]);
+  egal(berger.notations[6], 'Dxf7#', 'mat du berger noté');
+});
+test('triple répétition : nulle à la 3e occurrence, pas à la 2e', function () {
+  var allerRetour = [['g1','f3'], ['g8','f6'], ['f3','g1'], ['f6','g8']];
+  var partie = partieDepuisCoups(allerRetour);
+  var s2 = echecs.statutEchecs(partie.etat, partie.historique);
+  egal(s2.repetitions, 2, 'position initiale vue 2 fois');
+  vrai(!s2.nulle && !s2.tripleRepetition, 'nulle dès la 2e occurrence');
+  allerRetour.forEach(function (paire) {
+    echecs.jouerDansPartieEchecs(partie, trouverCoup(partie.etat, paire[0], paire[1]));
+  });
+  var s3 = echecs.statutEchecs(partie.etat, partie.historique);
+  egal(s3.repetitions, 3);
+  vrai(s3.nulle && s3.tripleRepetition, 'triple répétition non déclarée');
+  egal(s3.raisonNulle, 'triple répétition');
+  /* Annuler casse la répétition. */
+  egal(echecs.annulerDansPartieEchecs(partie, null), 1);
+  vrai(!echecs.statutEchecs(partie.etat, partie.historique).nulle,
+    'nulle persistante après annulation');
+});
+test('clé de position : roques et prise en passant réellement jouable', function () {
+  var avecRoque = echecs.depuisFENEchecs('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1');
+  var sansRoque = echecs.depuisFENEchecs('r3k2r/8/8/8/8/8/8/R3K2R w - - 0 1');
+  vrai(echecs.clePositionEchecs(avecRoque) !== echecs.clePositionEchecs(sansRoque),
+    'droits de roque ignorés dans la clé');
+  /* En passant déclaré mais aucun pion pour prendre : même position. */
+  var epFantome = echecs.depuisFENEchecs('4k3/8/8/3p4/8/8/8/4K3 w - d6 0 1');
+  var sansEp = echecs.depuisFENEchecs('4k3/8/8/3p4/8/8/8/4K3 w - - 0 1');
+  egal(echecs.clePositionEchecs(epFantome), echecs.clePositionEchecs(sansEp),
+    'en passant injouable distingue à tort');
+  /* En passant réellement jouable : position différente. */
+  var epReel = echecs.depuisFENEchecs('4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1');
+  var epReelSans = echecs.depuisFENEchecs('4k3/8/8/3pP3/8/8/8/4K3 w - - 0 1');
+  vrai(echecs.clePositionEchecs(epReel) !== echecs.clePositionEchecs(epReelSans),
+    'en passant jouable ignoré dans la clé');
+});
+test('règle des 50 coups : nulle à 100 demi-coups, resets, mat prioritaire', function () {
+  var partie = echecs.creerPartieEchecs(
+    echecs.depuisFENEchecs('4k3/8/8/8/8/8/8/R3K3 w - - 99 60'));
+  echecs.jouerDansPartieEchecs(partie, trouverCoup(partie.etat, 'a1', 'a2'));
+  var s = echecs.statutEchecs(partie.etat, partie.historique);
+  vrai(s.nulle && s.cinquanteCoups, 'nulle des 50 coups non déclarée');
+  egal(s.raisonNulle, 'règle des 50 coups');
+  /* Un coup de pion remet le compteur à zéro. */
+  var pion = echecs.creerPartieEchecs(
+    echecs.depuisFENEchecs('4k3/8/8/8/8/8/4P3/4K3 w - - 99 60'));
+  echecs.jouerDansPartieEchecs(pion, trouverCoup(pion.etat, 'e2', 'e3'));
+  egal(pion.etat.demiCoups, 0, 'compteur non remis à zéro par le pion');
+  vrai(!echecs.statutEchecs(pion.etat, pion.historique).cinquanteCoups);
+  /* Une capture aussi. */
+  var capture = echecs.creerPartieEchecs(
+    echecs.depuisFENEchecs('4k3/8/8/3q4/8/8/3R4/4K3 w - - 99 60'));
+  echecs.jouerDansPartieEchecs(capture, trouverCoup(capture.etat, 'd2', 'd5'));
+  egal(capture.etat.demiCoups, 0, 'compteur non remis à zéro par la capture');
+  /* Mat livré au 100e demi-coup : mat, pas nulle. */
+  var mat = echecs.creerPartieEchecs(
+    echecs.depuisFENEchecs('6k1/5ppp/8/8/8/8/8/R6K w - - 99 60'));
+  echecs.jouerDansPartieEchecs(mat, trouverCoup(mat.etat, 'a1', 'a8'));
+  var sm = echecs.statutEchecs(mat.etat, mat.historique);
+  vrai(sm.mat && !sm.nulle, 'mat au 100e demi-coup compté nulle');
+});
+test('retour arrière : deux joueurs, IA (2 demi-coups), cas limites', function () {
+  var partie = partieDepuisCoups([['e2','e4'], ['e7','e5'], ['g1','f3']]);
+  egal(echecs.annulerDansPartieEchecs(partie, null), 1, 'deux joueurs : 1 pas');
+  egalProfond(partie.notations, ['e4', 'e5']);
+  egal(partie.etat.trait, 'w');
+  egal(partie.historique.length, partie.notations.length, 'historique désync');
+  /* Contre l IA aux Noirs : on annule son coup et le sien. */
+  var vsIA = partieDepuisCoups([['e2','e4'], ['e7','e5'], ['g1','f3'], ['b8','c6']]);
+  egal(echecs.annulerDansPartieEchecs(vsIA, 'b'), 2, 'IA : 2 pas');
+  egalProfond(vsIA.notations, ['e4', 'e5']);
+  egal(vsIA.etat.trait, 'w', 'trait non rendu à l humain');
+  /* IA aux Blancs, elle vient de jouer le premier coup : rien à annuler. */
+  var iaBlancs = partieDepuisCoups([['e2','e4']]);
+  egal(echecs.annulerDansPartieEchecs(iaBlancs, 'w'), 0,
+    'annulation du seul coup de l IA acceptée');
+  egal(iaBlancs.notations.length, 1);
+  /* L humain vient de mater l IA : un seul pas suffit. */
+  var mat = partieDepuisCoups(
+    [['e2','e4'], ['e7','e5'], ['f1','c4'], ['b8','c6'],
+     ['d1','h5'], ['g8','f6'], ['h5','f7']]);
+  egal(echecs.annulerDansPartieEchecs(mat, 'b'), 1, 'mat humain : 1 pas');
+  egal(mat.etat.trait, 'w');
+  vrai(!echecs.statutEchecs(mat.etat, mat.historique).mat, 'mat non annulé');
+  /* Partie vide. */
+  egal(echecs.annulerDansPartieEchecs(echecs.creerPartieEchecs(), null), 0);
+});
+test('perft position complexe (Kiwipete) profondeur 2 = 2039', function () {
+  var etat = echecs.depuisFENEchecs(
+    'r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1');
+  egal(echecs.coupsLegauxEchecs(etat).length, 48, 'perft(1) Kiwipete');
+  egal(perft(etat, 2), 2039, 'perft(2) Kiwipete');
+});
+test('simulation : partie aléatoire 60 demi-coups, puis tout annuler', function () {
+  var rng = rngGraine(424242);
+  var partie = echecs.creerPartieEchecs();
+  var cleInitiale = echecs.clePositionEchecs(partie.etat);
+  for (var n = 0; n < 60; n++) {
+    var s = echecs.statutEchecs(partie.etat, partie.historique);
+    if (s.mat || s.pat || s.nulle) break;
+    var coups = echecs.coupsLegauxEchecs(partie.etat);
+    vrai(coups.length > 0, 'aucun coup sans fin de partie');
+    echecs.jouerDansPartieEchecs(partie,
+      coups[Math.floor(rng() * coups.length)]);
+    egal(partie.notations.length, partie.historique.length, 'désync notations');
+    egal(partie.coups.length, partie.historique.length, 'désync coups');
+    vrai(partie.notations[partie.notations.length - 1].length > 0,
+      'notation vide');
+  }
+  vrai(partie.notations.length >= 20,
+    'partie simulée trop courte : ' + partie.notations.length);
+  while (echecs.annulerDansPartieEchecs(partie, null)) { /* vide l historique */ }
+  egal(partie.notations.length, 0);
+  egal(echecs.clePositionEchecs(partie.etat), cleInitiale,
+    'position initiale non retrouvée après annulation totale');
+});
+
+console.log('Démineur');
 test('premier clic sûr et cascade', function () {
   var grille = demineur.creerGrille(9, 9, 10, 4, 4, rngGraine(99));
   vrai(!grille[4][4].mine, 'mine sur le premier clic');
   egal(demineur.compter(grille, function (c) { return c.mine; }), 10);
   var ouvertes = demineur.revelerCascade(grille, 4, 4);
   vrai(ouvertes > 0, 'cascade vide');
+});
+
+test('intermédiaire 16x16 : premier clic sûr, 40 mines', function () {
+  var grille = demineur.creerGrille(16, 16, 40, 0, 0, rngGraine(7));
+  vrai(!grille[0][0].mine, 'mine sur le premier clic (coin)');
+  egal(demineur.compter(grille, function (c) { return c.mine; }), 40);
 });
 
 console.log('');
