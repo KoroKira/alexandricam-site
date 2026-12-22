@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamique du point matériel · AlexandrIcam</title>
+<meta name="description" content="Principe fondamental, quantité de mouvement, énergie cinétique et trajectoire du projectile.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Mécanique">Mécanique</a> · Niveau A1 · 5 min de lecture</p>
+<h1>Dynamique du point matériel</h1>
+<p class="baseline">Principe fondamental, quantité de mouvement, énergie cinétique et trajectoire du projectile.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>La dynamique du point matériel relie les causes du mouvement (les forces) à ses effets (l'accélération). Tout repose sur un postulat : dans un référentiel galiléen (c'est-à-dire immobile ou en translation rectiligne uniforme par rapport à un référentiel de référence), la somme des forces appliquées à un point matériel de masse <span class="f">m</span> égale le produit de sa masse par son accélération.</p>
+<h2>Méthode</h2>
+<ul>
+<li>Choisir un référentiel galiléen et y définir un repère adapté au mouvement (souvent l'axe horizontal et l'axe vertical pour un projectile).</li>
+<li>Faire le bilan des forces appliquées au point matériel.</li>
+<li>Projeter le principe fondamental sur chaque axe en respectant les signes : une composante dans le sens de l'axe est positive, sinon négative.</li>
+<li>Relier accélération et vitesse par intégration, ou utiliser directement les théorèmes énergétiques quand la question porte sur les vitesses.</li>
+</ul>
+<p>Le choix de l'outil dépend de la question posée. Pour obtenir une trajectoire ou une durée, on projette le principe fondamental et on intègre deux fois, en introduisant les conditions initiales (position et vitesse à <span class="f">t = 0</span>) : ce sont elles qui fixent les constantes d'intégration, et les oublier est une faute fréquente. Pour obtenir une vitesse en un point sans connaître le temps, le théorème de l'énergie cinétique est plus rapide, car il ne fait intervenir que les travaux. Pour un choc bref ou une force variable dans le temps, le théorème de la quantité de mouvement, sous forme d'impulsion, est l'outil adapté. Dans tous les cas, on commence par le bilan des forces et le choix d'axes qui simplifient les projections, par exemple un axe le long d'un plan incliné.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Principe fondamental de la dynamique : <span class="f">ΣF = m·a</span>.</li>
+<li>Quantité de mouvement : <span class="f">p = m·v</span> ; théorème de la quantité de mouvement : <span class="f">Δp = J = ∫ΣF dt</span> (impulsion des forces).</li>
+<li>Énergie cinétique : <span class="f">Ec = ½·m·v²</span> ; théorème de l'énergie cinétique : <span class="f">ΔEc = ΣW(F)</span>.</li>
+<li>Travail du poids lors d'une descente de hauteur <span class="f">h</span> : <span class="f">W = m·g·h</span> (positif en descente).</li>
+<li>Projectile lancé à <span class="f">v0</span> sous l'angle <span class="f">α</span>, sans frottement : <span class="f">x(t) = v0·cosα·t</span>, <span class="f">y(t) = v0·sinα·t − ½·g·t²</span>, <span class="f">vx = v0·cosα</span>, <span class="f">vy = v0·sinα − g·t</span>.</li>
+<li>Portée (départ et arrivée au même niveau) : <span class="f">P = v0²·sin(2α)/g</span> ; flèche : <span class="f">f = (v0·sinα)²/(2g)</span> ; durée de vol : <span class="f">T = 2·v0·sinα/g</span>.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Projectile lancé à <span class="f">v0 = 20 m/s</span> sous <span class="f">30°</span> au-dessus de l'horizontale, <span class="f">g = 9,81 m/s²</span>, sans frottement de l'air, départ et arrivée au même niveau. Composantes : <span class="f">v0x = 20·cos30° ≈ 17,32 m/s</span>, <span class="f">v0y = 20·sin30° = 10 m/s</span>. Portée : <span class="f">P = v0²·sin(60°)/g = 400·0,866/9,81 ≈ 35,3 m</span>. Flèche : <span class="f">f = (v0·sin30°)²/(2g) = 100/19,62 ≈ 5,10 m</span>. Durée de vol : <span class="f">T = 2·v0·sin30°/g = 20/9,81 ≈ 2,04 s</span>.</p>
+<p><strong>Vérification de cohérence :</strong> la composante horizontale de la vitesse, <span class="f">17,32 m/s</span>, multipliée par la durée de vol <span class="f">2,04 s</span>, redonne <span class="f">17,32 × 2,04 ≈ 35,3 m</span>, soit la portée calculée. Ce type de contrôle croisé détecte la plupart des erreurs d'angle ou d'unité. En présence de frottement de l'air, la trajectoire n'est plus une parabole : la portée diminue et la descente est plus raide que la montée.</p>
+<h2>Exercice</h2>
+<p>Un bloc glisse sans frottement sur un plan incliné à <span class="f">30°</span>, à partir du repos, et parcourt <span class="f">d = 2 m</span> le long du plan. Déterminer son accélération et sa vitesse après ces 2 m.</p>
+<details><summary>Correction</summary>
+<p>Par la dynamique : seule la composante du poids le long du plan agit, donc <span class="f">m·a = m·g·sin30°</span>, d'où <span class="f">a = g·sin30° = 9,81·0,5 = 4,91 m/s²</span> (la masse se simplifie). Par l'énergie : <span class="f">ΔEc = W(poids) = m·g·d·sin30°</span>, soit <span class="f">½·m·v² = m·g·d·sin30°</span>, donc <span class="f">v = √(2·g·d·sin30°) = √(2·4,91·2) = √19,64 ≈ 4,43 m/s</span>.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Appliquer le PFD dans un référentiel non galiléen sans introduire les forces d'inertie.</li>
+<li>Confondre vitesse et accélération au sommet du projectile : la vitesse y est horizontale et non nulle, l'accélération vaut <span class="f">g</span> verticalement.</li>
+<li>Se tromper de signe dans les projections sur les axes.</li>
+<li>Oublier que la masse se simplifie fréquemment dans les équations.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="frottements.html">Frottements de Coulomb : adhérence et glissement →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

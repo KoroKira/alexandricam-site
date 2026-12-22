@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribuer · AlexandrIcam</title>
+<meta name="description" content="Proposer une fiche, relire, transmettre AlexandrIcam aux promos suivantes.">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="fiches/">Fiches</a><a href="outils.html">Outils</a><a href="recettes.html">Recettes</a><a href="jeux.html">Jeux</a><a href="espace-icam.html">Espace ICAM</a><a href="contribuer.html" aria-current="page">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>Contribuer</h1>
+<p>AlexandrIcam tient parce que des étudiants écrivent pour les suivants. Une fiche qui t'a sauvé un DS peut sauver le DS de quelqu'un d'autre l'an prochain.</p>
+<h2>Comment ça marche</h2>
+<ol>
+<li>Tu proposes une fiche : titre, matière, niveau, plan ou texte complet.</li>
+<li>Un relecteur vérifie les formules, l'exemple et l'exercice. Rien n'est publié sans relecture nommée.</li>
+<li>La fiche part en ligne avec ton nom d'auteur, si tu le souhaites.</li>
+<li>Les erreurs signalées sont corrigées et l'historique reste visible dans le repo.</li>
+</ol>
+<h2>Proposer une fiche (démonstration)</h2>
+<p class="muted">Formulaire de démonstration sur cette version : rien n'est envoyé. En attendant l'hébergement définitif, les propositions passent par les issues du repo GitHub du projet.</p>
+<div class="outil">
+<form id="contrib-form">
+<div class="grille-champs">
+<div class="champ"><label for="c-titre">Titre de la fiche</label><input id="c-titre" required></div>
+<div class="champ"><label for="c-matiere">Matière</label>
+<select id="c-matiere"><option>Mécanique</option><option>Maths</option><option>Physique</option><option>Thermodynamique</option><option>Électricité</option><option>Informatique</option></select></div>
+<div class="champ"><label for="c-niveau">Niveau</label>
+<select id="c-niveau"><option>A1</option><option>A2</option><option>A3</option></select></div>
+<div class="champ"><label for="c-auteur">Nom d'auteur affiché (optionnel)</label><input id="c-auteur"></div>
+</div>
+<div class="champ"><label for="c-resume">Résumé en une phrase</label><input id="c-resume" required></div>
+<div class="champ"><label for="c-texte">Plan ou texte de la fiche</label><textarea id="c-texte" rows="7" required></textarea></div>
+<button class="action" type="submit">Prévisualiser la proposition</button>
+<div class="resultat" id="contrib-apercu" role="status"></div>
+</form>
+</div>
+<h2>Transmission</h2>
+<p>Le site est fait pour être repris : code et fiches dans un repo public, guide de contribution et de modération dans le README, deux administrateurs minimum. Quand une promo part, la suivante prend les clés, pas un mot de passe griffonné.</p>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="fiches/">Fiches</a><a href="outils.html">Outils</a>
+<a href="recettes.html">Recettes</a><a href="jeux.html">Jeux</a>
+<a href="espace-icam.html">Espace ICAM</a><a href="contribuer.html">Contribuer</a>
+<a href="mentions-legales.html">Mentions légales</a>
+<a href="confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

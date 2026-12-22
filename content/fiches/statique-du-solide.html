@@ -1,0 +1,46 @@
+<h2>L'idée</h2>
+<p>La statique du solide étudie les conditions d'équilibre d'un corps indéformable soumis à des actions extérieures. Le principe fondamental de la statique (PFS) repose sur deux hypothèses : le solide est supposé <strong>indéformable</strong> et l'étude est menée dans un <strong>référentiel galiléen</strong>. Le PFS s'énonce ainsi : la somme vectorielle des forces extérieures appliquées au solide est nulle, et la somme des moments de ces forces en un point quelconque est nulle. Le choix du point pour le bilan des moments est libre, à condition de le préciser : le moment résultant est nul en tout point si le solide est en équilibre.</p>
+<h2>Méthode</h2>
+<p>La résolution d'un problème de statique suit une démarche rigoureuse :</p>
+<ol>
+<li><strong>Isoler le système</strong> étudié et délimiter sa frontière.</li>
+<li>Faire le <strong>bilan des actions extérieures</strong> : forces appliquées (charges, poids) et réactions des liaisons.</li>
+<li>Choisir un <strong>point de moment</strong> stratégique, par exemple le point où passent le plus d'inconnues, afin de les éliminer des équations.</li>
+<li>Écrire les équations du PFS : en plan, 3 équations (2 de force, 1 de moment) ; dans l'espace, 6 équations.</li>
+<li>Comparer le nombre d'équations au nombre d'inconnues : si les deux sont égaux, le système est <strong>isostatique</strong> et on peut le résoudre.</li>
+</ol>
+<p>Les liaisons usuelles et leurs inconnues usuelles sont à connaître :</p>
+<table>
+<tr><th>Liaison</th><th>Inconnues (plan)</th><th>Réactions associées</th></tr>
+<tr><td>Appui simple</td><td>1</td><td>une réaction perpendiculaire à la surface d'appui</td></tr>
+<tr><td>Articulation plane</td><td>2</td><td>deux composantes de réaction dans le plan</td></tr>
+<tr><td>Encastrement plan</td><td>3</td><td>deux composantes de force et un moment de réaction</td></tr>
+</table>
+<h2>Formules à retenir</h2>
+<ul>
+<li>PFS : <span class="f">Σ F_ext = 0</span> et <span class="f">Σ M_A(F_ext) = 0</span> en un point A quelconque.</li>
+<li>Moment d'une force en A : <span class="f">M_A = AB ∧ F</span>, de norme <span class="f">M = F · d</span> où <span class="f">d</span> est le bras de levier perpendiculaire.</li>
+<li>Poids : <span class="f">P = m·g</span> avec <span class="f">g ≈ 9,81 m/s²</span>, appliqué au centre de gravité.</li>
+<li>Charge répartie uniforme de résultante <span class="f">q·L</span> : appliquée au milieu de la zone chargée.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Une poutre horizontale <span class="f">AB</span> de longueur <span class="f">L = 4 m</span> repose sur un appui simple en A et un appui simple en B. Une charge verticale <span class="f">P = 1000 N</span> dirigée vers le bas est appliquée à <span class="f">1 m</span> de A. Le poids de la poutre est négligé. Les réactions verticales en A et B sont notées <span class="f">R_A</span> et <span class="f">R_B</span>, dirigées vers le haut (convention positive vers le haut).</p>
+<p>Équilibre des forces verticales : <span class="f">R_A + R_B − 1000 = 0</span>, soit <span class="f">R_A + R_B = 1000</span>.</p>
+<p>Moment en A (positif dans le sens trigonométrique) : <span class="f">4·R_B − 1·1000 = 0</span>, d'où <span class="f">R_B = 250 N</span>. On en déduit <span class="f">R_A = 1000 − 250 = 750 N</span>.</p>
+<p><strong>Vérification</strong> par le moment en B : <span class="f">−4·R_A + 3·1000 = 0</span> donne <span class="f">R_A = 750 N</span>, ce qui confirme le résultat.</p>
+<h2>Exercice</h2>
+<p>La même poutre, de longueur <span class="f">L = 3 m</span>, repose sur deux appuis simples en A et B. Elle supporte une charge concentrée <span class="f">P = 600 N</span> au centre, ainsi que son poids propre, réparti uniformément, de résultante totale <span class="f">300 N</span> appliquée elle aussi au centre. Déterminez les réactions d'appui <span class="f">R_A</span> et <span class="f">R_B</span>.</p>
+<details><summary>Correction</summary>
+<p>Les deux charges verticales vers le bas sont appliquées au même point (le centre), à <span class="f">1,5 m</span> de A et de B. La résultante totale vaut <span class="f">600 + 300 = 900 N</span>.</p>
+<p>Équilibre vertical : <span class="f">R_A + R_B = 900</span>.</p>
+<p>Moment en A : <span class="f">3·R_B − 1,5·900 = 0</span>, donc <span class="f">R_B = 1350/3 = 450 N</span>, puis <span class="f">R_A = 900 − 450 = 450 N</span>.</p>
+<p>Vérification par le moment en B : <span class="f">−3·R_A + 1,5·900 = 0</span> donne bien <span class="f">R_A = 450 N</span>. Par symétrie de chargement, l'égalité <span class="f">R_A = R_B = 450 N</span> était prévisible.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Oublier le poids propre quand l'énoncé ne dit pas explicitement qu'il est négligeable : ici, il compte pour 300 N.</li>
+<li>Se tromper de bras de levier : la distance dans le calcul du moment est la distance <strong>perpendiculaire</strong> entre le point de moment et la droite d'action de la force.</li>
+<li>Erreurs de signes : choisir une convention (par exemple positif vers le haut et sens trigonométrique) et s'y tenir pour toutes les équations.</li>
+<li>Conclure sans vérifier par une équation non utilisée (ici le moment en B) : cette vérification détecte la plupart des erreurs de calcul.</li>
+<li>Compter les inconnues d'une liaison de travers : un appui simple compte pour 1 inconnue, pas pour 2 ; une articulation plane pour 2, un encastrement plan pour 3.</li>
+</ul>

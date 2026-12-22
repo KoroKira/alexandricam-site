@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amplificateur opérationnel · AlexandrIcam</title>
+<meta name="description" content="Modèle idéal, régime linéaire et saturé, montages inverseur, non-inverseur, suiveur et limites réelles.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Électricité">Électricité</a> · Niveau A2 · 4 min de lecture</p>
+<h1>Amplificateur opérationnel</h1>
+<p class="baseline">Modèle idéal, régime linéaire et saturé, montages inverseur, non-inverseur, suiveur et limites réelles.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>L'amplificateur opérationnel (AOP) est un circuit intégré à gain différentiel très élevé, alimenté symétriquement (souvent <span class="f">±15 V</span>). Deux régimes existent : le régime <strong>linéaire</strong>, qui exige une contre-réaction négative (une partie de la sortie est renvoyée sur l'entrée <span class="f">−</span>) et une sortie restant entre les saturations, et le régime <strong>saturé</strong> en boucle ouverte, en comparateur ou en cas de demande de sortie excessive, où la sortie bascule à <span class="f">±V_sat</span> (environ <span class="f">±13,5 V</span> pour <span class="f">±15 V</span> d'alimentation).</p>
+<h2>Méthode</h2>
+<p>Identifier d'abord le régime : contre-réaction négative présente → régime linéaire possible, à confirmer en vérifiant que la sortie calculée reste entre les saturations ; boucle ouverte ou réaction positive → saturé. En linéaire, le modèle idéal donne <span class="f">v₊ = v₋</span> (et <span class="f">i₊ = i₋ = 0</span>, impédances d'entrée infinies) ; si <span class="f">v₊ = 0</span>, on parle de <strong>masse virtuelle</strong> en <span class="f">v₋</span>. Appliquer ensuite la loi des nœuds en <span class="f">v₋</span>.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Modèle idéal : <span class="f">i₊ = i₋ = 0</span>, gain différentiel infini, donc en linéaire <span class="f">v₊ = v₋</span>.</li>
+<li>Montage inverseur : <span class="f">G = V_s/V_e = −R₂/R₁</span>.</li>
+<li>Montage non-inverseur : <span class="f">G = 1 + R₂/R₁</span>.</li>
+<li>Suiveur : <span class="f">G = 1</span> (<span class="f">V_s = V_e</span>).</li>
+<li>Sommateur : <span class="f">V_s = −(R₂/R₁)·(V₁ + V₂ + …)</span> si chaque entrée a la même résistance <span class="f">R₁</span> et la contre-réaction vaut <span class="f">R₂</span> ; intégrateur : <span class="f">V_s = −(1/(R·C))·∫V_e dt</span>.</li>
+<li>Limites réelles : saturation à <span class="f">±V_sat</span>, slew rate (vitesse maximale de variation de <span class="f">V_s</span>), produit gain-bande, courants d'entrée faibles mais non nuls.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Montage inverseur : <span class="f">R₁ = 10 kΩ</span>, <span class="f">R₂ = 100 kΩ</span>, alimentation <span class="f">±15 V</span>, <span class="f">V_e = 0,5 V</span>.</p>
+<ol>
+<li>Contre-réaction présente → régime linéaire, <span class="f">v₋ = v₊ = 0</span> (masse virtuelle).</li>
+<li>Gain : <span class="f">G = −100/10 = −10</span> ; <span class="f">V_s = −10 × 0,5 = −5,0 V</span>, dans les limites <span class="f">±13,5 V</span> : le régime linéaire est valide.</li>
+<li>Courant dans <span class="f">R₁</span> : <span class="f">I = (V_e − 0)/R₁ = 0,5/10000 = 50 µA</span>. Comme <span class="f">i₋ = 0</span>, ce courant traverse entièrement <span class="f">R₂</span> : <span class="f">V_s = 0 − 50 µA × 100 kΩ = −5,0 V</span>. ✓</li>
+</ol>
+<p><strong>Lecture du résultat :</strong> le gain de <span class="f">−10</span> ne dépend que du rapport des résistances, pas des caractéristiques internes de l'AOP : c'est tout l'intérêt de la contre-réaction, qui rend le montage précis et stable. En pratique, on choisit des résistances dans la gamme du kilo-ohm au méga-ohm : trop faibles, elles demandent un courant de sortie excessif ; trop fortes, les courants d'entrée réels et le bruit deviennent gênants. Le produit gain-bande impose une autre limite : pour un AOP de produit gain-bande <span class="f">1 MHz</span> monté en gain <span class="f">10</span>, la bande passante tombe à environ <span class="f">100 kHz</span>.</p>
+<h2>Exercice</h2>
+<p>Montage non-inverseur : <span class="f">R₁ = 10 kΩ</span> vers la masse, <span class="f">R₂ = 30 kΩ</span>. Calculer le gain, puis la sortie pour <span class="f">V_e = 1,2 V</span>, puis pour <span class="f">V_e = 5 V</span> avec une alimentation <span class="f">±15 V</span>. Expliquer le résultat du second cas.</p>
+<details><summary>Correction</summary>
+<p>Gain : <span class="f">G = 1 + R₂/R₁ = 1 + 30/10 = 4</span>. Pour <span class="f">V_e = 1,2 V</span> : <span class="f">V_s = 4 × 1,2 = 4,8 V</span>, dans les limites. Pour <span class="f">V_e = 5 V</span> : <span class="f">V_s</span> théorique <span class="f">= 4 × 5 = 20 V</span>, impossible car supérieur à <span class="f">V_sat ≈ +13,5 V</span> : l'AOP sature et <span class="f">V_s ≈ +13,5 V</span>. Le régime linéaire (<span class="f">v₊ = v₋</span>) cesse d'être valable en saturation.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Appliquer <span class="f">v₊ = v₋</span> sans contre-réaction (comparateur saturé) : faux.</li>
+<li>Oublier le signe moins du montage inverseur.</li>
+<li>Annoncer une <span class="f">V_s</span> au-delà des tensions d'alimentation.</li>
+<li>Croire que <span class="f">i₋ = 0</span> implique un courant nul dans <span class="f">R₁</span>/<span class="f">R₂</span> : le courant circule, il ne rentre pas dans l'AOP.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="second-principe.html">← Thermodynamique : second principe et entropie</a><span class="meta">Fiche précédente</span></li><li><a href="lois-de-kirchhoff.html">Lois de Kirchhoff et réseaux résistifs →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
