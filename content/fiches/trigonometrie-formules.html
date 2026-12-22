@@ -1,0 +1,30 @@
+<h2>L'idée</h2>
+<p>La trigonométrie relie angles et rapports de longueurs dans le cercle unité et les triangles. Les formules d'addition permettent de calculer des valeurs exactes, la duplication relie <span class="f">cos 2x</span> à <span class="f">cos²x</span>, et les lois d'Al-Kashi et des sinus résolvent des triangles quelconques. En mécanique, toute force se projette sur des axes selon des cosinus et des sinus ; en électricité, les signaux alternatifs sont des sinusoïdes dont la phase se traite avec ces mêmes formules. La formule d'Euler, <span class="f">e^(ix) = cos x + i sin x</span>, fait le pont avec les nombres complexes et fonde l'analyse de Fourier. La trigonométrie est donc un outil de base pour modéliser les phénomènes périodiques, les rotations et les projections en ingénierie.</p>
+<h2>Méthode</h2>
+<p>Sur le cercle unité, <span class="f">cos x</span> est l'abscisse et <span class="f">sin x</span> l'ordonnée. Formules d'addition : <span class="f">cos(a+b) = cos a cos b − sin a sin b</span> et <span class="f">sin(a+b) = sin a cos b + cos a sin b</span>. Duplication : <span class="f">cos 2x = cos²x − sin²x</span>, <span class="f">sin 2x = 2 sin x cos x</span>. Al-Kashi : <span class="f">c² = a² + b² − 2ab cos C</span>. Loi des sinus : <span class="f">a/sin A = b/sin B = c/sin C</span>. Pour résoudre une équation, on cherche les angles du cercle trigonométrique correspondant à la valeur donnée. En pratique, pour les formules d'addition, on décompose l'angle en une somme d'angles remarquables ; pour Al-Kashi, on identifie précisément l'angle compris entre les deux côtés connus ; pour les équations, on lit les solutions sur le cercle unité puis on ajoute les périodes. Les conditions d'application sont simples : Al-Kashi exige deux côtés et l'angle compris, la loi des sinus s'emploie quand on connaît un angle et son côté opposé. Ces formules se retrouvent dans le calcul vectoriel (produit scalaire), dans l'étude des oscillations et dans la résolution des équations différentielles du second ordre.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li><span class="f">cos(a+b) = cos a cos b − sin a sin b</span></li>
+<li><span class="f">sin(a+b) = sin a cos b + cos a sin b</span></li>
+<li><span class="f">cos 2x = cos²x − sin²x</span></li>
+<li><span class="f">sin 2x = 2 sin x cos x</span></li>
+<li><span class="f">c² = a² + b² − 2ab cos C</span></li>
+<li><span class="f">a/sin A = b/sin B = c/sin C</span></li>
+</ul>
+<p>Deux compléments servent constamment. La relation fondamentale <span class="f">cos²x + sin²x = 1</span> permet de passer du cosinus au sinus, au signe près, que le quadrant fixe. Les formules de linéarisation, <span class="f">cos²x = (1 + cos 2x)/2</span> et <span class="f">sin²x = (1 − cos 2x)/2</span>, transforment un carré en cosinus d'angle double : c'est l'outil qui rend intégrables les puissances de sinus et cosinus et qui donne la valeur moyenne d'un signal sinusoïdal au carré, au cœur des calculs de puissance en électricité.</p>
+<h2>Exemple traité</h2>
+<p>On écrit <span class="f">75° = 45° + 30°</span>. Alors <span class="f">cos 75° = cos 45° cos 30° − sin 45° sin 30° = (√2/2)(√3/2) − (√2/2)(1/2) = (√6 − √2)/4 ≈ 0,259</span>. La décomposition en angles remarquables évite toute approximation intermédiaire et fournit la valeur exacte, utile ensuite pour linéariser ou intégrer.</p>
+<h2>Exercice</h2>
+<p>Dans un triangle, <span class="f">a = 5</span>, <span class="f">b = 7</span> et l'angle <span class="f">C = 60°</span> est compris entre ces deux côtés. Calculer <span class="f">c</span> par Al-Kashi. Résoudre aussi <span class="f">cos x = 1/2</span> sur <span class="f">[0, 2π[</span>.</p>
+<details><summary>Correction</summary>
+<p>Al-Kashi donne <span class="f">c² = 25 + 49 − 2 × 5 × 7 × 0,5 = 39</span>, donc <span class="f">c = √39 ≈ 6,24</span>. Pour l'équation, <span class="f">cos x = 1/2</span> donne <span class="f">x = π/3</span> ou <span class="f">x = 5π/3</span> sur <span class="f">[0, 2π[</span>. Les deux solutions correspondent aux deux points du cercle unité d'abscisse <span class="f">1/2</span>, symétriques par rapport à l'axe des abscisses.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Inverser le signe dans <span class="f">cos(a+b)</span>.</li>
+<li>Oublier le facteur 2 dans <span class="f">sin 2x</span>.</li>
+<li>Appliquer Al-Kashi avec le mauvais angle.</li>
+<li>Confondre degrés et radians dans les équations.</li>
+<li>Oublier la seconde solution sur un intervalle de longueur <span class="f">2π</span>.</li>
+<li>Utiliser la loi des sinus avec deux côtés et un angle non compris sans discuter l'ambiguïté : deux triangles peuvent convenir.</li>
+</ul>

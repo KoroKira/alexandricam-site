@@ -1,0 +1,30 @@
+<h2>L'idée</h2>
+<p>La transformée de Laplace transforme une équation différentielle en équation algébrique en passant du domaine temps t au domaine complexe p. L'intérêt est immédiat : les dérivées temporelles deviennent de simples multiplications par p, et les conditions initiales sont intégrées dès la transformation. C'est l'outil standard de l'automaticien et de l'électronicien pour étudier la réponse d'un système linéaire (circuit RLC, asservissement, mécanique) soumis à une entrée quelconque, notamment des échelons ou des impulsions. Le domaine complexe p encode à la fois l'amortissement et la fréquence propre du système, ce qui donne une lecture directe de la stabilité via la position des pôles.</p>
+<h2>Méthode</h2>
+<p>Définition : L{f}(p) = ∫₀^∞ e⁻ᵖᵗ f(t)dt, définie pour les fonctions causales (nulles pour t &lt; 0). Propriété clé : L{f'}(p) = pF(p) - f(0), et L{f''}(p) = p²F(p) - pf(0) - f'(0). La méthode pas à pas pour résoudre une EDO linéaire à coefficients constants : première étape, transformer les deux membres avec les conditions initiales ; deuxième étape, isoler Y(p) sous forme rationnelle ; troisième étape, décomposer en éléments simples en distinguant pôles simples, pôles multiples et pôles complexes conjugués ; quatrième étape, revenir au domaine temporel par transformée inverse en utilisant la table des transformées usuelles : échelon, exponentielle, sinus, cosinus, rampe. Conditions d'application : l'unicité de la solution exige f continue par morceaux et d'exponentielle bornée. Lien avec le programme : la transformée de Laplace se généralise en transformée en Z pour les systèmes échantillonnés, et le diagramme de Bode se lit sur la fonction de transfert évaluée sur l'axe imaginaire.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li><span class="f">F(p) = ∫₀^∞ e⁻ᵖᵗ f(t)dt</span></li>
+<li><span class="f">L{f'} = pF(p) - f(0)</span>, <span class="f">L{f''} = p²F(p) - pf(0) - f'(0)</span></li>
+<li><span class="f">L{1} = 1/p</span>, <span class="f">L{eᵃᵗ} = 1/(p-a)</span>, <span class="f">L{t} = 1/p²</span></li>
+<li><span class="f">L{sin(ωt)} = ω/(p²+ω²)</span>, <span class="f">L{cos(ωt)} = p/(p²+ω²)</span></li>
+<li>Translation : <span class="f">L{eᵃᵗf(t)} = F(p-a)</span> ; retard : <span class="f">L{f(t-a)u(t-a)} = e⁻ᵃᵖF(p)</span></li>
+<li>Inverse par éléments simples : <span class="f">1/(p-a) ↔ eᵃᵗ</span>, <span class="f">1/p ↔ 1</span></li>
+</ul>
+<p>La lecture des pôles complète la méthode. Chaque pôle de la transformée, c'est-à-dire chaque racine du dénominateur, correspond à un mode propre du système : un pôle réel négatif donne une exponentielle décroissante, une paire de pôles complexes conjugués à partie réelle négative donne une oscillation amortie, et un pôle à partie réelle positive signale un mode qui croît sans borne, donc un système instable. C'est pour cela qu'en automatique on étudie la position des pôles avant même de calculer la réponse complète : elle décide de la stabilité et de l'allure qualitative de la réponse, régime transitoire puis régime permanent. Le théorème de la valeur finale, quand il s'applique, donne directement la limite de la réponse sans revenir dans le domaine temporel.</p>
+<h2>Exemple traité</h2>
+<p>Résoudre y'+3y=6, y(0)=0. C'est le modèle d'un circuit RC soumis à une tension constante. Par Laplace : pY + 3Y = 6/p, donc Y = 6/(p(p+3)). Décomposition : Y = 2/p - 2/(p+3). Inverse : y(t) = 2(1 - e⁻³ᵗ) pour t ≥ 0. Interprétation : la solution part de 0 et tend vers le régime permanent 2 avec une constante de temps 1/3, ce que confirme l'analyse directe du circuit.</p>
+<h2>Exercice</h2>
+<p>Déterminer l'originale de F(p) = (p+4)/((p+1)(p+3)).</p>
+<details><summary>Correction</summary>
+<p>Décomposition en éléments simples : (p+4)/((p+1)(p+3)) = A/(p+1) + B/(p+3). Par identification, A = 1,5 et B = -0,5. Donc F(p) = 1,5/(p+1) - 0,5/(p+3). L'originale est f(t) = 1,5e⁻ᵗ - 0,5e⁻³ᵗ pour t ≥ 0.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Oublier les conditions initiales dans L{f'} ou L{f''}.</li>
+<li>Confondre domaine t et domaine p après transformation.</li>
+<li>Se tromper dans la décomposition en éléments simples, surtout avec pôles multiples.</li>
+<li>Oublier le domaine de validité t ≥ 0 pour l'originale.</li>
+<li>Appliquer la translation dans le mauvais sens : eᵃᵗ décale p en p-a, pas l'inverse.</li>
+<li>Conclure à la stabilité sans regarder le signe de la partie réelle des pôles.</li>
+</ul>

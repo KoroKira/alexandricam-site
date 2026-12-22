@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithmes de tri et complexités · AlexandrIcam</title>
+<meta name="description" content="Tris quadratiques contre tris en n log n : insertion, fusion, rapide, stabilité et choix selon les données.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Informatique">Informatique</a> · Niveau A2 · 5 min de lecture</p>
+<h1>Algorithmes de tri et complexités</h1>
+<p class="baseline">Tris quadratiques contre tris en n log n : insertion, fusion, rapide, stabilité et choix selon les données.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Un algorithme de tri ordonne une séquence de <span class="f">n</span> éléments selon une relation d'ordre. On distingue les tris simples en <span class="f">O(n²)</span> — insertion, sélection, bulles — adaptés aux petites tailles ou aux données presque triées, et les tris efficaces en <span class="f">O(n log n)</span> en moyenne — fusion et rapide — indispensables pour les grandes tailles. Le tri par tas (heap sort) atteint aussi <span class="f">O(n log n)</span> au pire cas. Deux propriétés qualifient un tri : la stabilité (conservation de l'ordre relatif des éléments égaux) et le caractère « en place » (tri effectué en mémoire constante, sans tableau auxiliaire proportionnel à <span class="f">n</span>). Toute comparaison de deux algorithmes passe par le nombre d'opérations élémentaires, que l'on traduit ensuite en temps via la vitesse de la machine.</p>
+<h2>Méthode</h2>
+<p>Tri par insertion : on parcourt le tableau et on insère chaque élément à sa place dans la partie déjà triée, par décalages — pire cas <span class="f">n(n−1)/2</span> comparaisons quand le tableau est trié en sens inverse, mais <span class="f">O(n)</span> si déjà trié. Tri par sélection : on cherche le minimum du reste et on l'échange avec la première position non triée, toujours <span class="f">n(n−1)/2</span> comparaisons. Tri à bulles : on compare les voisins et on les échange ; avec un indicateur d'arrêt, il devient linéaire sur un tableau déjà trié. Tri fusion : diviser pour régner — on coupe en deux, on trie récursivement chaque moitié, puis on fusionne en <span class="f">O(n)</span> ; coût <span class="f">O(n log n)</span>, mais pas en place (tableau auxiliaire). Tri rapide : on choisit un pivot, on partitionne, on trie récursivement ; <span class="f">O(n log n)</span> en moyenne, en place, stable ou non selon l'implémentation, mais <span class="f">O(n²)</span> au pire cas (pivot extrême, tableau déjà trié avec mauvais choix de pivot). Borne inférieure : tout tri par comparaison exige au moins <span class="f">Ω(n log n)</span> comparaisons, car il y a <span class="f">n!</span> ordres possibles et un arbre de décision binaire de hauteur <span class="f">h</span> a au plus <span class="f">2ʰ</span> feuilles, d'où <span class="f">h ≥ log₂(n!)</span> ≈ <span class="f">n log₂ n</span>. Choix pratique : insertion pour petit <span class="f">n</span> ou données presque triées, rapide/fusion pour grand <span class="f">n</span>.</p>
+<h2>Formules à retenir</h2>
+<p>Insertion/sélection/bulles : <span class="f">O(n²)</span>, pire cas insertion/sélection <span class="f">n(n−1)/2</span> comparaisons. Fusion et rapide : <span class="f">O(n log n)</span> en moyenne ; tri rapide pire cas <span class="f">O(n²)</span> ; tri fusion pas en place. Tri par tas : <span class="f">O(n log n)</span> pire cas. Borne inférieure des tris par comparaison : <span class="f">Ω(n log n)</span> car <span class="f">log₂(n!) ≈ n·log₂ n</span>. Coût temporel : <span class="f">t = nombre d'opérations / débit</span> (opérations par seconde).</p>
+<h2>Exemple traité</h2>
+<p>Pour <span class="f">n = 1000</span>, pire cas du tri par insertion : <span class="f">n(n−1)/2 = 1000×999/2 = 499 500</span> comparaisons. Tri fusion, ordre de grandeur : <span class="f">n·log₂(n) = 1000 × log₂(1000)</span>. Or <span class="f">log₂(1000) = ln(1000)/ln(2) ≈ 6,9078/0,6931 ≈ 9,966</span>, donc <span class="f">≈ 1000 × 9,966 = 9 966</span> comparaisons. Rapport : <span class="f">499 500 / 9 966 ≈ 50,1</span> — le tri par insertion demande environ 50 fois plus de comparaisons que le tri fusion sur cet effectif.</p>
+<h2>Exercice</h2>
+<p>Pour <span class="f">n = 1 000 000</span>, estimer <span class="f">n²/2</span> et <span class="f">n·log₂(n)</span>, puis calculer le temps d'exécution de chacun sur une machine réalisant <span class="f">10⁸</span> opérations par seconde.</p>
+<details><summary>Correction</summary><p><span class="f">n²/2 = (10⁶)²/2 = 10¹²/2 = 5×10¹¹</span> opérations. <span class="f">log₂(10⁶) = 6·log₂(10) ≈ 6 × 3,3219 = 19,932</span>, donc <span class="f">n·log₂(n) = 10⁶ × 19,932 ≈ 1,993×10⁷</span> opérations. Temps insertion : <span class="f">t = 5×10¹¹ / 10⁸ = 5 000 s</span>, soit environ 1 h 23 min 20 s. Temps fusion/rapide : <span class="f">t = 1,993×10⁷ / 10⁸ = 0,1993 s ≈ 0,20 s</span>. Le tri en <span class="f">O(n log n)</span> est donc environ 25 000 fois plus rapide ici.</p></details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre complexité moyenne et pire cas du tri rapide : <span class="f">O(n log n)</span> en moyenne, mais <span class="f">O(n²)</span> si le pivot est systématiquement extrême.</li>
+<li>Oublier que la borne <span class="f">Ω(n log n)</span> ne concerne que les tris par comparaison : les tris par comptage/radix peuvent faire mieux sur des entiers bornés.</li>
+<li>Dire que le tri fusion est « en place » : il nécessite un tableau auxiliaire de taille <span class="f">O(n)</span>.</li>
+<li>Confondre stabilité et caractère en place : le tri rapide classique est en place mais instable ; le tri fusion est stable mais pas en place.</li>
+<li>Dans les calculs de temps, mélanger unités (opérations, milliers d'opérations) ou diviser dans le mauvais sens (<span class="f">débit / opérations</span> au lieu de <span class="f">opérations / débit</span>).</li>
+<li>Choisir le tri par insertion pour <span class="f">n = 10⁶</span> sans regarder l'ordre des données : il n'est rapide que si le tableau est déjà presque trié, sinon un tri en <span class="f">O(n log n)</span> s'impose.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="regime-sinusoidal-impedances.html">← Régime sinusoïdal et impédances complexes</a><span class="meta">Fiche précédente</span></li><li><a href="bases-de-donnees-sql.html">Bases de données et SQL →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
+</body>
+</html>

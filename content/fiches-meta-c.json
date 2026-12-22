@@ -1,0 +1,137 @@
+[
+ {
+  "slug": "mecanique-des-fluides-bernoulli",
+  "titre": "Bernoulli et pertes de charge",
+  "matiere": "Mécanique",
+  "niveau": "A2",
+  "resume": "Bernoulli généralisé, Venturi, Pitot et pertes de charge régulière et singulière dans les conduites.",
+  "motsCles": "Bernoulli Venturi Pitot perte de charge Darcy-Weisbach Reynolds conduite débit",
+  "lecture": 5
+ },
+ {
+  "slug": "vibrations-systemes-masse-ressort",
+  "titre": "Vibrations : système masse-ressort-amortisseur",
+  "matiere": "Mécanique",
+  "niveau": "A2",
+  "resume": "Pulsation propre, taux d'amortissement, régimes libre et forcé, résonance et facteur d'amplification.",
+  "motsCles": "vibration masse ressort amortissement pulsation propre résonance décrément logarithmique",
+  "lecture": 5
+ },
+ {
+  "slug": "cinematique-du-solide",
+  "titre": "Cinématique du solide",
+  "matiere": "Mécanique",
+  "niveau": "A1",
+  "resume": "Composition des vitesses, rotation autour d'un axe fixe, centre instantané de rotation et roulement sans glissement.",
+  "motsCles": "cinématique solide vitesse accélération rotation Coriolis roulement sans glissement CIR",
+  "lecture": 5
+ },
+ {
+  "slug": "rdm-cisaillement",
+  "titre": "RDM : cisaillement et effort tranchant",
+  "matiere": "Mécanique",
+  "niveau": "A2",
+  "resume": "Formule de Jourawski, distribution parabolique en section rectangulaire et cisaillement des rivets et boulons.",
+  "motsCles": "RDM cisaillement effort tranchant Jourawski rivet contrainte tangentielle module de Coulomb",
+  "lecture": 5
+ },
+ {
+  "slug": "induction-electromagnetique",
+  "titre": "Induction électromagnétique",
+  "matiere": "Physique",
+  "niveau": "A2",
+  "resume": "Loi de Faraday, loi de Lenz, alternateur, auto-induction et énergie magnétique d'une bobine.",
+  "motsCles": "induction Faraday Lenz flux auto-induction inductance alternateur Foucault",
+  "lecture": 6
+ },
+ {
+  "slug": "interferences-diffraction",
+  "titre": "Interférences et diffraction",
+  "matiere": "Physique",
+  "niveau": "A2",
+  "resume": "Différence de marche, trous d'Young et interfrange, diffraction par une fente et réseau.",
+  "motsCles": "interférences diffraction Young interfrange différence de marche fente réseau cohérence",
+  "lecture": 6
+ },
+ {
+  "slug": "transfert-thermique-conduction",
+  "titre": "Transfert thermique par conduction",
+  "matiere": "Thermodynamique",
+  "niveau": "A2",
+  "resume": "Loi de Fourier, résistance thermique, murs multicouches et analogie électrique des transferts de chaleur.",
+  "motsCles": "conduction Fourier résistance thermique flux de chaleur isolant convection mur",
+  "lecture": 5
+ },
+ {
+  "slug": "machines-thermiques-reelles",
+  "titre": "Machines thermiques réelles et irréversibilités",
+  "matiere": "Thermodynamique",
+  "niveau": "A3",
+  "resume": "Rendement réel face à la borne de Carnot, sources d'irréversibilité et COP réel des machines frigorifiques.",
+  "motsCles": "machine thermique rendement Carnot irréversibilité COP entropie créée isentropique",
+  "lecture": 5
+ },
+ {
+  "slug": "changements-de-phase",
+  "titre": "Changements de phase et titre en vapeur",
+  "matiere": "Thermodynamique",
+  "niveau": "A2",
+  "resume": "Palier de changement d'état, chaleur latente, diagrammes et enthalpie d'un mélange liquide-vapeur.",
+  "motsCles": "changement de phase titre en vapeur chaleur latente enthalpie diagramme point critique",
+  "lecture": 5
+ },
+ {
+  "slug": "air-humide-psychrometrie",
+  "titre": "Air humide et psychrométrie",
+  "matiere": "Thermodynamique",
+  "niveau": "A3",
+  "resume": "Humidité relative et absolue, enthalpie de l'air humide, point de rosée et diagramme psychrométrique.",
+  "motsCles": "air humide psychrométrie humidité relative point de rosée enthalpie condensation",
+  "lecture": 5
+ },
+ {
+  "slug": "circuits-rc-rl-transitoires",
+  "titre": "Circuits RC et RL en régime transitoire",
+  "matiere": "Électricité",
+  "niveau": "A2",
+  "resume": "Constante de temps, charge et décharge d'un condensateur, établissement du courant dans une bobine.",
+  "motsCles": "transitoire RC RL constante de temps condensateur bobine exponentielle énergie",
+  "lecture": 5
+ },
+ {
+  "slug": "puissance-electrique-triphase",
+  "titre": "Puissance électrique en triphasé",
+  "matiere": "Électricité",
+  "niveau": "A2",
+  "resume": "Tensions simples et composées, couplages étoile et triangle, puissances P, Q, S et facteur de puissance.",
+  "motsCles": "triphasé puissance étoile triangle facteur de puissance compensation neutre",
+  "lecture": 5
+ },
+ {
+  "slug": "diodes-transistors-bases",
+  "titre": "Diodes et transistors : les bases",
+  "matiere": "Électricité",
+  "niveau": "A2",
+  "resume": "Jonction PN, polarisation d'une LED et transistor bipolaire en amplification et en commutation.",
+  "motsCles": "diode transistor bipolaire LED saturation gain bêta MOSFET jonction PN",
+  "lecture": 5
+ },
+ {
+  "slug": "statistiques-descriptives",
+  "titre": "Statistiques descriptives",
+  "matiere": "Maths",
+  "niveau": "A1",
+  "resume": "Moyenne, médiane, variance, écart-type, quartiles et sensibilité aux valeurs extrêmes.",
+  "motsCles": "statistiques moyenne médiane variance écart-type quartile écart interquartile",
+  "lecture": 5
+ },
+ {
+  "slug": "algorithmes-de-tri",
+  "titre": "Algorithmes de tri et complexités",
+  "matiere": "Informatique",
+  "niveau": "A2",
+  "resume": "Tris quadratiques contre tris en n log n : insertion, fusion, rapide, stabilité et choix selon les données.",
+  "motsCles": "tri insertion fusion rapide complexité stabilité algorithme n log n",
+  "lecture": 5
+ }
+]
