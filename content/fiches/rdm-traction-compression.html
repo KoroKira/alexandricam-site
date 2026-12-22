@@ -1,0 +1,42 @@
+<h2>L'idée</h2>
+<p>La résistance des matériaux (RDM) relie les efforts appliqués à une pièce aux déformations qu'elle subit. En <strong>traction</strong> (effort qui allonge la barre) ou en <strong>compression</strong> (effort qui la raccourcit), on définit la <strong>contrainte normale</strong> <span class="f">σ</span>, homogène à une pression, et la <strong>déformation</strong> <span class="f">ε</span>, sans unité. Dans le domaine élastique, ces deux grandeurs sont proportionnelles : c'est la loi de Hooke. La plastification (déformation permanente) commence lorsque la contrainte atteint la limite élastique <span class="f">R_e</span> du matériau.</p>
+<h2>Méthode</h2>
+<p>Pour étudier une barre en traction ou compression :</p>
+<ol>
+<li>Calculer la section droite <span class="f">S</span> de la barre (pour une section circulaire : <span class="f">S = π·d²/4</span>).</li>
+<li>Calculer la contrainte : <span class="f">σ = F/S</span>, avec <span class="f">F</span> en N et <span class="f">S</span> en m² (ou directement en N/mm² = MPa).</li>
+<li>Vérifier que <span class="f">σ ≤ R_e</span> pour rester dans le domaine élastique, ou comparer à la contrainte admissible <span class="f">σ_adm = R_e/s</span> avec le coefficient de sécurité <span class="f">s</span>.</li>
+<li>Calculer l'allongement <span class="f">ΔL = F·L/(E·S)</span> si l'on reste dans le domaine élastique.</li>
+</ol>
+<p>Pour un dimensionnement, on part de la condition de résistance <span class="f">S ≥ F/σ_adm</span> et l'on en déduit la dimension minimale.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Contrainte normale (traction positive) : <span class="f">σ = F/S</span>.</li>
+<li>Déformation : <span class="f">ε = ΔL/L</span> (sans unité, souvent exprimée en %).</li>
+<li>Loi de Hooke (domaine élastique) : <span class="f">σ = E·ε</span>.</li>
+<li>Allongement : <span class="f">ΔL = F·L/(E·S) = σ·L/E</span>.</li>
+<li>Module d'Young : acier <span class="f">E ≈ 210 GPa = 210 000 MPa</span>, aluminium <span class="f">E ≈ 70 GPa</span>.</li>
+<li>Limite élastique de l'acier courant : <span class="f">R_e ≈ 235 MPa</span>.</li>
+<li>Contrainte admissible : <span class="f">σ_adm = R_e/s</span> ; condition de résistance : <span class="f">S ≥ F/σ_adm</span>.</li>
+<li>En compression, les pièces élancées peuvent subir le <strong>flambement</strong> avant d'atteindre <span class="f">R_e</span> : c'est une limite du modèle simple de compression.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Une barre d'acier de diamètre <span class="f">d = 10 mm</span> et de longueur <span class="f">L = 1 m</span> est soumise à une traction <span class="f">F = 10 kN = 10 000 N</span>.</p>
+<p>Section : <span class="f">S = π·d²/4 = π·(10 mm)²/4 ≈ 78,5 mm² = 78,5·10⁻⁶ m²</span>.</p>
+<p>Contrainte : <span class="f">σ = 10 000 N / 78,5·10⁻⁶ m² ≈ 1,27·10⁸ Pa ≈ 127 MPa</span> (soit 10 000/78,5 ≈ 127 N/mm²).</p>
+<p>Allongement avec <span class="f">E = 210 GPa = 210·10⁹ Pa</span> : <span class="f">ΔL = F·L/(E·S) = (10 000 · 1)/(210·10⁹ · 78,5·10⁻⁶) ≈ 6,06·10⁻⁴ m ≈ 0,61 mm</span>.</p>
+<p><strong>Conclusion</strong> : <span class="f">σ ≈ 127 MPa &lt; R_e ≈ 235 MPa</span> : la barre reste dans le domaine élastique, avec une marge confortable.</p>
+<h2>Exercice</h2>
+<p>On doit dimensionner une barre soumise à une traction <span class="f">F = 25 kN</span>, avec une contrainte admissible <span class="f">σ_adm = 150 MPa</span>. Déterminez la section minimale, le diamètre minimal, puis choisissez un diamètre commercial de 16 mm et calculez la contrainte réelle.</p>
+<details><summary>Correction</summary>
+<p>Section minimale : <span class="f">S_min = F/σ_adm = 25 000 N / 150 N/mm² ≈ 166,7 mm²</span>.</p>
+<p>Diamètre minimal : <span class="f">d_min = √(4·S_min/π) = √(4·166,7/π) ≈ √212,2 ≈ 14,6 mm</span>.</p>
+<p>On retient <span class="f">d = 16 mm</span>, soit <span class="f">S = π·16²/4 ≈ 201 mm²</span>. Contrainte réelle : <span class="f">σ = 25 000/201 ≈ 124 MPa &lt; 150 MPa</span> : la condition de résistance est satisfaite.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Mélanger mm² et m² : retenir l'astuce <span class="f">1 MPa = 1 N/mm²</span>, ce qui permet de travailler directement en N et mm.</li>
+<li>Appliquer la loi de Hooke au-delà de <span class="f">R_e</span> : au-delà de la limite élastique, <span class="f">σ = E·ε</span> n'est plus valable et la déformation devient permanente.</li>
+<li>Confondre contrainte (<span class="f">σ</span>, en MPa) et force (<span class="f">F</span>, en N) : la contrainte dépend de la section, pas seulement de l'effort.</li>
+<li>Croire que <span class="f">ΔL</span> ne dépend que de <span class="f">σ</span> : à contrainte égale, <span class="f">ΔL = σ·L/E</span> croît avec la longueur <span class="f">L</span> de la barre, alors que <span class="f">σ</span> n'en dépend pas.</li>
+</ul>

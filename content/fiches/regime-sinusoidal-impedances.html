@@ -1,0 +1,36 @@
+<h2>L'idée</h2>
+<p>En régime sinusoïdal permanent, tensions et courants varient comme <span class="f">v(t) = V_max·sin(ωt + φ)</span> avec <span class="f">ω = 2πf</span>. On travaille avec les <strong>valeurs efficaces</strong> et la <strong>représentation complexe</strong> (phaseurs) : chaque dipôle linéaire se comporte comme une impédance complexe <span class="f">Z</span>, et les lois de Kirchhoff restent valables en complexe.</p>
+<h2>Méthode</h2>
+<p>Exprimer chaque dipôle par son impédance, remplacer résistances et réactances par des complexes, appliquer les lois de Kirchhoff en complexe, calculer module et argument de <span class="f">Z</span> pour obtenir courant et déphasage <span class="f">φ</span>. Le déphasage <span class="f">φ</span> est celui de la tension par rapport au courant : <span class="f">φ &gt; 0</span> circuit inductif, <span class="f">φ &lt; 0</span> capacitif.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Valeur efficace : <span class="f">V_eff = V_max/√2</span> (idem pour les courants).</li>
+<li>Impédances : <span class="f">Z_R = R</span>, <span class="f">Z_L = j·L·ω</span>, <span class="f">Z_C = 1/(j·C·ω) = −j/(C·ω)</span>.</li>
+<li>Module et phase : <span class="f">|Z| = √(R² + X²)</span>, <span class="f">φ = arctan(X/R)</span>.</li>
+<li>Résonance série RLC : <span class="f">ω₀ = 1/√(L·C)</span>, <span class="f">f₀ = 1/(2π√(L·C))</span>, <span class="f">Z_min = R</span>, facteur de qualité <span class="f">Q = L·ω₀/R</span>.</li>
+<li>Puissances : active <span class="f">P = V_eff·I_eff·cosφ</span> (W), réactive <span class="f">Q = V_eff·I_eff·sinφ</span> (var), apparente <span class="f">S = V_eff·I_eff</span> (VA), facteur de puissance <span class="f">cosφ</span>.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Circuit RLC série : <span class="f">R = 50 Ω</span>, <span class="f">L = 0,10 H</span>, <span class="f">C = 10 µF = 10×10⁻⁶ F</span>.</p>
+<ol>
+<li><span class="f">L·C = 0,10 × 10⁻⁵ = 10⁻⁶</span>, donc <span class="f">√(L·C) = 10⁻³ s</span>.</li>
+<li><span class="f">f₀ = 1/(2π×10⁻³) ≈ 159 Hz</span>, soit <span class="f">ω₀ = 2πf₀ ≈ 1000 rad/s</span>.</li>
+<li>À la résonance, <span class="f">Z_L + Z_C = 0</span>, il reste <span class="f">Z = R = 50 Ω</span> (impédance minimale, purement résistive).</li>
+<li>Source de <span class="f">10 V</span> efficaces : <span class="f">I = 10/50 = 0,20 A</span>, <span class="f">φ = 0</span>, <span class="f">P = 10 × 0,20 × cos0 = 2,0 W</span>.</li>
+<li>Facteur de qualité : <span class="f">Q = L·ω₀/R = 0,10 × 1000/50 = 2,0</span>.</li>
+</ol>
+<p><strong>Lecture du résultat :</strong> à la résonance, les tensions aux bornes de la bobine et du condensateur se compensent exactement, mais chacune peut dépasser la tension d'alimentation : ici <span class="f">U_L = L·ω₀·I = 0,10×1000×0,20 = 20 V</span>, soit le double de la source, et <span class="f">U_C = 20 V</span> en opposition de phase. C'est la surtension à la résonance, d'autant plus forte que le facteur de qualité <span class="f">Q</span> est élevé ; elle est exploitée en radiofréquence, mais peut détruire des composants si elle n'est pas prévue.</p>
+<p>En distribution électrique, un mauvais facteur de puissance oblige à faire circuler un courant plus élevé pour la même puissance active, donc à surdimensionner câbles et transformateurs. On le corrige en branchant des condensateurs qui fournissent localement la puissance réactive inductive des moteurs.</p>
+<h2>Exercice</h2>
+<p>Circuit RL série : <span class="f">R = 30 Ω</span>, <span class="f">L = 0,10 H</span>, alimenté sous <span class="f">f = 50 Hz</span> (<span class="f">ω ≈ 314 rad/s</span>) par une source de <span class="f">43,4 V</span> efficaces. Calculer la réactance <span class="f">X_L</span>, le module de l'impédance, le courant efficace, le déphasage <span class="f">φ</span>, le facteur de puissance et la puissance active dissipée.</p>
+<details><summary>Correction</summary>
+<p><span class="f">X_L = L·ω = 0,10 × 314 ≈ 31,4 Ω</span>. <span class="f">|Z| = √(30² + 31,4²) = √(900 + 986) ≈ √1886 ≈ 43,4 Ω</span>. <span class="f">I = 43,4/43,4 ≈ 1,0 A</span>. <span class="f">φ = arctan(31,4/30) ≈ 46°</span> (tension en avance sur le courant, circuit inductif). <span class="f">cosφ ≈ 0,69</span>. Puissance active : <span class="f">P = R·I² = 30 × 1² = 30 W</span> (vérification : <span class="f">P = 43,4 × 1,0 × 0,69 ≈ 30 W</span>).</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Mélanger amplitudes maximales et valeurs efficaces dans une même formule.</li>
+<li>Oublier le <span class="f">j</span> : une bobine n'est pas une résistance, sa réactance est imaginaire.</li>
+<li>Confondre résonance série (impédance minimale = R) et résonance parallèle (impédance maximale).</li>
+<li>Entrer <span class="f">φ</span> en degrés dans <span class="f">cos</span> sans régler la calculatrice en degrés.</li>
+<li>Croire que <span class="f">P = V·I</span> en permanence : ce n'est vrai qu'à <span class="f">φ = 0</span>.</li>
+</ul>

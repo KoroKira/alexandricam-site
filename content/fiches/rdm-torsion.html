@@ -1,0 +1,34 @@
+<h2>L'idée</h2>
+<p>Un arbre de transmission soumis à un <span class="f">moment de torsion Mt</span> tourne autour de son axe : chaque section tourne d'un angle <span class="f">θ</span> par rapport à la suivante. La matière proche de l'axe travaille peu, celle en surface travaille au maximum. D'où l'intérêt des arbres creux, qui allègent la pièce sans trop perdre en rigidité.</p>
+<h2>Méthode</h2>
+<p>On calcule le moment quadratique polaire <span class="f">J</span> de la section, on en déduit la contrainte de cisaillement maximale en surface <span class="f">τ_max</span> et l'angle de torsion total <span class="f">θ</span>. Le dimensionnement vérifie deux conditions : résistance (<span class="f">τ_max ≤ τ_admissible</span>) et rigidité (<span class="f">θ ≤ θ_admissible</span>).</p>
+<p>La torsion est le mode de sollicitation typique des arbres de transmission : un moteur fournit une puissance <span class="f">P = Mt·ω</span>, où <span class="f">ω</span> est la vitesse de rotation en rad/s. À puissance égale, un arbre qui tourne lentement transmet un couple élevé et doit donc être plus gros : c'est pourquoi les arbres de sortie de réducteur sont bien plus épais que ceux d'entrée. Les formules de cette fiche valent pour les sections circulaires pleines ou creuses ; pour les sections non circulaires, les sections gauchissent et les formules changent.</p>
+<p>Pour un arbre creux de diamètre extérieur <span class="f">D</span> et intérieur <span class="f">d</span>, on a <span class="f">J = π·(D⁴ − d⁴)/32</span> : retirer de la matière près de l'axe, où <span class="f">τ</span> est faible, fait perdre peu de rigidité tout en allégeant nettement la pièce. C'est le principe des arbres tubulaires et des tubes de transmission.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Contrainte de cisaillement : <span class="f">τ = Mt·r/J</span>, maximale en surface <span class="f">r = d/2</span>.</li>
+<li>Arbre plein circulaire : <span class="f">J = π·d⁴/32</span>.</li>
+<li>Angle de torsion (en radians) : <span class="f">θ = Mt·L/(G·J)</span>.</li>
+<li>Module de cisaillement acier : <span class="f">G ≈ 80 GPa</span>, avec <span class="f">G = E/(2(1+ν))</span>.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Arbre plein en acier, diamètre <span class="f">d = 20 mm</span>, longueur <span class="f">L = 0,5 m</span>, soumis à <span class="f">Mt = 100 N·m</span>, <span class="f">G = 80 GPa</span>.</p>
+<ul>
+<li><span class="f">J = π·d⁴/32 = π×(0,020)⁴/32 = 1,57×10⁻⁸ m⁴</span>.</li>
+<li><span class="f">τ_max = Mt·(d/2)/J = 100×0,010/(1,57×10⁻⁸) ≈ 63,7×10⁶ Pa ≈ 63,7 MPa</span>.</li>
+<li><span class="f">θ = Mt·L/(G·J) = 100×0,5/(80×10⁹×1,57×10⁻⁸) ≈ 0,0398 rad ≈ 2,28°</span>.</li>
+</ul>
+<p><strong>Lecture du résultat :</strong> <span class="f">τ_max ≈ 63,7 MPa</span> reste modéré pour un acier, mais l'angle de torsion, <span class="f">2,28°</span> sur seulement <span class="f">0,5 m</span>, soit environ <span class="f">4,6°/m</span>, serait souvent jugé excessif pour un arbre de transmission précis (on vise couramment moins de <span class="f">1°/m</span>). Le critère de rigidité dimensionne donc fréquemment les arbres avant le critère de résistance. Comme <span class="f">J</span> varie en <span class="f">d⁴</span>, augmenter le diamètre de 20 % multiplie <span class="f">J</span> par environ 2 et divise l'angle par 2.</p>
+<h2>Exercice</h2>
+<p>Arbre plein en acier de diamètre <span class="f">d = 16 mm</span> soumis à <span class="f">Mt = 60 N·m</span>. Calculer <span class="f">J</span> et <span class="f">τ_max</span>.</p>
+<details><summary>Correction</summary>
+<p><span class="f">J = π×(0,016)⁴/32 = 6,43×10⁻⁹ m⁴</span>. <span class="f">τ_max = 60×0,008/(6,43×10⁻⁹) ≈ 74,6×10⁶ Pa ≈ 74,6 MPa</span>. Bonus : sur <span class="f">L = 1 m</span>, <span class="f">θ = 60/(80×10⁹×6,43×10⁻⁹) ≈ 0,117 rad ≈ 6,7°</span>.</p>
+</details>
+<p>Attention aussi au sens de lecture des formules : <span class="f">τ_max</span> varie en <span class="f">1/d³</span> à couple donné, car <span class="f">J</span> croît en <span class="f">d⁴</span> alors que le rayon n'apporte qu'un facteur <span class="f">d</span>. Passer d'un arbre de <span class="f">16 mm</span> à <span class="f">20 mm</span> (soit +25 % de diamètre) divise donc la contrainte par environ <span class="f">1,25³ ≈ 1,95</span> et l'angle de torsion par <span class="f">1,25⁴ ≈ 2,44</span>. C'est un levier de dimensionnement très efficace, au prix d'une masse qui croît en <span class="f">d²</span>. Enfin, si le couple varie le long de l'arbre (plusieurs poulies ou engrenages), on découpe l'arbre en tronçons de couple constant et on additionne les angles de chaque tronçon.</p>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Utiliser <span class="f">I = π·d⁴/64</span> (flexion) au lieu de <span class="f">J = π·d⁴/32</span> (torsion) : facteur 2 d'écart.</li>
+<li>Confondre rayon et diamètre dans <span class="f">τ = Mt·r/J</span>.</li>
+<li>Introduire des degrés dans les formules : <span class="f">θ</span> s'exprime en radians.</li>
+<li>Croire que le centre de l'arbre travaille autant que la surface : <span class="f">τ</span> est nulle à l'axe.</li>
+</ul>

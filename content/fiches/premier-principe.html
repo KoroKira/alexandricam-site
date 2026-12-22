@@ -1,0 +1,33 @@
+<h2>L'idée</h2>
+<p>Le premier principe de la thermodynamique exprime la conservation de l'énergie pour un système fermé : la variation de son énergie interne <span class="f">U</span> entre deux états d'équilibre égale la somme des transferts reçus, le travail <span class="f">W</span> et la chaleur <span class="f">Q</span>. <span class="f">U</span> est une fonction d'état : sa variation ne dépend pas du chemin suivi.</p>
+<h2>Méthode</h2>
+<ul>
+<li>Définir précisément le système et appliquer la convention de signe française : <span class="f">W</span> et <span class="f">Q</span> sont comptés positivement lorsqu'ils sont reçus par le système (d'autres conventions existent à l'étranger).</li>
+<li>Écrire <span class="f">ΔU = W + Q</span> entre l'état initial et l'état final.</li>
+<li>Calculer <span class="f">W</span> à partir des forces de pression, et <span class="f">Q</span> à l'aide des capacités thermiques ou de <span class="f">ΔH</span> à pression constante.</li>
+</ul>
+<p>Trois précisions de vocabulaire évitent beaucoup de confusions. Un système <strong>fermé</strong> n'échange pas de matière avec l'extérieur, seulement de l'énergie ; un système <strong>ouvert</strong> (turbine, compresseur traversés par un fluide) demande un bilan élargi faisant intervenir l'enthalpie des flux. Une transformation <strong>adiabatique</strong> est sans échange de chaleur (<span class="f">Q = 0</span>), ce qui ne signifie pas température constante. Enfin, sur un <strong>cycle</strong> complet, le système revient à son état initial, donc <span class="f">ΔU = 0</span> et <span class="f">W + Q = 0</span> : tout travail fourni par une machine cyclique provient d'un apport net de chaleur.</p>
+<p>Les capacités thermiques <span class="f">Cp,m</span> et <span class="f">Cv,m</span> dépendent en réalité de la température ; les traiter comme des constantes est une approximation valable sur des intervalles modérés. Pour un gaz parfait diatomique comme l'air à température ambiante, <span class="f">γ = Cp,m/Cv,m ≈ 1,4</span>.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Premier principe : <span class="f">ΔU = W + Q</span>.</li>
+<li>Travail des forces de pression : <span class="f">W = −∫P_ext dV</span> (une détente, <span class="f">dV > 0</span>, donne <span class="f">W < 0</span>).</li>
+<li>Cas particuliers : isochore <span class="f">W = 0</span> ; isobare <span class="f">W = −P·ΔV</span> ; isotherme de gaz parfait <span class="f">W = −n·R·T·ln(V2/V1)</span> ; adiabatique <span class="f">Q = 0</span>.</li>
+<li>Enthalpie : <span class="f">H = U + P·V</span> et <span class="f">ΔH = Q</span> à pression constante.</li>
+<li>Capacités : <span class="f">Q = n·Cp,m·ΔT</span> à <span class="f">P</span> constante, <span class="f">Q = n·Cv,m·ΔT</span> à <span class="f">V</span> constant (capacités molaires) ; relation de Mayer <span class="f">Cp,m − Cv,m = R</span> ; <span class="f">γ = Cp/Cv</span>.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Une mole de gaz parfait est comprimée de façon isotherme réversible à <span class="f">T = 300 K</span>, son volume étant divisé par 2. Pour un gaz parfait, <span class="f">U</span> ne dépend que de <span class="f">T</span>, donc <span class="f">ΔU = 0</span>. Travail reçu : <span class="f">W = −R·T·ln(V2/V1) = −8,314·300·ln(1/2) = +R·T·ln2 ≈ +1729 J</span>. Bilan : <span class="f">Q = ΔU − W = −1729 J</span>, cédé au milieu extérieur.</p>
+<p><strong>Lecture du résultat :</strong> comprimer le gaz coûte <span class="f">1729 J</span> de travail, intégralement rejetés en chaleur vers l'extérieur puisque la température, donc l'énergie interne, ne change pas. Si la compression était adiabatique au lieu d'isotherme, ce travail resterait stocké dans le gaz sous forme d'énergie interne et sa température augmenterait : c'est le principe de l'échauffement dans un compresseur ou une pompe à vélo.</p>
+<h2>Exercice</h2>
+<p>On chauffe <span class="f">n = 2 mol</span> de gaz parfait à pression constante, avec <span class="f">Cp,m = 29 J/(mol·K)</span> et <span class="f">ΔT = +50 K</span>. Calculer <span class="f">Q</span>, <span class="f">W</span> et <span class="f">ΔU</span>.</p>
+<details><summary>Correction</summary>
+<p>À pression constante, <span class="f">Q = ΔH = n·Cp,m·ΔT = 2·29·50 = 2900 J</span>. Travail : <span class="f">W = −n·R·ΔT = −2·8,314·50 ≈ −831 J</span>. Alors <span class="f">ΔU = Q + W = 2900 − 831 ≈ 2069 J</span>, cohérent avec <span class="f">Cv,m = Cp,m − R ≈ 29 − 8,314 ≈ 20,7 J/(mol·K)</span> et <span class="f">ΔU = n·Cv,m·ΔT = 2·20,7·50 ≈ 2070 J</span>.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Inverser les signes de <span class="f">W</span> et <span class="f">Q</span> : oublier que la convention française compte positivement ce que le système reçoit.</li>
+<li>Croire que <span class="f">ΔU</span> dépend du chemin suivi entre deux états.</li>
+<li>Appliquer <span class="f">ΔH = Q</span> hors d'une transformation à pression constante.</li>
+<li>Introduire des températures en degrés Celsius dans les formules de gaz parfait : il faut des kelvins.</li>
+</ul>

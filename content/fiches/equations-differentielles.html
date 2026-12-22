@@ -1,0 +1,27 @@
+<h2>L'idée</h2>
+<p>Une équation différentielle ordinaire (EDO) est une équation où l'inconnue est une fonction y(x) et où figurent ses dérivées. L'ordre est l'ordre de dérivation le plus élevé présent. Résoudre une EDO linéaire, c'est trouver toutes les fonctions qui la satisfont. Pour les équations linéaires, le principe de superposition s'applique à l'équation homogène : toute combinaison linéaire de solutions homogènes reste solution. La solution générale s'obtient en ajoutant une solution particulière de l'équation complète. Les conditions initiales (valeur de y et éventuellement de ses dérivées en un point) sélectionnent une unique solution, ce qui modélise un système physique dont on connaît l'état de départ.</p>
+<h2>Méthode</h2>
+<p>Pour une EDO d'ordre 1 linéaire <span class="f">y′ + a(x)y = b(x)</span> : on résout d'abord l'équation homogène <span class="f">y′ + a(x)y = 0</span> par séparation des variables, ce qui donne <span class="f">yₕ(x) = C e^{−A(x)}</span> avec A une primitive de a et C une constante réelle. On cherche ensuite une solution particulière de l'équation complète, par la méthode de variation de la constante : on pose <span class="f">yₚ(x) = C(x) e^{−A(x)}</span> et on injecte dans l'équation complète pour déterminer C′(x), puis C(x). La solution générale est <span class="f">y = yₕ + yₚ</span>. Pour une EDO d'ordre 2 à coefficients constants <span class="f">ay″ + by′ + cy = 0</span>, on forme l'équation caractéristique <span class="f">ar² + br + c = 0</span> : si elle admet deux racines réelles distinctes r₁, r₂, la solution générale est <span class="f">y = A e^{r₁x} + B e^{r₂x}</span> ; si une racine double r, <span class="f">y = (A + Bx)e^{rx}</span> ; si deux racines complexes α ± iβ, <span class="f">y = e^{αx}(A cos βx + B sin βx)</span>. Les conditions initiales fixent A et B. En physique, pour <span class="f">τ y′ + y = K</span>, τ est la constante de temps : la réponse atteint environ 63 % de sa valeur finale au bout de τ.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Ordre 1 linéaire homogène : <span class="f">y′ + a(x)y = 0 ⇒ y = C e^{−∫a(x)dx}</span>.</li>
+<li>Variation de la constante : <span class="f">yₚ = C(x)e^{−A(x)}</span>, puis <span class="f">C′(x) = b(x)e^{A(x)}</span>.</li>
+<li>Ordre 2 à coefficients constants : équation caractéristique <span class="f">ar² + br + c = 0</span> et les trois cas selon le discriminant.</li>
+<li>Deux conditions initiales y(x₀) et y′(x₀) déterminent A et B de façon unique.</li>
+<li>Constante de temps : pour <span class="f">τ y′ + y = K</span>, solution <span class="f">y = K + (y₀ − K)e^{−x/τ}</span>.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Résolvons <span class="f">y′ + 2y = e^{−x}</span> avec <span class="f">y(0) = 0</span>. Équation homogène : <span class="f">y′ + 2y = 0 ⇒ yₕ = C e^{−2x}</span>. Solution particulière : posons <span class="f">yₚ = A e^{−x}</span> ; alors <span class="f">yₚ′ = −A e^{−x}</span> et <span class="f">yₚ′ + 2yₚ = (−A + 2A)e^{−x} = A e^{−x}</span>. On veut <span class="f">A e^{−x} = e^{−x}</span>, donc A = 1 et <span class="f">yₚ = e^{−x}</span>. Solution générale : <span class="f">y = C e^{−2x} + e^{−x}</span>. Condition initiale : <span class="f">y(0) = C + 1 = 0</span>, donc C = −1. La solution est <span class="f">y(x) = e^{−x} − e^{−2x}</span>. Vérification : <span class="f">y′ = −e^{−x} + 2e^{−2x}</span>, et <span class="f">y′ + 2y = −e^{−x} + 2e^{−2x} + 2e^{−x} − 2e^{−2x} = e^{−x}</span>, avec y(0) = 1 − 1 = 0. C'est correct.</p>
+<h2>Exercice</h2>
+<p>Résoudre <span class="f">y″ − 3y′ + 2y = 0</span> avec les conditions initiales <span class="f">y(0) = 1</span> et <span class="f">y′(0) = 0</span>.</p>
+<details><summary>Correction</summary>
+<p>L'équation caractéristique est <span class="f">r² − 3r + 2 = 0</span>, de discriminant Δ = 9 − 8 = 1, donc deux racines réelles distinctes : <span class="f">r₁ = 1</span> et <span class="f">r₂ = 2</span>. La solution générale est <span class="f">y = A e^{x} + B e^{2x}</span>. Alors <span class="f">y′ = A e^{x} + 2B e^{2x}</span>. Conditions : <span class="f">y(0) = A + B = 1</span> et <span class="f">y′(0) = A + 2B = 0</span>. En soustrayant : B = −1, puis A = 2. La solution est <span class="f">y(x) = 2e^{x} − e^{2x}</span>. Vérification : y(0) = 2 − 1 = 1 ; y′ = 2e^{x} − 2e^{2x}, y′(0) = 0 ; et y″ − 3y′ + 2y = (2e^{x} − 4e^{2x}) − 3(2e^{x} − 2e^{2x}) + 2(2e^{x} − e^{2x}) = (2 − 6 + 4)e^{x} + (−4 + 6 − 2)e^{2x} = 0.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Oublier la constante C dans la solution homogène, ou la confondre avec la constante de la variation.</li>
+<li>Dans la variation de la constante, poser yₚ = C e^{−A} avec C fixe au lieu de C(x).</li>
+<li>Mal gérer les trois cas de l'équation caractéristique (racines distinctes, double, complexes) et mélanger les formules.</li>
+<li>Appliquer les conditions initiales à la solution particulière seule au lieu de la solution générale.</li>
+<li>Confondre constante de temps τ et son inverse 1/τ dans l'exponentielle e^{−x/τ}.</li>
+</ul>

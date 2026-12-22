@@ -1,0 +1,28 @@
+<h2>L'idée</h2>
+<p>Le magnétisme décrit les effets produits par des charges en mouvement et par certains matériaux. Contrairement au champ électrique qui agit sur toute charge, le champ magnétique <span class="f">B</span>, exprimé en tesla (T), n'agit que sur les charges <em>en mouvement</em> : une charge immobile ne subit aucune force magnétique. L'interaction fondamentale est la force de Lorentz, qui dévie la trajectoire des porteurs de charge sans jamais modifier leur énergie cinétique, puisque la force magnétique est toujours perpendiculaire à la vitesse. Dans les conducteurs, ce sont les électrons qui portent le courant, ce qui donne naissance à la force de Laplace sur un fil parcouru par un courant. Tout courant génère un champ magnétique autour de lui : c'est le lien entre électricité et magnétisme. Enfin, lorsqu'un flux magnétique varie dans un circuit, il apparaît une force électromotrice d'induction (loi de Faraday), à la base des moteurs et des générateurs.</p>
+<h2>Méthode</h2>
+<p>Pour résoudre un problème de magnétisme, commencez par identifier les acteurs : charges ponctuelles (force de Lorentz), fils parcourus par un courant (force de Laplace), ou sources de champ (fil infini, solénoïde, spire). Déterminez ensuite la direction et le sens des vecteurs à l'aide de la règle de la main droite : pour un fil infini, les doigts s'enroulent dans le sens du champ autour du courant ; pour la force, orientez le pouce selon <span class="f">v</span> (ou <span class="f">I</span>), l'index selon <span class="f">B</span>, le majeur donne la force. Le sens du champ d'un solénoïde se lit sur le courant vu de l'extrémité qui joue le rôle de pôle nord. Pour l'induction, repérez le flux <span class="f">Φ = B·S·cos θ</span>, étudiez son signe et sa variation, puis appliquez <span class="f">e = −dΦ/dt</span> ; la loi de Lenz indique que le courant induit s'oppose à la cause qui lui donne naissance.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Force de Lorentz : <span class="f">F = q v ∧ B</span>, norme <span class="f">F = |q| v B sin θ</span></li>
+<li>Force de Laplace : <span class="f">F = I L ∧ B</span>, norme <span class="f">F = I L B sin θ</span></li>
+<li>Champ d'un fil infini : <span class="f">B = μ₀ I / (2π r)</span> avec <span class="f">μ₀ = 4π × 10⁻⁷ H/m</span></li>
+<li>Champ dans un solénoïde : <span class="f">B = μ₀ n I</span> avec <span class="f">n = N/L</span></li>
+<li>Flux magnétique : <span class="f">Φ = B S cos θ</span> (en weber, Wb)</li>
+<li>Loi de Faraday : <span class="f">e = −dΦ/dt</span> ; loi de Lenz : le courant induit s'oppose à la variation de flux</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Un fil rectiligne infini est parcouru par un courant <span class="f">I = 10 A</span>. On cherche le champ magnétique à la distance <span class="f">r = 5 cm = 0,05 m</span> du fil. Le champ d'un fil infini vaut <span class="f">B = μ₀ I / (2π r)</span>. Numériquement : <span class="f">B = (4π × 10⁻⁷ × 10) / (2π × 0,05) = (2 × 10⁻⁶) / 0,05 = 4 × 10⁻⁵ T</span>, soit <span class="f">40 µT</span>. Les lignes de champ sont des cercles centrés sur le fil, orientés selon la règle de la main droite. Ce champ est du même ordre de grandeur que le champ magnétique terrestre (environ 50 µT à nos latitudes), ce qui explique pourquoi on ne le ressent pas au quotidien.</p>
+<h2>Exercice</h2>
+<p>Un fil rectiligne de longueur <span class="f">L = 0,20 m</span> est parcouru par un courant <span class="f">I = 2 A</span> et placé dans un champ magnétique uniforme <span class="f">B = 0,5 T</span>, perpendiculairement à <span class="f">B</span>. Calculer la norme de la force de Laplace subie par le fil, puis déterminer sa direction et son sens si le courant circule vers la droite et <span class="f">B</span> est vertical descendant.</p>
+<details><summary>Correction</summary>
+<p>Le fil étant perpendiculaire à <span class="f">B</span>, on a <span class="f">sin θ = 1</span> et <span class="f">F = I L B = 2 × 0,20 × 0,5 = 0,20 N</span>. La force est perpendiculaire au plan formé par le fil et le champ : avec le courant vers la droite et <span class="f">B</span> vers le bas, le produit vectoriel <span class="f">L ∧ B</span> (règle de la main droite : pouce selon <span class="f">I</span>, index selon <span class="f">B</span>) donne une force dirigée vers l'arrière, c'est-à-dire entrant dans ce plan, à l'opposé de l'observateur.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre force de Lorentz (charge ponctuelle) et force de Laplace (fil) : la première dépend de <span class="f">q</span> et <span class="f">v</span>, la seconde de <span class="f">I</span> et <span class="f">L</span>.</li>
+<li>Oublier que la force magnétique ne travaille jamais : elle dévie sans accélérer (pas de variation d'énergie cinétique).</li>
+<li>Mal orienter le produit vectoriel <span class="f">v ∧ B</span> ou <span class="f">L ∧ B</span> : le sens se retrouve avec la main droite, pas à la mémoire du « − ».</li>
+<li>Dans <span class="f">e = −dΦ/dt</span>, oublier le signe moins de Lenz ou dériver le flux sans tenir compte de la variation de surface ou d'angle.</li>
+<li>Dans <span class="f">B = μ₀ I/(2π r)</span>, confondre <span class="f">r</span> (distance au fil) avec le rayon du fil lui-même.</li>
+</ul>

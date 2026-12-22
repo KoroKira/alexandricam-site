@@ -1,0 +1,27 @@
+<h2>L'idée</h2>
+<p>Une matrice est un tableau de nombres qui représente une application linéaire entre espaces de dimension finie. Le produit matriciel traduit la composition des applications linéaires. Le déterminant est un scalaire associé à une matrice carrée : il vaut 0 exactement quand la matrice n'est pas inversible, et il mesure le facteur de changement de volume de la transformation. L'inverse d'une matrice A, noté A⁻¹, vérifie <span class="f">AA⁻¹ = A⁻¹A = I</span>. Les valeurs propres et vecteurs propres décrivent les directions dans lesquelles la transformation agit par simple dilatation ; diagonaliser, c'est écrire A sous la forme <span class="f">PDP⁻¹</span> avec D diagonale, ce qui simplifie énormément les calculs de puissances.</p>
+<h2>Méthode</h2>
+<p>Le produit <span class="f">AB</span> de A (m×n) et B (n×p) est la matrice (m×p) dont le coefficient (i,j) vaut <span class="f">Σₖ Aᵢₖ Bₖⱼ</span> : on multiplie les lignes de A par les colonnes de B. La transposée <span class="f">Aᵀ</span> échange lignes et colonnes. Pour le déterminant 2×2, <span class="f">det[[a,b],[c,d]] = ad − bc</span> ; pour 3×3, on utilise la règle de Sarrus ou le développement par rapport à une ligne (cofacteurs). L'inverse de A (n×n) se calcule par <span class="f">A⁻¹ = (1/det A)·com(A)ᵀ</span>, où com(A) est la matrice des cofacteurs. Résoudre <span class="f">AX = B</span> avec A inversible donne <span class="f">X = A⁻¹B</span>. Le polynôme caractéristique est <span class="f">χₐ(λ) = det(A − λI)</span> ; ses racines sont les valeurs propres, et les vecteurs propres associés se trouvent en résolvant <span class="f">(A − λI)X = 0</span>.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Produit : <span class="f">(AB)ᵢⱼ = Σₖ₌₁ⁿ Aᵢₖ Bₖⱼ</span> ; la multiplication n'est pas commutative en général.</li>
+<li>Transposée : <span class="f">(AB)ᵀ = BᵀAᵀ</span> ; <span class="f">(Aᵀ)ᵀ = A</span>.</li>
+<li>Déterminants : <span class="f">det[[a,b],[c,d]] = ad − bc</span> ; <span class="f">det(AB) = det A · det B</span> ; <span class="f">det(A⁻¹) = 1/det A</span>.</li>
+<li>Inverse 2×2 : <span class="f">[[a,b],[c,d]]⁻¹ = (1/(ad−bc)) [[d,−b],[−c,a]]</span>.</li>
+<li>Valeurs propres : racines de <span class="f">det(A − λI) = 0</span> ; vecteurs propres : solutions non nulles de <span class="f">(A − λI)X = 0</span> ; diagonalisation : <span class="f">A = PDP⁻¹</span>.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Soit <span class="f">A = [[2,1],[1,2]]</span>. Son déterminant vaut <span class="f">det A = 2·2 − 1·1 = 3</span>. L'inverse est <span class="f">A⁻¹ = (1/3)[[2,−1],[−1,2]]</span>. Le polynôme caractéristique : <span class="f">det(A − λI) = (2−λ)² − 1 = λ² − 4λ + 3 = (λ−1)(λ−3)</span>. Les valeurs propres sont <span class="f">λ₁ = 1</span> et <span class="f">λ₂ = 3</span>. Pour λ₁ = 1, <span class="f">(A − I)X = 0</span> donne <span class="f">x + y = 0</span>, donc un vecteur propre <span class="f">v₁ = (1, −1)</span>. Pour λ₂ = 3, <span class="f">−x + y = 0</span>, donc <span class="f">v₂ = (1, 1)</span>. Avec <span class="f">P = [[1,1],[−1,1]]</span> et <span class="f">D = [[1,0],[0,3]]</span>, on a bien <span class="f">A = PDP⁻¹</span> : A est diagonalisable.</p>
+<h2>Exercice</h2>
+<p>Soit <span class="f">B = [[1,2],[3,4]]</span>. Calculer det B, puis B⁻¹, et vérifier explicitement que <span class="f">B·B⁻¹ = I</span>.</p>
+<details><summary>Correction</summary>
+<p><span class="f">det B = 1·4 − 2·3 = 4 − 6 = −2</span>. L'inverse vaut <span class="f">B⁻¹ = (1/(−2))[[4,−2],[−3,1]] = [[−2,1],[3/2,−1/2]]</span>. Vérifions le produit : <span class="f">B·B⁻¹ = [[1·−2+2·(3/2), 1·1+2·(−1/2)],[3·−2+4·(3/2), 3·1+4·(−1/2)]] = [[−2+3, 1−1],[−6+6, 3−2]] = [[1,0],[0,1]] = I</span>. Le calcul est confirmé.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Croire que <span class="f">AB = BA</span> : la multiplication matricielle n'est pas commutative, même pour des matrices de même taille.</li>
+<li>Oublier que le produit AB n'est défini que si le nombre de colonnes de A égale le nombre de lignes de B.</li>
+<li>Confondre déterminant et inverse : det A est un scalaire, A⁻¹ est une matrice ; A est inversible si et seulement si det A ≠ 0.</li>
+<li>Dans l'inverse 2×2, oublier de diviser par le déterminant ou échanger a et d sans changer les signes de b et c.</li>
+<li>Pour les valeurs propres, chercher les racines de <span class="f">det(A + λI)</span> au lieu de <span class="f">det(A − λI)</span>, ou oublier que les vecteurs propres sont définis à un scalaire non nul près.</li>
+</ul>

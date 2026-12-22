@@ -1,0 +1,34 @@
+<h2>L'idée</h2>
+<p>Le premier principe exprime la conservation de l'énergie, mais il ne dit pas dans quel sens une transformation se produit spontanément. Le second principe introduit cette flèche du temps : certaines évolutions sont possibles, d'autres sont impossibles, même si elles respectent le bilan énergétique. Toute transformation réelle est irréversible ; seule une transformation idéale, infiniment lente, est réversible.</p>
+<p>Pour quantifier cela, on définit une nouvelle fonction d'état, l'entropie <span class="f">S</span>, exprimée en J/K. Contrairement à l'énergie, l'entropie peut être créée. Le second principe affirme que l'entropie créée est toujours positive ou nulle.</p>
+<h2>Méthode</h2>
+<p>Pour appliquer le second principe à un système fermé, on écrit le bilan d'entropie :</p>
+<ul>
+<li><span class="f">ΔS = S_échangée + S_créée</span>, avec <span class="f">S_créée ≥ 0</span> (égalité si la transformation est réversible).</li>
+<li><span class="f">S_échangée = ∫ δQ/T_frontière</span>, où <span class="f">T</span> est la température en kelvins de la frontière où a lieu l'échange thermique <span class="f">δQ</span>.</li>
+</ul>
+<p>L'inégalité de Clausius découle de ce bilan : pour tout cycle, <span class="f">∮ δQ/T ≤ 0</span>. Comme <span class="f">S</span> est une fonction d'état, <span class="f">ΔS</span> ne dépend que des états initial et final. On peut donc calculer <span class="f">ΔS</span> sur n'importe quel chemin réversible fictif reliant ces deux états, par exemple une détente isotherme réversible pour un gaz parfait.</p>
+<p>Pour un gaz parfait, la détente isotherme donne <span class="f">ΔS = n·R·ln(V2/V1)</span>. Une transformation adiabatique réversible est isentropique : <span class="f">ΔS = 0</span>. Le sens spontané des échanges de chaleur découle du second principe : la chaleur circule spontanément du corps chaud vers le corps froid. Enfin, le rendement maximal d'une machine thermique entre deux sources est le rendement de Carnot, borne supérieure imposée par <span class="f">S_créée ≥ 0</span>.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li><span class="f">ΔS = S_échangée + S_créée</span>, <span class="f">S_créée ≥ 0</span></li>
+<li><span class="f">S_échangée = ∫ δQ/T_frontière</span></li>
+<li><span class="f">∮ δQ/T ≤ 0</span> (inégalité de Clausius)</li>
+<li><span class="f">ΔS_gaz parfait isotherme = n·R·ln(V2/V1)</span></li>
+<li><span class="f">Adiabatique réversible : ΔS = 0</span></li>
+</ul>
+<h2>Exemple traité</h2>
+<p>(a) Une mole de gaz parfait subit une détente isotherme réversible, son volume double. Alors <span class="f">ΔS = R·ln2 ≈ 5,76 J/K</span>. Cette entropie est entièrement échangée avec la source chaude : <span class="f">S_échangée = 5,76 J/K</span>, et <span class="f">S_créée = 0</span> puisque la transformation est réversible.</p>
+<p>(b) Un transfert spontané de <span class="f">Q = 1000 J</span> a lieu d'une source à <span class="f">400 K</span> vers une source à <span class="f">300 K</span>. L'entropie totale varie de <span class="f">ΔS_total = 1000/300 − 1000/400 ≈ +0,83 J/K &gt; 0</span>. La transformation est donc irréversible et possible ; le sens inverse, qui donnerait <span class="f">ΔS_total &lt; 0</span>, est impossible spontanément.</p>
+<h2>Exercice</h2>
+<p>On réalise la détente de Joule (détente libre dans le vide) d'une mole de gaz parfait : le volume double, l'enceinte est adiabatique et rigide. Ainsi <span class="f">Q = 0</span>, <span class="f">W = 0</span>, donc <span class="f">ΔU = 0</span> et la température reste constante. Calculer <span class="f">ΔS</span> du gaz et la part créée. Expliquer pourquoi on calcule <span class="f">ΔS</span> par un chemin isotherme réversible fictif.</p>
+<details><summary>Correction</summary>
+<p>Comme <span class="f">S</span> est une fonction d'état, <span class="f">ΔS</span> ne dépend que de l'état initial et de l'état final. On choisit donc le chemin réversible fictif le plus simple entre ces deux états : la détente isotherme réversible à <span class="f">T</span> constante. D'où <span class="f">ΔS = n·R·ln(V2/V1) = R·ln2 ≈ 5,76 J/K</span>. Ici <span class="f">S_échangée = ∫ δQ/T = 0</span> car <span class="f">Q = 0</span>, donc <span class="f">S_créée = ΔS ≈ 5,76 J/K</span> : l'entropie est entièrement créée, ce qui confirme le caractère irréversible de la détente libre.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Croire que <span class="f">ΔS = Q/T</span> en général : ce n'est que la part échangée, valable telle quelle seulement si <span class="f">T</span> est constante, et <span class="f">T</span> doit être en kelvins.</li>
+<li>Conclure <span class="f">ΔS = 0</span> parce que <span class="f">Q = 0</span> : une détente libre adiabatique crée de l'entropie.</li>
+<li>Confondre entropie du système et entropie totale (système + sources).</li>
+<li>Oublier que <span class="f">S_créée ≥ 0</span> est le critère de possibilité d'une transformation.</li>
+</ul>

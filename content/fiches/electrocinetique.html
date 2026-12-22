@@ -1,0 +1,28 @@
+<h2>L'idée</h2>
+<p>L'électrocinétique étudie les circuits en régime continu (ou lentement variable) : courants, tensions, puissances. Trois piliers : la loi d'Ohm qui relie tension et courant dans un conducteur, les lois de Kirchhoff qui traduisent la conservation de la charge et de l'énergie dans un circuit, et les modèles des composants idéaux (résistor, condensateur, bobine) qui permettent de prédire le comportement transitoire, notamment la charge d'un condensateur à travers une résistance.</p>
+<h2>Méthode</h2>
+<p><strong>Loi d'Ohm</strong> : aux bornes d'un résistor, u = R i (récepteur) ; en générateur, e = r i + u. <strong>Lois de Kirchhoff</strong> : loi des nœuds (somme algébrique des courants arrivant à un nœud = 0, conservation de la charge) et loi des mailles (somme algébrique des tensions le long d'une maille = 0, conservation de l'énergie). <strong>Associations</strong> : en série R<sub>éq</sub> = R₁ + R₂ + … et le courant est commun ; en parallèle 1/R<sub>éq</sub> = 1/R₁ + 1/R₂ + … et la tension est commune. <strong>Diviseurs</strong> : deux résistances R₁, R₂ en série sous tension U donnent u₂ = U R₂/(R₁ + R₂) ; en parallèle, le courant se divise : i₂ = i R₁/(R₁ + R₂). <strong>Théorèmes de Thévenin et Norton</strong> : tout réseau linéaire vu de deux bornes équivaut à une source de tension E<sub>th</sub> en série avec R<sub>th</sub> (Thévenin), ou à une source de courant I<sub>N</sub> = E<sub>th</sub>/R<sub>th</sub> en parallèle avec R<sub>th</sub> (Norton). <strong>Régime transitoire RC</strong> : à la fermeture, le condensateur de capacité C chargé via R sous tension E vérifie RC du/dt + u = E, d'où u(t) = E(1 − e<sup>−t/τ</sup>) avec <span class="f">τ = RC</span> ; à t = τ, u(τ) = E(1 − e<sup>−1</sup>) ≈ 0,632 E. La décharge suit u(t) = E₀ e<sup>−t/τ</sup>. La bobine vérifie u = L di/dt. <strong>Puissance</strong> : P = u i, dissipée en chaleur dans un résistor (effet Joule).</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Loi d'Ohm : <span class="f">u = R i</span> ; Puissance : <span class="f">P = u i = R i² = u²/R</span></li>
+<li>Loi des nœuds : <span class="f">Σ i = 0</span> ; loi des mailles : <span class="f">Σ u = 0</span></li>
+<li>Série : <span class="f">R_éq = Σ Rᵢ</span> ; Parallèle : <span class="f">1/R_éq = Σ 1/Rᵢ</span></li>
+<li>Diviseur de tension : <span class="f">u₂ = U · R₂/(R₁ + R₂)</span> ; diviseur de courant : <span class="f">i₂ = i · R₁/(R₁ + R₂)</span></li>
+<li>Condensateur : <span class="f">i = C du/dt</span>, charge : <span class="f">u(t) = E(1 − e^(−t/τ))</span>, <span class="f">τ = RC</span></li>
+<li>Bobine : <span class="f">u = L di/dt</span></li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Un condensateur de capacité C = 100 µF = 100 × 10<sup>−6</sup> F est chargé à travers R = 1 kΩ = 1000 Ω sous une tension E = 5 V. La constante de temps vaut τ = RC = 1000 × 100 × 10<sup>−6</sup> = <span class="f">0,1 s</span>. La tension aux bornes du condensateur suit u(t) = 5(1 − e<sup>−t/0,1</sup>). À t = τ = 0,1 s : u(τ) = 5(1 − e<sup>−1</sup>) = 5 × (1 − 0,3679) = 5 × 0,6321 = <span class="f">≈ 3,16 V</span>, soit environ 63,2 % de la tension finale.</p>
+<h2>Exercice</h2>
+<p>Un diviseur de tension est alimenté sous U = 12 V avec deux résistances en série R₁ = 2 kΩ et R₂ = 4 kΩ. Calculer la tension u₂ aux bornes de R₂ et le courant i parcourant le circuit.</p>
+<details><summary>Correction</summary>
+<p>Résistance équivalente : R<sub>éq</sub> = R₁ + R₂ = 2000 + 4000 = 6000 Ω = 6 kΩ. Courant : i = U/R<sub>éq</sub> = 12/6000 = <span class="f">2 × 10⁻³ A = 2 mA</span>. Tension aux bornes de R₂ : u₂ = R₂ i = 4000 × 0,002 = <span class="f">8 V</span> (on retrouve u₂ = U R₂/(R₁+R₂) = 12 × 4/6 = 8 V). On vérifie u₁ = 12 − 8 = 4 V aux bornes de R₁.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Inverser les formules du diviseur de tension (u₂ = U R₁/(R₁+R₂) au lieu de R₂ au numérateur).</li>
+<li>Oublier de convertir les unités (kΩ, µF, mA) avant d'appliquer τ = RC.</li>
+<li>Écrire la loi des mailles sans respecter les conventions de signe (fléchage des tensions).</li>
+<li>Confondre régime permanent (condensateur = circuit ouvert, i = 0) et régime transitoire où i = C du/dt.</li>
+<li>Dans la charge du condensateur, écrire u(t) = E e<sup>−t/τ</sup> (c'est la décharge) au lieu de E(1 − e<sup>−t/τ</sup>).</li>
+</ul>

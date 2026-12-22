@@ -1,0 +1,29 @@
+<h2>L'idée</h2>
+<p>Une variable aléatoire discrète X est une fonction définie sur un univers Ω à valeurs dans un ensemble dénombrable (souvent une partie de ℕ) ; elle associe à chaque issue un nombre réel. Sa loi de probabilité est décrite par les probabilités <span class="f">P(X = k)</span> pour chaque valeur k, avec <span class="f">Σ P(X = k) = 1</span>. Pour résumer cette loi, on définit l'espérance <span class="f">E(X) = Σ k P(X = k)</span>, qui est la valeur moyenne « théorique » obtenue sur un grand nombre de répétitions, la variance <span class="f">V(X) = E((X − E(X))²) = E(X²) − E(X)²</span>, toujours positive, et l'écart-type <span class="f">σ(X) = √V(X)</span>, exprimé dans la même unité que X. Les lois usuelles — Bernoulli, binomiale, géométrique, Poisson — modélisent des situations récurrentes : épreuve de Bernoulli, nombre de succès dans n épreuves, rang du premier succès, nombre d'événements rares dans un intervalle. L'espérance est toujours linéaire : <span class="f">E(X + Y) = E(X) + E(Y)</span>, sans hypothèse d'indépendance. En revanche, si X et Y sont indépendantes, la loi de leur somme se calcule par convolution et les variances s'ajoutent : <span class="f">V(X + Y) = V(X) + V(Y)</span>.</p>
+<h2>Méthode</h2>
+<p>Pour étudier une variable aléatoire discrète, on commence par identifier sa loi et son (ses) paramètre(s), puis on applique les formules. Bernoulli de paramètre p : <span class="f">P(X = 1) = p</span>, <span class="f">P(X = 0) = 1 − p</span>, <span class="f">E(X) = p</span>, <span class="f">V(X) = p(1 − p)</span>. Binomiale Bin(n, p), nombre de succès parmi n épreuves de Bernoulli indépendantes : <span class="f">P(X = k) = Cₙᵏ pᵏ (1 − p)ⁿ⁻ᵏ</span> pour k ∈ {0,…,n}, <span class="f">E(X) = np</span>, <span class="f">V(X) = np(1 − p)</span>. Géométrique de paramètre p, rang du premier succès : <span class="f">P(X = k) = (1 − p)ᵏ⁻¹ p</span> pour k ≥ 1, <span class="f">E(X) = 1/p</span>, <span class="f">V(X) = (1 − p)/p²</span>. Poisson de paramètre λ > 0, comptage d'événements rares : <span class="f">P(X = k) = e^{−λ} λᵏ / k!</span> pour k ≥ 0, <span class="f">E(X) = V(X) = λ</span>. Pour l'indépendance : X et Y sont indépendantes si <span class="f">P(X = x, Y = y) = P(X = x)P(Y = y)</span> pour toutes les valeurs. La somme de variables de Poisson indépendantes de paramètres λ₁, λ₂ est une Poisson de paramètre λ₁ + λ₂.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Loi discrète : <span class="f">Σₖ P(X = k) = 1</span>, <span class="f">P(X = k) ≥ 0</span>.</li>
+<li>Espérance : <span class="f">E(X) = Σ k P(X = k)</span> ; linéarité : <span class="f">E(aX + b) = aE(X) + b</span>.</li>
+<li>Variance : <span class="f">V(X) = E(X²) − E(X)²</span>, <span class="f">V(aX + b) = a²V(X)</span> ; écart-type <span class="f">σ = √V</span>.</li>
+<li>Binomiale : <span class="f">P(X = k) = Cₙᵏ pᵏ (1−p)ⁿ⁻ᵏ</span>, <span class="f">E = np</span>, <span class="f">V = np(1−p)</span>.</li>
+<li>Géométrique : <span class="f">P(X = k) = (1−p)ᵏ⁻¹p</span>, <span class="f">E = 1/p</span>, <span class="f">V = (1−p)/p²</span>.</li>
+<li>Poisson : <span class="f">P(X = k) = e^{−λ}λᵏ/k!</span>, <span class="f">E = V = λ</span>.</li>
+<li>Indépendance : <span class="f">P(X=x, Y=y) = P(X=x)P(Y=y)</span> ; alors <span class="f">V(X+Y) = V(X)+V(Y)</span> (l'égalité des espérances, elle, vaut toujours).</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Soit X une variable aléatoire suivant la loi binomiale Bin(10 ; 0,3). Son espérance est <span class="f">E(X) = np = 10 × 0,3 = 3</span> et sa variance <span class="f">V(X) = np(1 − p) = 10 × 0,3 × 0,7 = 2,1</span>, d'où un écart-type <span class="f">σ = √2,1 ≈ 1,449</span>. Calculons <span class="f">P(X = 0) = C₁₀⁰ × 0,3⁰ × 0,7¹⁰ = 0,7¹⁰</span>. Or <span class="f">0,7² = 0,49</span>, <span class="f">0,7⁴ = 0,2401</span>, <span class="f">0,7⁵ = 0,16807</span>, donc <span class="f">0,7¹⁰ = (0,16807)² = 0,0282475249</span>. Ainsi <span class="f">P(X = 0) ≈ 0,0282</span>, soit environ 2,82 % de chances d'obtenir zéro succès sur les dix épreuves.</p>
+<h2>Exercice</h2>
+<p>Soit Y une variable aléatoire suivant la loi de Poisson de paramètre λ = 2. Calculer <span class="f">P(Y = 0)</span> et <span class="f">P(Y ≤ 1)</span>, avec des valeurs approchées à 10⁻⁴ près.</p>
+<details><summary>Correction</summary>
+<p>Pour une loi de Poisson(λ), <span class="f">P(Y = k) = e^{−λ} λᵏ / k!</span>. Avec λ = 2 : <span class="f">P(Y = 0) = e^{−2} × 2⁰ / 0! = e^{−2} ≈ 0,1353</span>. Ensuite <span class="f">P(Y = 1) = e^{−2} × 2¹ / 1! = 2e^{−2} ≈ 0,2707</span>. Donc <span class="f">P(Y ≤ 1) = P(Y = 0) + P(Y = 1) = e^{−2} + 2e^{−2} = 3e^{−2} ≈ 0,4060</span>, soit environ 40,6 % de chances d'observer au plus un événement.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre variance et écart-type : la variance est en unité au carré, l'écart-type <span class="f">σ = √V</span> est dans l'unité de X.</li>
+<li>Appliquer <span class="f">V(X + Y) = V(X) + V(Y)</span> sans indépendance (ou au moins sans covariance nulle) ; l'espérance, elle, s'additionne toujours.</li>
+<li>Pour une loi géométrique, oublier que le support commence à 1 (rang du premier succès) et non à 0 ; d'autres conventions existent, vérifier celle de l'énoncé.</li>
+<li>Dans une loi binomiale, intervertir <span class="f">p</span> et <span class="f">1 − p</span> : <span class="f">P(X = k)</span> contient <span class="f">pᵏ</span> pour k succès et <span class="f">(1 − p)ⁿ⁻ᵏ</span> pour les échecs.</li>
+<li>Croire que l'espérance est une valeur « probable » ou atteignable : pour un dé équilibré, <span class="f">E(X) = 3,5</span> n'est jamais obtenue.</li>
+</ul>

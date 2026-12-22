@@ -1,0 +1,28 @@
+<h2>L'idée</h2>
+<p>L'intégrale double généralise l'intégrale simple à des fonctions de deux variables f(x, y). Elle sert à sommer des quantités réparties sur une surface : aire, volume sous une surface, masse d'une plaque de densité surfacique σ(x, y), centre de gravité, moments d'inertie. L'intuition : on découpe le domaine en petits rectangles de surface dx dy, on y évalue f, et on somme.</p>
+<h2>Méthode</h2>
+<p><strong>Sur un rectangle</strong> [a, b] × [c, d], l'intégrale se calcule par intégrations successives : ∬ f(x,y) dx dy = ∫<sub>a</sub><sup>b</sup> (∫<sub>c</sub><sup>d</sup> f(x,y) dy) dx. <strong>Théorème de Fubini</strong> : si f est continue, l'ordre d'intégration n'a pas d'importance, on intègre d'abord par rapport à la variable de son choix. <strong>Domaine quelconque</strong> : on décrit le domaine par des bornes fonctions, par exemple D = {(x, y) : a ≤ x ≤ b, φ₁(x) ≤ y ≤ φ₂(x)}, et ∬<sub>D</sub> f dx dy = ∫<sub>a</sub><sup>b</sup> ∫<sub>φ₁(x)</sub><sup>φ₂(x)</sup> f(x,y) dy dx. <strong>Changement de variables</strong> : on remplace (x, y) par (u, v) via x = x(u,v), y = y(u,v), et on multiplie par la valeur absolue du jacobien J = ∂(x,y)/∂(u,v) = (∂x/∂u)(∂y/∂v) − (∂x/∂v)(∂y/∂u) : dx dy = |J| du dv. En <strong>coordonnées polaires</strong> x = r cos θ, y = r sin θ, le jacobien vaut r, donc dx dy = r dr dθ — le facteur r est indispensable.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Rectangle : <span class="f">∬<sub>[a,b]×[c,d]</sub> f(x,y) dx dy = ∫<sub>a</sub><sup>b</sup> ∫<sub>c</sub><sup>d</sup> f(x,y) dy dx = ∫<sub>c</sub><sup>d</sup> ∫<sub>a</sub><sup>b</sup> f(x,y) dx dy</span></li>
+<li>Domaine à bornes fonctions : <span class="f">∬<sub>D</sub> f dx dy = ∫<sub>a</sub><sup>b</sup> ∫<sub>φ₁(x)</sub><sup>φ₂(x)</sup> f(x,y) dy dx</span></li>
+<li>Changement de variables : <span class="f">dx dy = |∂(x,y)/∂(u,v)| du dv</span></li>
+<li>Polaires : <span class="f">x = r cos θ, y = r sin θ, dx dy = r dr dθ</span></li>
+<li>Aire : <span class="f">A = ∬<sub>D</sub> 1 dx dy ; Volume : V = ∬<sub>D</sub> f(x,y) dx dy ; Masse : M = ∬<sub>D</sub> σ(x,y) dx dy</span></li>
+<li>Centre de gravité : <span class="f">x<sub>G</sub> = (1/M) ∬ x σ dx dy, y<sub>G</sub> = (1/M) ∬ y σ dx dy</span></li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Calculons I = ∬<sub>D</sub> e<sup>−(x²+y²)</sup> dx dy où D est le disque unité x² + y² ≤ 1. En cartésiennes, e<sup>−x²</sup> n'a pas de primitive usuelle : les polaires s'imposent. On pose x = r cos θ, y = r sin θ avec 0 ≤ r ≤ 1 et 0 ≤ θ ≤ 2π, et dx dy = r dr dθ. Alors x² + y² = r², donc I = ∫<sub>0</sub><sup>2π</sup> ∫<sub>0</sub><sup>1</sup> e<sup>−r²</sup> r dr dθ. Pour la variable r, posons u = r², du = 2r dr : ∫<sub>0</sub><sup>1</sup> r e<sup>−r²</sup> dr = (1/2)∫<sub>0</sub><sup>1</sup> e<sup>−u</sup> du = (1/2)(1 − e<sup>−1</sup>). L'intégrale en θ vaut 2π. Finalement I = 2π × (1/2)(1 − e<sup>−1</sup>) = <span class="f">π(1 − e⁻¹) ≈ 1,986</span>.</p>
+<h2>Exercice</h2>
+<p>Calculer l'intégrale double I = ∬<sub>[0,1]×[0,1]</sub> x² dx dy.</p>
+<details><summary>Correction</summary>
+<p>Le domaine est le carré [0,1]×[0,1], donc par Fubini : I = ∫<sub>0</sub><sup>1</sup> ∫<sub>0</sub><sup>1</sup> x² dy dx. L'intégrale intérieure vaut x² × (1 − 0) = x² (x est constante par rapport à y). Il reste I = ∫<sub>0</sub><sup>1</sup> x² dx = [x³/3]<sub>0</sub><sup>1</sup> = <span class="f">1/3</span>.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Oublier le facteur r du jacobien en polaires : écrire dx dy = dr dθ au lieu de r dr dθ fausse complètement le résultat.</li>
+<li>Inverser les bornes : si φ₁(x) &gt; φ₂(x), l'intégrale change de signe ; vérifier l'ordre des bornes fonctions.</li>
+<li>Oublier la valeur absolue du jacobien dans un changement de variables général (en polaires, r ≥ 0 donc |J| = r).</li>
+<li>Confondre aire du domaine et intégrale de f : ∬ 1 dx dy donne l'aire, mais ∬ f dx dy ne se factorise pas en général.</li>
+<li>Dans l'exemple en polaires, oublier que θ parcourt [0, 2π] pour un disque complet (π seulement pour un demi-disque).</li>
+</ul>

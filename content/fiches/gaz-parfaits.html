@@ -1,0 +1,30 @@
+<h2>L'idée</h2>
+<p>Le gaz parfait est le modèle de référence pour décrire un gaz réel à pression modérée et température suffisamment élevée. Il repose sur une équation d'état simple qui relie pression, volume, quantité de matière et température, et sur des lois de transformation qui permettent de prévoir l'état final d'un gaz soumis à une évolution.</p>
+<h2>Méthode</h2>
+<p>L'équation d'état du gaz parfait s'écrit <span class="f">P·V = n·R·T</span>, avec <span class="f">R = 8,314 J/(mol·K)</span> et <span class="f">T</span> exprimée impérativement en kelvins. La masse volumique vaut <span class="f">ρ = m/V = P·M/(R·T)</span>, où <span class="f">M</span> est la masse molaire. Pour un mélange, la loi de Dalton donne la pression totale comme somme des pressions partielles : <span class="f">P = Σ Pᵢ</span>.</p>
+<p>On distingue quatre transformations usuelles : isotherme (<span class="f">T = cste</span>, loi de Boyle-Mariotte <span class="f">P·V = cste</span>), isobare (<span class="f">P = cste</span>), isochore (<span class="f">V = cste</span>), et adiabatique réversible, décrite par les lois de Laplace : <span class="f">P·V^γ = cste</span> et <span class="f">T·V^(γ−1) = cste</span>, avec <span class="f">γ ≈ 1,4</span> pour l'air. Sur le diagramme de Clapeyron (P, V), pour une transformation réversible, le travail reçu par le gaz vaut, au signe près, l'aire sous la courbe : <span class="f">W = −∫ P dV</span> (convention : travail reçu positif ; en détente l'aire est comptée négativement).</p>
+<p>Le modèle a des limites : il cesse d'être valable aux hautes pressions et aux basses températures, où les interactions intermoléculaires et la liquéfaction ne sont plus négligeables.</p>
+<p>Pour les transformations isobare et isochore, l'équation d'état donne directement les rapports utiles : à pression constante, <span class="f">V/T = cste</span> (le volume est proportionnel à la température absolue) ; à volume constant, <span class="f">P/T = cste</span>. Ces deux relations, combinées à la loi isotherme, suffisent à traiter la plupart des évolutions élémentaires sans calcul différentiel.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li><span class="f">P·V = n·R·T</span>, <span class="f">R = 8,314 J/(mol·K)</span></li>
+<li><span class="f">P = Σ Pᵢ</span> (Dalton)</li>
+<li><span class="f">Isotherme : P·V = cste</span></li>
+<li><span class="f">Adiabatique réversible : P·V^γ = cste</span>, <span class="f">T·V^(γ−1) = cste</span>, <span class="f">γ ≈ 1,4</span> (air)</li>
+<li><span class="f">W = −∫ P dV</span> (aire sur le diagramme de Clapeyron)</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>De l'air, assimilé à un gaz parfait, occupe <span class="f">V = 10 L = 0,010 m³</span> sous <span class="f">P = 2,0 bar = 2,0×10⁵ Pa</span> à <span class="f">T = 300 K</span>. La quantité de matière vaut <span class="f">n = P·V/(R·T) = (2,0×10⁵ × 0,010)/(8,314 × 300) ≈ 0,80 mol</span>. Avec <span class="f">M_air ≈ 29 g/mol</span>, la masse est <span class="f">m = n·M ≈ 0,80 × 29 ≈ 23 g</span>.</p>
+<p><strong>Lecture du résultat :</strong> la masse volumique de cet air comprimé vaut <span class="f">ρ = m/V ≈ 23 g / 10 L = 2,3 kg/m³</span>, soit environ le double de celle de l'air à pression atmosphérique (<span class="f">≈ 1,2 kg/m³</span> à 300 K), ce qui est cohérent avec une pression double à même température. À titre de repère, une mole de gaz parfait occupe environ <span class="f">24 L</span> à <span class="f">300 K</span> sous <span class="f">1 bar</span> : <span class="f">V = R·T/P = 8,314×300/10⁵ ≈ 0,025 m³</span>.</p>
+<h2>Exercice</h2>
+<p>On comprime de manière adiabatique et réversible de l'air (<span class="f">γ = 1,4</span>) initialement à <span class="f">P1 = 1,0 bar</span> et <span class="f">T1 = 300 K</span>, en divisant son volume par 2. Calculer <span class="f">T2</span> et <span class="f">P2</span>, puis comparer avec une compression isotherme entre les mêmes volumes.</p>
+<details><summary>Correction</summary>
+<p>Adiabatique réversible : <span class="f">T2 = T1×(V1/V2)^(γ−1) = 300×2^0,4 ≈ 396 K</span>. Puis <span class="f">P2 = P1×(V1/V2)^γ = 1,0×2^1,4 ≈ 2,64 bar</span>. En compression isotherme, <span class="f">T2 = 300 K</span> et <span class="f">P2 = P1×(V1/V2) = 2,0 bar</span>. La compression adiabatique échauffe le gaz et exige une pression finale plus élevée : le travail fourni est plus important.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Exprimer <span class="f">T</span> en degrés Celsius dans <span class="f">P·V = n·R·T</span> : toujours convertir en kelvins.</li>
+<li>Laisser <span class="f">P</span> en bar tout en prenant <span class="f">V</span> en m³ : convertir en pascals (<span class="f">1 bar = 10⁵ Pa</span>).</li>
+<li>Appliquer les lois de Laplace à une transformation irréversible ou non adiabatique.</li>
+<li>Confondre <span class="f">γ</span> de l'air (<span class="f">1,4</span>) et celui d'un gaz monoatomique (<span class="f">5/3 ≈ 1,67</span>).</li>
+</ul>
