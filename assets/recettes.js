@@ -738,6 +738,7 @@ function ajouterAuPanier(panier, recette, portions) {
       }
     }
     if (existant) {
+      existant.coche = false; /* quantité augmentée : à racheter, décoché */
       existant.quantite += ing.quantite * portions;
       existant.prix += ing.prix * portions;
     } else {
@@ -845,7 +846,7 @@ if (typeof document !== 'undefined') {
         var label = document.createElement('label');
         label.textContent = 'Portions ';
         var input = document.createElement('input');
-        input.type = 'number'; input.min = '1'; input.step = '1'; input.value = '1';
+        input.type = 'number'; input.min = '1'; input.max = '50'; input.step = '1'; input.value = '1';
         input.setAttribute('aria-label', 'Portions pour ' + recette.nom);
         label.appendChild(input); champ.appendChild(label);
         article.appendChild(champ);
@@ -855,6 +856,8 @@ if (typeof document !== 'undefined') {
         btn.addEventListener('click', function () {
           var portions = parseInt(input.value, 10);
           if (!(portions > 0)) portions = 1;
+          if (portions > 50) portions = 50;
+          input.value = String(portions);
           ajouterAuPanier(panier, recette, portions);
           dessinerCourses();
         });
