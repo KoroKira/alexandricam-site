@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfert thermique par conduction · AlexandrIcam</title>
+<meta name="description" content="Loi de Fourier, résistance thermique, murs multicouches et analogie électrique des transferts de chaleur.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Thermodynamique">Thermodynamique</a> · Niveau A2 · 5 min de lecture</p>
+<h1>Transfert thermique par conduction</h1>
+<p class="baseline">Loi de Fourier, résistance thermique, murs multicouches et analogie électrique des transferts de chaleur.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>La conduction thermique est le mode de transfert de chaleur à l'intérieur d'un solide ou d'un fluide au repos : l'énergie se propage de proche en proche par agitation moléculaire, sans déplacement macroscopique de matière. Contrairement à la convection, elle ne nécessite aucun mouvement de fluide et intervient dès qu'un gradient de température existe dans un milieu matériel. En régime permanent unidirectionnel, le flux de chaleur qui traverse une paroi est proportionnel à l'écart de température de part et d'autre et inversement proportionnel à l'épaisseur : c'est la loi de Fourier, qui joue le même rôle fondamental en thermique que la loi d'Ohm en électricité. Cette analogie permet de modéliser n'importe quelle paroi — simple ou multicouche — par un circuit de résistances thermiques, ce qui rend les calculs de bâtiment ou d'échangeurs industriels très systématiques.</p>
+
+<h2>Méthode</h2>
+<p>Pour résoudre un problème de conduction en régime permanent 1D, on procède toujours dans le même ordre. D'abord, on identifie la géométrie (paroi plane d'épaisseur <span class="f">e</span> et de surface <span class="f">S</span>) et on vérifie que le régime est bien permanent, c'est-à-dire que les températures ne varient pas au cours du temps. Ensuite, on écrit la résistance thermique de la paroi <span class="f">Rth = e/(λS)</span> avec la conductivité <span class="f">λ</span> du matériau. Pour un mur multicouche, les résistances se placent en série et s'additionnent : <span class="f">Rth,tot = Σ eᵢ/(λᵢS)</span>. Le flux total se déduit de la loi d'Ohm thermique <span class="f">Φ = ΔT/Rth</span>, et la densité de flux surfacique vaut <span class="f">q = Φ/S = −λ dT/dx</span>. Si des échanges convectifs ont lieu en surface, on ajoute les résistances de convection <span class="f">Rconv = 1/(hS)</span> de chaque côté, avec <span class="f">h</span> le coefficient d'échange. Enfin, on calcule les températures intermédiaires éventuelles par <span class="f">Tᵢ = T₁ − Φ·Rth,cumulée</span>.</p>
+
+<h2>Formules à retenir</h2>
+<p>Loi de Fourier locale : <span class="f">q = −λ dT/dx</span> (en W/m², le signe moins traduit le sens du flux des hautes vers les basses températures). Flux à travers une paroi plane : <span class="f">Φ = λSΔT/e</span> (en W). Résistance thermique de conduction : <span class="f">Rth = e/(λS)</span> (en K/W). Résistances en série : <span class="f">Rth,tot = Σ Rth,ᵢ</span> ; en parallèle : <span class="f">1/Rth,tot = Σ 1/Rth,ᵢ</span>. Résistance de convection : <span class="f">Rconv = 1/(hS)</span>. Conductivités usuelles à retenir : cuivre ≈ <span class="f">390 W/(m·K)</span>, acier ≈ <span class="f">50 W/(m·K)</span>, béton ≈ <span class="f">1 à 2 W/(m·K)</span>, isolant (laine, polystyrène) ≈ <span class="f">0,03 à 0,05 W/(m·K)</span>, air immobile ≈ <span class="f">0,026 W/(m·K)</span>.</p>
+
+<h2>Exemple traité</h2>
+<p>On considère un mur en brique d'épaisseur <span class="f">e = 0,20 m</span>, de conductivité <span class="f">λ = 0,80 W/(m·K)</span>, de surface <span class="f">S = 10 m²</span>, soumis à un écart de température <span class="f">ΔT = 20 K</span>. La résistance thermique du mur vaut <span class="f">Rth = e/(λS) = 0,20/(0,80 × 10) = 0,20/8 = 0,025 K/W</span>. Le flux thermique traversant le mur est donc <span class="f">Φ = ΔT/Rth = 20/0,025 = 800 W</span>, ce que confirme le calcul direct <span class="f">Φ = λSΔT/e = (0,80 × 10 × 20)/0,20 = 160/0,20 = 800 W</span>. La densité de flux surfacique vaut <span class="f">q = Φ/S = 800/10 = 80 W/m²</span>, soit encore <span class="f">q = λΔT/e = (0,80 × 20)/0,20 = 80 W/m²</span>. Bilan : un mur de brique de 20 cm laisse passer 800 W pour 20 K d'écart, soit 80 W par mètre carré, ce qui illustre pourquoi la brique seule est un mauvais isolant.</p>
+
+<h2>Exercice</h2>
+<p>Un panneau isolant d'épaisseur <span class="f">e = 0,10 m</span>, de conductivité <span class="f">λ = 0,040 W/(m·K)</span> et de surface <span class="f">S = 20 m²</span> est soumis à un écart de température <span class="f">ΔT = 20 K</span>. Calculer sa résistance thermique et le flux qui le traverse. Puis calculer le nouveau flux si l'épaisseur est doublée, les autres paramètres restant identiques.</p>
+<details><summary>Correction</summary><p>Résistance thermique : <span class="f">Rth = e/(λS) = 0,10/(0,040 × 20) = 0,10/0,80 = 0,125 K/W</span>. Flux : <span class="f">Φ = ΔT/Rth = 20/0,125 = 160 W</span>. Épaisseur doublée (<span class="f">e = 0,20 m</span>) : <span class="f">Rth' = 0,20/0,80 = 0,25 K/W</span> et <span class="f">Φ' = 20/0,25 = 80 W</span>. Doubler l'épaisseur double la résistance et divise le flux par deux : le flux passe de 160 W à 80 W.</p></details>
+
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Oublier la surface <span class="f">S</span> dans la résistance thermique : <span class="f">Rth = e/(λS)</span> et non <span class="f">e/λ</span> ; confondre flux <span class="f">Φ</span> (W) et densité de flux <span class="f">q</span> (W/m²).</li>
+<li>Inverser le rapport dans la loi de Fourier et écrire <span class="f">q = −λ dT/dx</span> avec le mauvais signe de gradient, ou oublier que <span class="f">q</span> et <span class="f">Φ</span> sont positifs dans le sens des températures décroissantes.</li>
+<li>Dans un mur multicouche, multiplier les résistances au lieu de les additionner (série), ou oublier que toutes les couches ont le même flux <span class="f">Φ</span> mais des chutes de température différentes d'une couche à l'autre.</li>
+<li>Oublier les résistances de convection <span class="f">1/(hS)</span> quand l'énoncé donne un coefficient d'échange <span class="f">h</span> en surface.</li>
+<li>Confondre conductivité <span class="f">λ</span> et résistance thermique, ou utiliser des conductivités inadaptées (prendre celle du cuivre pour un isolant).</li>
+<li>Erreurs d'unités : épaisseur en cm non convertie en m, ce qui fausse le résultat d'un facteur 100.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="second-principe.html">← Thermodynamique : second principe et entropie</a><span class="meta">Fiche précédente</span></li><li><a href="amplificateur-operationnel.html">Amplificateur opérationnel →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
+</body>
+</html>

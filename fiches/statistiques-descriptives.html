@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques descriptives · AlexandrIcam</title>
+<meta name="description" content="Moyenne, médiane, variance, écart-type, quartiles et sensibilité aux valeurs extrêmes.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Maths">Maths</a> · Niveau A1 · 5 min de lecture</p>
+<h1>Statistiques descriptives</h1>
+<p class="baseline">Moyenne, médiane, variance, écart-type, quartiles et sensibilité aux valeurs extrêmes.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Les statistiques descriptives résument un jeu de données par quelques indicateurs : position centrale (moyenne, médiane, mode), dispersion (variance, écart-type, étendue, écart interquartile) et forme relative (coefficient de variation). La moyenne est la valeur autour de laquelle les données se répartissent « en moyenne » ; la médiane partage la série en deux effectifs égaux et, contrairement à la moyenne, elle résiste aux valeurs extrêmes. La variance mesure la dispersion moyenne au carré autour de la moyenne ; l'écart-type en est la racine carrée et s'exprime dans l'unité des données, ce qui le rend interprétable.</p>
+<h2>Méthode</h2>
+<p>On trie d'abord la série par ordre croissant. La médiane est la valeur centrale si l'effectif <span class="f">n</span> est impair, la demi-somme des deux valeurs centrales si <span class="f">n</span> est pair. Le mode est la valeur la plus fréquente. La moyenne se calcule par <span class="f">x̄ = (Σ xi) / n</span>. Pour la variance, on distingue deux définitions : la variance de population <span class="f">σ² = (1/n)·Σ (xi − x̄)²</span>, utilisée quand la série représente l'ensemble étudié, et la variance d'échantillon <span class="f">s² = (1/(n−1))·Σ (xi − x̄)²</span>, utilisée quand la série est un échantillon d'une population plus grande (correction de Bessel). Dans tous les calculs de cette fiche on utilise la définition population <span class="f">1/n</span>, comme précisé dans les énoncés. L'écart-type est <span class="f">σ = √σ²</span>. Les quartiles <span class="f">Q1</span>, <span class="f">Q2</span> (médiane), <span class="f">Q3</span> découpent la série en quatre ; l'écart interquartile <span class="f">EI = Q3 − Q1</span> mesure la dispersion du « cœur » des données, insensible aux extrêmes. L'étendue est <span class="f">max − min</span>. Le coefficient de variation <span class="f">CV = σ / x̄</span> (souvent en %) permet de comparer des dispersions entre séries d'unités différentes.</p>
+<h2>Formules à retenir</h2>
+<p><span class="f">x̄ = (Σ xi)/n</span> ; médiane : valeur centrale (n impair) ou moyenne des deux centrales (n pair) ; <span class="f">σ² = (1/n)·Σ (xi − x̄)²</span> (population, utilisée ici) et <span class="f">s² = (1/(n−1))·Σ (xi − x̄)²</span> (échantillon) ; <span class="f">σ = √σ²</span> ; <span class="f">EI = Q3 − Q1</span> ; étendue <span class="f">= xmax − xmin</span> ; <span class="f">CV = σ/x̄</span>. Sensibilité : moyenne, variance, écart-type et étendue sont sensibles aux valeurs extrêmes ; médiane et écart interquartile y sont robustes.</p>
+<h2>Exemple traité</h2>
+<p>Série : 12, 15, 14, 18, 15, 20, 14, 16, soit <span class="f">n = 8</span>. Somme : <span class="f">12+15+14+18+15+20+14+16 = 124</span>, donc <span class="f">x̄ = 124/8 = 15,5</span>. Série triée : 12, 14, 14, 15, 15, 16, 18, 20 ; n pair, médiane = <span class="f">(15 + 15)/2 = 15</span>. Écarts à la moyenne, dans l'ordre de la série : −3,5 ; −0,5 ; −1,5 ; 2,5 ; −0,5 ; 4,5 ; −1,5 ; 0,5. Carrés : 12,25 ; 0,25 ; 2,25 ; 6,25 ; 0,25 ; 20,25 ; 2,25 ; 0,25, somme = 44. Variance population : <span class="f">σ² = 44/8 = 5,5</span>. Écart-type population : <span class="f">σ = √5,5 ≈ 2,35</span>.</p>
+<h2>Exercice</h2>
+<p>Série : 4, 6, 6, 8, 11. Calculer la moyenne, la médiane, l'étendue et l'écart-type population (variance avec <span class="f">1/n</span>).</p>
+<details><summary>Correction</summary><p>Somme = 4+6+6+8+11 = 35, <span class="f">n = 5</span>, moyenne <span class="f">x̄ = 35/5 = 7</span>. Série triée : 4, 6, 6, 8, 11 ; n impair, médiane = valeur centrale = <span class="f">6</span>. Étendue = <span class="f">11 − 4 = 7</span>. Écarts à la moyenne : −3 ; −1 ; −1 ; 1 ; 4 ; carrés : 9 ; 1 ; 1 ; 1 ; 16, somme = 28. Variance population : <span class="f">σ² = 28/5 = 5,6</span>. Écart-type population : <span class="f">σ = √5,6 ≈ 2,37</span> (√5,6 ≈ 2,3664).</p></details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Utiliser <span class="f">1/(n−1)</span> alors que l'énoncé demande la variance de population <span class="f">1/n</span> (ou l'inverse) : le résultat change dès que <span class="f">n</span> est petit.</li>
+<li>Oublier de trier avant de chercher la médiane, ou prendre la 4ᵉ valeur d'une série de 8 au lieu de la moyenne des 4ᵉ et 5ᵉ.</li>
+<li>Calculer la variance avec les écarts non élevés au carré, ou oublier de diviser par <span class="f">n</span>.</li>
+<li>Confondre écart-type et variance : l'écart-type est la racine carrée de la variance, pas la variance elle-même.</li>
+<li>Dire que la moyenne est « la valeur la plus fréquente » : c'est le mode ; la moyenne peut ne correspondre à aucune valeur observée.</li>
+<li>Utiliser l'étendue ou la moyenne pour juger de la dispersion d'une série contenant une valeur aberrante : préférer médiane et écart interquartile.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="regression-lineaire-moindres-carres.html">← Régression linéaire et moindres carrés</a><span class="meta">Fiche précédente</span></li><li><a href="suites-et-series-numeriques.html">Suites et séries numériques →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signaux et systèmes : convolution · AlexandrIcam</title>
+<meta name="description" content="Systèmes linéaires invariants, réponse impulsionnelle, convolution discrète, causalité et stabilité.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Physique">Physique</a> · Niveau A3 · 5 min de lecture</p>
+<h1>Signaux et systèmes : convolution</h1>
+<p class="baseline">Systèmes linéaires invariants, réponse impulsionnelle, convolution discrète, causalité et stabilité.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Un système transforme un signal d'entrée x en un signal de sortie y : filtre audio, chaîne de transmission, asservissement, capteur. Quand le système est linéaire et invariant dans le temps (LTI), deux propriétés puissantes s'appliquent : la superposition (la réponse à une somme d'entrées est la somme des réponses) et l'invariance temporelle (retarder l'entrée retarde la sortie d'autant). Tout système LTI est entièrement caractérisé par sa réponse impulsionnelle h, c'est-à-dire sa réponse à une impulsion de Dirac (ou un échantillon unité en discret) : la sortie pour n'importe quelle entrée s'obtient par convolution de l'entrée avec h. Cette représentation est centrale en traitement du signal, en automatique et en télécommunications, car elle permet de prédire la sortie de n'importe quel système linéaire à partir d'une seule mesure expérimentale.</p>
+<h2>Méthode</h2>
+<p>En discret, la convolution de deux signaux x et h se calcule par <span class="f">y[n] = Σₖ x[k]·h[n−k]</span> : on retourne h, on le fait glisser le long de x, et à chaque position on somme les produits terme à terme. En continu, <span class="f">y(t) = ∫ x(τ)·h(t−τ) dτ</span>, même principe avec une intégrale. Un système est causal si sa sortie à l'instant n ne dépend que des entrées présentes et passées (h[n]=0 pour n&lt;0), condition indispensable pour un système réalisable en temps réel ; il est stable au sens BIBO si une entrée bornée produit une sortie bornée, ce qui équivaut à <span class="f">Σ|h[n]| &lt; ∞</span> en discret. Pour trouver la réponse impulsionnelle d'une équation aux différences, on injecte x[n]=δ[n] avec conditions initiales nulles et on itère pas à pas. La convolution se relie à la transformée de Fourier et à la transformée en Z, où elle devient un simple produit, ce qui facilite grandement les calculs en fréquence.</p>
+<h2>Formules à retenir</h2>
+<ul><li>Convolution discrète : <span class="f">y[n] = Σₖ x[k]·h[n−k]</span></li><li>Convolution continue : <span class="f">y(t) = ∫ x(τ)·h(t−τ) dτ</span></li><li>Commutativité : <span class="f">x ∗ h = h ∗ x</span></li><li>Élément neutre : convoluer avec δ donne le signal inchangé, <span class="f">x ∗ δ = x</span></li><li>Causalité : <span class="f">h[n] = 0</span> pour tout <span class="f">n &lt; 0</span></li><li>Stabilité BIBO (discret) : <span class="f">Σₙ |h[n]| &lt; ∞</span></li></ul>
+<h2>Exemple traité</h2>
+<p>Convolution discrète de x = [1, 2] et h = [3, 1]. On calcule : y₀ = 1×3 = 3 ; y₁ = 1×1 + 2×3 = 1 + 6 = 7 ; y₂ = 2×1 = 2. Donc <span class="f">y = [3, 7, 2]</span>. Autre exemple : le système défini par <span class="f">y[n] = 0,5·y[n−1] + x[n]</span> admet pour réponse impulsionnelle <span class="f">h[n] = 0,5ⁿ</span> pour n ≥ 0 (et 0 sinon), obtenue en injectant x[n]=δ[n] et en itérant : h[0]=1, h[1]=0,5, h[2]=0,25, etc. Ce filtre récursif du premier ordre est un lisseur classique, très utilisé pour moyenner un signal bruité en temps réel, et il est stable puisque <span class="f">Σ 0,5ⁿ = 2</span> est fini.</p>
+<h2>Exercice</h2>
+<p>Calculer la convolution discrète des signaux x = [1, −1, 2] et h = [2, 1], en détaillant chaque échantillon y[n].</p>
+<details><summary>Correction</summary>
+<p>y₀ = 1×2 = 2 ; y₁ = 1×1 + (−1)×2 = 1 − 2 = −1 ; y₂ = (−1)×1 + 2×2 = −1 + 4 = 3 ; y₃ = 2×1 = 2. Donc <span class="f">y = [2, −1, 3, 2]</span>. Le signal de sortie a une longueur égale à len(x) + len(h) − 1 = 3 + 2 − 1 = 4 échantillons.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul><li>Oublier de retourner h dans la convolution : on doit calculer h[n−k], pas h[k−n].</li><li>Se tromper sur les bornes de la somme et oublier des produits partiels aux extrémités du recouvrement.</li><li>Dire qu'un système avec h[n]=0,5ⁿ n'est pas stable : la série géométrique <span class="f">Σ 0,5ⁿ</span> converge, il est stable.</li><li>Confondre causalité et stabilité : un système peut être causal et instable (ex. h[n]=2ⁿ).</li><li>En continu, oublier le changement de variable τ et écrire h(t−τ) avec la mauvaise variable d'intégration.</li><li>Appliquer la convolution à un système non LTI, où elle ne s'applique pas.</li></ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="optique-geometrique.html">← Optique géométrique</a><span class="meta">Fiche précédente</span></li><li><a href="electrocinetique.html">Électrocinétique →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
+</body>
+</html>

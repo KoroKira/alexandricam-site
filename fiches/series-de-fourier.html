@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séries de Fourier · AlexandrIcam</title>
+<meta name="description" content="Décomposer un signal périodique en harmoniques : coefficients, parité, Parseval et convergence de Dirichlet.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Maths">Maths</a> · Niveau A2 · 6 min de lecture</p>
+<h1>Séries de Fourier</h1>
+<p class="baseline">Décomposer un signal périodique en harmoniques : coefficients, parité, Parseval et convergence de Dirichlet.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Toute fonction périodique raisonnable peut se décomposer en une somme infinie de sinusoïdes dont les fréquences sont des multiples entiers d'une fréquence fondamentale. C'est l'analogue, pour les signaux, de la décomposition d'un vecteur sur une base : ici, la base est orthogonale au sens du produit scalaire intégral, et les sinusoïdes cos(nx) et sin(nx) jouent le rôle des axes. En ingénierie, cette idée est partout : analyse de signaux électriques, acoustique, vibrations mécaniques, traitement du signal numérique via la FFT qui n'est qu'une version discrète et rapide de cette décomposition. Sur une période 2π, on cherche les coefficients qui pondèrent chaque harmonique. L'intuition géométrique est essentielle : projeter le signal sur chaque direction de la base trigonométrique donne l'amplitude de cette harmonique dans le signal.</p>
+<h2>Méthode</h2>
+<p>Soit f une fonction périodique de période 2π. On écrit le développement f(x) = a₀/2 + Σₙ₌₁^∞ [aₙ cos(nx) + bₙ sin(nx)]. La méthode pas à pas est la suivante. Première étape : calculer a₀, aₙ et bₙ par intégration sur une période quelconque, en pratique sur ]-π,π[ : a₀ = (1/π)∫₋π^π f(x)dx, aₙ = (1/π)∫₋π^π f(x)cos(nx)dx, bₙ = (1/π)∫₋π^π f(x)sin(nx)dx. Deuxième étape : exploiter la parité pour alléger les calculs, fonction paire ⇒ bₙ = 0, fonction impaire ⇒ a₀ = aₙ = 0, ce qui divise par deux le nombre d'intégrales à mener. Troisième étape : écrire la série tronquée à l'ordre voulu pour les applications numériques. Conditions d'application : la convergence est ponctuelle sous les conditions de Dirichlet, c'est-à-dire f continue par morceaux et dérivable par morceaux ; en un point de discontinuité, la série converge vers la moyenne des limites à gauche et à droite, phénomène de Gibbs inclus. Lien avec le reste du programme : cette décomposition est le point de départ de la transformée de Fourier, de l'analyse spectrale, et de la résolution des équations aux dérivées partielles par séparation des variables en physique.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li><span class="f">f(x) ~ a₀/2 + Σₙ₌₁^∞ (aₙ cos(nx) + bₙ sin(nx))</span></li>
+<li><span class="f">a₀ = (1/π)∫₋π^π f(x)dx</span>, <span class="f">aₙ = (1/π)∫₋π^π f(x)cos(nx)dx</span></li>
+<li><span class="f">bₙ = (1/π)∫₋π^π f(x)sin(nx)dx</span></li>
+<li>Parité : paire ⇒ <span class="f">bₙ = 0</span> ; impaire ⇒ <span class="f">a₀ = aₙ = 0</span></li>
+<li>Parseval : <span class="f">(1/π)∫₋π^π f(x)²dx = a₀²/2 + Σₙ₌₁^∞ (aₙ² + bₙ²)</span></li>
+<li>Dirichlet : en saut, valeur = <span class="f">(f(x⁺)+f(x⁻))/2</span></li>
+</ul>
+<p>Deux lectures sont utiles en pratique. La décroissance des coefficients renseigne sur la régularité du signal : plus le signal est régulier, plus ses coefficients décroissent vite, et moins il faut d'harmoniques pour le représenter fidèlement. À l'inverse, une discontinuité impose une décroissance lente et un phénomène de Gibbs au voisinage du saut, avec des oscillations que l'ajout d'harmoniques resserre sans les faire disparaître. La relation de Parseval, elle, fait le bilan d'énergie : elle relie la puissance moyenne du signal à la somme des carrés des coefficients, ce qui permet de savoir quelle part de l'énergie portent les premiers harmoniques.</p>
+<h2>Exemple traité</h2>
+<p>Soit f(x)=x sur ]-π,π[, prolongée par périodicité 2π. C'est le signal en dents de scie, omniprésent en électronique comme rampe de balayage. f est impaire, donc a₀=0 et aₙ=0 : seuls les sinus subsistent. Pour bₙ : bₙ = (2/π)∫₀^π x sin(nx)dx = 2(-1)ⁿ⁺¹/n. La série est 2(sin x - sin2x/2 + sin3x/3 - ...). Interprétation : le signal contient toutes les harmoniques, d'amplitude décroissant en 1/n. Aux points x=±π, la série vaut 0, moyenne des limites π et -π, conformément au théorème de Dirichlet.</p>
+<h2>Exercice</h2>
+<p>Signal carré de période 2π valant 1 sur ]0,π[ et -1 sur ]-π,0[. Donner sa série de Fourier et ses premiers termes.</p>
+<details><summary>Correction</summary>
+<p>Le signal est impair, donc a₀=0 et aₙ=0. bₙ = (2/π)∫₀^π sin(nx)dx = (2/π)[-cos(nx)/n]₀^π = (2/(nπ))(1-(-1)ⁿ). Donc bₙ = 4/(nπ) si n impair, 0 si n pair. Premiers termes : (4/π)(sin x + sin3x/3 + sin5x/5).</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Oublier le facteur 1/π ou 2/π selon la parité dans les intégrales.</li>
+<li>Confondre a₀ et a₀/2 dans l'écriture de la série.</li>
+<li>Oublier que la série ne vaut pas f aux discontinuités, mais la moyenne des limites.</li>
+<li>Appliquer les formules de parité sans vérifier réellement la parité sur une période complète.</li>
+<li>Dans Parseval, oublier le terme a₀²/2 ou le facteur 1/π.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="suites-et-series-numeriques.html">← Suites et séries numériques</a><span class="meta">Fiche précédente</span></li><li><a href="transformee-de-laplace.html">Transformée de Laplace →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
+</body>
+</html>

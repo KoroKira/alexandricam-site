@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suites et séries numériques · AlexandrIcam</title>
+<meta name="description" content="Limites de suites et critères de convergence des séries : géométrique, Riemann, d&#x27;Alembert, Leibniz, télescopique.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Maths">Maths</a> · Niveau A2 · 7 min de lecture</p>
+<h1>Suites et séries numériques</h1>
+<p class="baseline">Limites de suites et critères de convergence des séries : géométrique, Riemann, d&#x27;Alembert, Leibniz, télescopique.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Une suite numérique est une fonction de ℕ dans ℝ. En ingénierie, les suites modélisent l'évolution discrète d'un système physique ou algorithmique : itérations d'une méthode de point fixe pour résoudre une équation non linéaire, pas de temps d'une simulation numérique par différences finies, ou réponse impulsionnelle d'un filtre récursif en traitement du signal. On s'intéresse à son comportement asymptotique quand n tend vers l'infini : converge-t-elle vers une limite finie, diverge-t-elle vers ±∞, ou oscille-t-elle sans comportement limite ? Cette question détermine directement la stabilité d'un schéma numérique ou la convergence d'un algorithme itératif. Une série est la somme des termes d'une suite. Dire que la série converge, c'est dire que la suite des sommes partielles admet une limite finie. L'enjeu pratique est double : décider si une série converge (étude de sa nature) et, quand c'est le cas, calculer exactement ou encadrer sa somme. Les séries de Fourier permettent de décomposer un signal périodique en harmoniques pour l'analyse spectrale, les séries entières définissent les fonctions usuelles (exponentielle, sinus, cosinus) utilisées en électronique et en automatique, et servent à résoudre des équations différentielles par développement limité autour d'un point de fonctionnement nominal.</p>
+<h2>Méthode</h2>
+<p>Pour étudier la limite d'une suite, on commence par mobiliser les limites usuelles fondées sur les croissances comparées : les puissances dominent les logarithmes, les exponentielles dominent les puissances, ce qui permet de lever les indéterminations de type ∞/∞. Ensuite, on factorise numérateur et dénominateur par le terme dominant, ou on encadre la suite entre deux suites de limites connues via le théorème des gendarmes. Pour une série à termes positifs, on applique une hiérarchie de critères par ordre d'efficacité croissante. D'abord la divergence grossière : si le terme général ne tend pas vers 0, la série diverge immédiatement sans autre calcul. Sinon, on compare à une série de référence (géométrique, de Riemann) par inégalité terme à terme ou par équivalence. Le critère de d'Alembert, basé sur le rapport <span class="f">uₙ₊₁/uₙ</span>, est particulièrement efficace quand le terme général comporte des factorielles ou des puissances de n. La règle télescopique s'applique quand le terme général se décompose en différence de deux termes consécutifs d'une suite auxiliaire, ce qui fait apparaître des compensations dans la somme partielle. Pour une série alternée, le critère de Leibniz garantit la convergence dès que la valeur absolue des termes décroît vers 0, sans nécessiter le calcul explicite de la somme.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Série géométrique : <span class="f">Σ qⁿ = 1/(1−q)</span> pour <span class="f">|q| &lt; 1</span>, diverge sinon</li>
+<li>Série de Riemann : <span class="f">Σ 1/n^α</span> converge si et seulement si <span class="f">α &gt; 1</span></li>
+<li>Critère de d'Alembert : si <span class="f">uₙ₊₁/uₙ → ℓ</span>, alors <span class="f">ℓ &lt; 1</span> ⇒ convergence, <span class="f">ℓ &gt; 1</span> ⇒ divergence</li>
+<li>Critère de Leibniz : <span class="f">(−1)ⁿuₙ</span> converge si <span class="f">uₙ</span> positive, décroissante, tendant vers 0</li>
+<li>Divergence grossière : si <span class="f">uₙ ↛ 0</span>, alors <span class="f">Σ uₙ</span> diverge</li>
+<li>Somme télescopique : <span class="f">Σ (aₙ − aₙ₊₁) = a₁ − lim aₙ</span></li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Soit <span class="f">uₙ = (3n+1)/(n+2)</span>. En factorisant numérateur et dénominateur par n, on obtient <span class="f">uₙ = (3 + 1/n)/(1 + 2/n)</span>, donc <span class="f">uₙ → 3</span> quand n tend vers l'infini. Cette limite finie non nulle implique que la série <span class="f">Σ uₙ</span> diverge grossièrement, ce qui illustre l'importance de vérifier d'abord la limite du terme général avant tout autre critère. Pour la série télescopique <span class="f">Σ 1/(n(n+1))</span> avec n ≥ 1, on décompose en éléments simples : <span class="f">1/(n(n+1)) = 1/n − 1/(n+1)</span>. La somme partielle vaut <span class="f">S_N = Σₙ₌₁..N (1/n − 1/(n+1)) = 1 − 1/(N+1)</span>, qui tend vers 1. La série converge et sa somme vaut 1.</p>
+<h2>Exercice</h2>
+<p>Déterminer la nature et, quand c'est possible, la somme de la série géométrique de terme général <span class="f">(3/4)ⁿ</span> pour n ≥ 1. Déterminer ensuite la nature de la série de terme général <span class="f">n/2ⁿ</span>.</p>
+<details><summary>Correction</summary>
+<p>Pour <span class="f">(3/4)ⁿ</span> : c'est une série géométrique de raison <span class="f">q = 3/4</span> avec <span class="f">|q| &lt; 1</span>, donc elle converge. Sa somme vaut <span class="f">q/(1−q) = (3/4)/(1/4) = 3</span>. Pour <span class="f">n/2ⁿ</span>, on applique d'Alembert : <span class="f">uₙ₊₁/uₙ = ((n+1)/2ⁿ⁺¹)/(n/2ⁿ) = (n+1)/(2n) → 1/2 &lt; 1</span>, donc la série converge.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre convergence de la suite et convergence de la série : <span class="f">uₙ → 0</span> est nécessaire mais pas suffisant, la série harmonique <span class="f">Σ 1/n</span> en est le contre-exemple fondamental</li>
+<li>Oublier la condition <span class="f">|q| &lt; 1</span> pour la somme géométrique et écrire <span class="f">1/(1−q)</span> sans vérification préalable, ce qui conduit à des résultats absurdes</li>
+<li>Appliquer d'Alembert quand la limite vaut 1 : le critère est alors inconclusif, il faut recourir à la comparaison ou à un équivalent pour conclure</li>
+<li>Dans une somme télescopique, oublier que les termes intermédiaires se compensent et ne garder que le premier et la limite du dernier, ou se tromper sur les indices de départ</li>
+<li>Pour Leibniz, oublier de vérifier la décroissance de <span class="f">|uₙ|</span>, pas seulement la limite nulle, sinon la série peut diverger par oscillation non amortie</li>
+<li>Conclure à la divergence d'une série alternée dès que les termes ne sont pas positifs, alors que Leibniz s'applique précisément au cas des signes alternés</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="statistiques-descriptives.html">← Statistiques descriptives</a><span class="meta">Fiche précédente</span></li><li><a href="series-de-fourier.html">Séries de Fourier →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
+</body>
+</html>
