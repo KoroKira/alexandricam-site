@@ -1,0 +1,98 @@
+<!-- AlexandrIcam — fragment calculateurs. À inclure avec outils.js (defer). -->
+<section class="outil" aria-labelledby="flex-titre">
+  <h2 id="flex-titre">Flexion de poutre</h2>
+  <p>Section rectangulaire, théorie d’Euler-Bernoulli. Pour la charge répartie, la charge se saisit en N/m ; sinon en newtons.</p>
+  <div class="champ">
+    <label for="flex-type">Configuration</label>
+    <select id="flex-type">
+      <option value="console">Console, charge ponctuelle en bout</option>
+      <option value="appuis-centrale">Appuis simples, charge centrale</option>
+      <option value="appuis-repartie">Appuis simples, charge répartie uniforme</option>
+    </select>
+  </div>
+  <div class="champ">
+    <label for="flex-charge">Charge (N, ou N/m si répartie)</label>
+    <input id="flex-charge" type="number" min="0" step="any" value="1000">
+  </div>
+  <div class="champ">
+    <label for="flex-longueur">Longueur de la poutre (m)</label>
+    <input id="flex-longueur" type="number" min="0" step="any" value="2">
+  </div>
+  <div class="champ">
+    <label for="flex-b">Largeur de section b (mm)</label>
+    <input id="flex-b" type="number" min="0" step="any" value="50">
+  </div>
+  <div class="champ">
+    <label for="flex-h">Hauteur de section h (mm)</label>
+    <input id="flex-h" type="number" min="0" step="any" value="100">
+  </div>
+  <div class="champ">
+    <label for="flex-materiau">Matériau</label>
+    <select id="flex-materiau">
+      <option value="acier">Acier (E = 210 GPa)</option>
+      <option value="alu">Aluminium (E = 69 GPa)</option>
+      <option value="bois">Bois (E = 12 GPa)</option>
+    </select>
+  </div>
+  <button type="button" data-action="flexion">Calculer la flexion</button>
+  <p class="resultat" id="flex-resultat" role="status" aria-live="polite"></p>
+</section>
+
+<section class="outil" aria-labelledby="conv-titre">
+  <h2 id="conv-titre">Conversions d’ingénierie</h2>
+  <div class="champ">
+    <label for="conv-categorie">Grandeur</label>
+    <select id="conv-categorie">
+      <option value="longueur">Longueur</option>
+      <option value="masse">Masse</option>
+      <option value="force">Force</option>
+      <option value="pression" selected>Pression</option>
+      <option value="energie">Énergie</option>
+      <option value="puissance">Puissance</option>
+      <option value="couple">Couple</option>
+      <option value="temperature">Température</option>
+    </select>
+  </div>
+  <div class="champ">
+    <label for="conv-valeur">Valeur</label>
+    <input id="conv-valeur" type="number" step="any" value="1">
+  </div>
+  <div class="champ">
+    <label for="conv-de">De</label>
+    <select id="conv-de"></select>
+  </div>
+  <div class="champ">
+    <label for="conv-vers">Vers</label>
+    <select id="conv-vers"></select>
+  </div>
+  <button type="button" data-action="conversion">Convertir</button>
+  <p class="resultat" id="conv-resultat" role="status" aria-live="polite"></p>
+</section>
+
+<section class="outil" aria-labelledby="rend-titre">
+  <h2 id="rend-titre">Rendements thermodynamiques</h2>
+  <p>γ = 1,4 (air). Pour Diesel simplifié, le taux d’injection ρ vaut 2. Pour la comparaison réel / Carnot, le « taux » est le rendement réel mesuré, en %.</p>
+  <div class="champ">
+    <label for="rend-type">Cycle</label>
+    <select id="rend-type">
+      <option value="carnot">Carnot (Tc, Tf)</option>
+      <option value="otto">Otto / essence (taux de compression)</option>
+      <option value="diesel">Diesel simplifié (taux de compression)</option>
+      <option value="reel">Rendement réel comparé à Carnot</option>
+    </select>
+  </div>
+  <div class="champ">
+    <label for="rend-tc">Température chaude Tc (°C)</label>
+    <input id="rend-tc" type="number" step="any" value="226.85">
+  </div>
+  <div class="champ">
+    <label for="rend-tf">Température froide Tf (°C)</label>
+    <input id="rend-tf" type="number" step="any" value="26.85">
+  </div>
+  <div class="champ">
+    <label for="rend-taux">Taux de compression (Otto/Diesel) ou rendement réel en % (comparaison)</label>
+    <input id="rend-taux" type="number" min="0" step="any" value="10">
+  </div>
+  <button type="button" data-action="rendement">Calculer le rendement</button>
+  <p class="resultat" id="rend-resultat" role="status" aria-live="polite"></p>
+</section>

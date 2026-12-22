@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /espace-icam.html
+Sitemap: https://korokira.github.io/alexandricam-site/sitemap.xml

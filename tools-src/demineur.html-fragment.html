@@ -1,0 +1,22 @@
+<!-- AlexandrIcam — fragment démineur. À inclure avec demineur.js (defer).
+     CSS attendu côté page : .dem-cell, .dem-open, .dem-flag, .dem-mine,
+     et #dem-grille en display:grid (colonnes posées par le JS). -->
+<section class="outil" aria-labelledby="dem-titre">
+  <h2 id="dem-titre">Démineur</h2>
+  <p>Clic gauche pour révéler, clic droit pour poser un drapeau. Sur tactile, active le mode drapeau puis touche les cases suspectes. Le premier clic est toujours sûr.</p>
+  <div class="champ">
+    <label for="dem-niveau">Niveau</label>
+    <select id="dem-niveau">
+      <option value="debutant" selected>Débutant (9×9, 10 mines)</option>
+      <option value="intermediaire">Intermédiaire (16×16, 40 mines)</option>
+    </select>
+  </div>
+  <button type="button" id="dem-recommencer">Recommencer</button>
+  <button type="button" id="dem-drapeau" aria-pressed="false">🚩 Mode drapeau</button>
+  <p>
+    <span id="dem-compteur" role="status">Mines restantes : 10</span> ·
+    <span id="dem-chrono" role="status">Temps : 0 s</span>
+  </p>
+  <div id="dem-grille" role="group" aria-label="Grille du démineur"></div>
+  <p class="resultat" id="dem-message" role="status" aria-live="polite"></p>
+</section>
