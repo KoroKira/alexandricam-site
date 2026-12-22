@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDM : cisaillement et effort tranchant · AlexandrIcam</title>
+<meta name="description" content="Formule de Jourawski, distribution parabolique en section rectangulaire et cisaillement des rivets et boulons.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Mécanique">Mécanique</a> · Niveau A2 · 5 min de lecture</p>
+<h1>RDM : cisaillement et effort tranchant</h1>
+<p class="baseline">Formule de Jourawski, distribution parabolique en section rectangulaire et cisaillement des rivets et boulons.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Quand une poutre est sollicitée en flexion, elle ne travaille pas qu'en traction/compression longitudinale : des efforts internes de cisaillement apparaissent pour empêcher les tranches horizontales de glisser les unes sur les autres. L'effort tranchant <span class="f">V</span> (en N) est la résultante de ces efforts internes parallèles à la section droite. Il vérifie <span class="f">dV/dx = −q</span> sous charge répartie <span class="f">q</span>. Le cisaillement se traduit par une contrainte tangentielle <span class="f">τ</span> (en Pa) répartie dans la section, qu'on calcule à partir de la formule de Jourawski <span class="f">τ = V·Q/(I·b)</span>, où <span class="f">Q</span> est le moment statique de la partie de section au-dessus du point considéré, <span class="f">I</span> le moment quadratique de toute la section et <span class="f">b</span> la largeur au point considéré. Hors poutres, le cisaillement pur apparaît dans les assemblages (rivets, boulons, clavettes), avec <span class="f">τ = F/A</span> en première approche.</p>
+<h2>Méthode</h2>
+<p>On trace d'abord le diagramme de l'effort tranchant <span class="f">V(x)</span> (linéaire sous charge répartie, saut sous charge ponctuelle), puis on repère la section où <span class="f">|V|</span> est maximal : c'est là que le cisaillement est critique. Pour une section rectangulaire de base <span class="f">b</span> et de hauteur <span class="f">h</span>, on applique directement la formule simplifiée issue de Jourawski : la contrainte de cisaillement suit une loi parabolique en <span class="f">y</span>, nulle aux fibres extrêmes (<span class="f">y = ±h/2</span>) et maximale au niveau de la fibre neutre (<span class="f">y = 0</span>), avec <span class="f">τmax = (3/2)·(V/A) = 1,5·V/A</span> et <span class="f">τmoy = V/A</span>. Pour une section circulaire pleine, le facteur correctif vaut <span class="f">4/3</span> : <span class="f">τmax = (4/3)·(V/A)</span>. Pour un assemblage par rivet ou boulon, on compte le nombre de sections cisaillées : simple cisaillement (une section) ou double cisaillement (deux sections), puis <span class="f">τ = F/(n·πd²/4)</span> avec <span class="f">n</span> le nombre de sections cisaillées et <span class="f">d</span> le diamètre. On dimensionne par <span class="f">τ ≤ τadm</span>.</p>
+<h2>Formules à retenir</h2>
+<p>Formule générale de Jourawski : <span class="f">τ(y) = V·Q(y)/(I·b(y))</span>, avec <span class="f">Q(y) = ∫ y' dA</span> sur la partie au-dessus de <span class="f">y</span>. Section rectangulaire <span class="f">b × h</span> : <span class="f">τ(y) = (6V/(b·h³))·(h²/4 − y²)</span>, d'où <span class="f">τmax = 1,5·V/A</span> en <span class="f">y = 0</span> et <span class="f">τ = 0</span> en <span class="f">y = ±h/2</span>, avec <span class="f">A = b·h</span>. Section circulaire pleine : <span class="f">τmax = (4/3)·(V/A)</span>. Cisaillement pur (assemblages) : <span class="f">τ = F/A</span>, <span class="f">A = πd²/4</span> par section, <span class="f">A = n·πd²/4</span> au total. Loi de comportement élastique en cisaillement : <span class="f">τ = G·γ</span> avec <span class="f">γ = τ/G</span> la distorsion (sans unité), <span class="f">G</span> le module de Coulomb (module de cisaillement, en Pa). En traction + cisaillement combinés, on vérifie les critères de Tresca ou von Mises.</p>
+<h2>Exemple traité</h2>
+<p>Poutre rectangulaire <span class="f">b = 50 mm = 0,050 m</span>, <span class="f">h = 100 mm = 0,100 m</span>, soumise à un effort tranchant <span class="f">V = 6000 N</span>. Section : <span class="f">A = b·h = 0,050 × 0,100 = 5,0×10⁻³ m²</span>. Contrainte moyenne : <span class="f">τmoy = V/A = 6000 / 5,0×10⁻³ = 1,2×10⁶ Pa = 1,2 MPa</span>. Contrainte maximale : <span class="f">τmax = 1,5·τmoy = 1,5 × 1,2 = 1,8 MPa</span>. Elle est atteinte sur la fibre neutre (<span class="f">y = 0</span>), où <span class="f">Q</span> est maximal ; aux fibres extrêmes, <span class="f">τ = 0</span>. La distribution est parabolique, maximale au milieu.</p>
+<h2>Exercice</h2>
+<p>Un rivet de diamètre <span class="f">d = 16 mm = 0,016 m</span> assemble deux tôles en double cisaillement et transmet un effort <span class="f">F = 20 kN = 20000 N</span>. 1) Calculer la contrainte de cisaillement moyenne <span class="f">τ</span> dans le rivet. 2) Si la contrainte admissible du matériau vaut <span class="f">τadm = 60 MPa = 60×10⁶ Pa</span>, quelle est la charge admissible <span class="f">Fadm</span> de l'assemblage ?</p>
+<details><summary>Correction</summary><p>Section d'un cercle : <span class="f">A₁ = πd²/4 = π × (0,016)²/4 = π × 2,56×10⁻⁴/4 = 2,011×10⁻⁴ m²</span>. Double cisaillement : deux sections cisaillées, donc <span class="f">A = 2A₁ = 4,021×10⁻⁴ m²</span>. 1) <span class="f">τ = F/A = 20000 / 4,021×10⁻⁴ = 4,97×10⁷ Pa ≈ 49,7 MPa</span>. 2) <span class="f">Fadm = τadm·A = 60×10⁶ × 4,021×10⁻⁴ = 2,41×10⁴ N ≈ 24,1 kN</span>. L'effort de 20 kN est donc admissible (49,7 MPa &lt; 60 MPa), avec un coefficient de sécurité d'environ 60/49,7 ≈ 1,21.</p></details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Oublier le facteur 1,5 : confondre <span class="f">τmax</span> et <span class="f">τmoy = V/A</span> sur une section rectangulaire ; le maximum n'est pas la moyenne, il vaut <span class="f">1,5·V/A</span> au centre.</li>
+<li>Inverser le rôle de <span class="f">Q</span> et <span class="f">I</span> dans la formule de Jourawski, ou oublier la largeur <span class="f">b</span> au dénominateur.</li>
+<li>Croire que <span class="f">τ</span> est uniforme dans la section : elle est parabolique en rectangle, nulle aux fibres extrêmes, maximale à la fibre neutre.</li>
+<li>En double cisaillement, ne compter qu'une seule section et diviser la contrainte par deux (ou oublier de multiplier <span class="f">A</span> par 2 dans le dimensionnement).</li>
+<li>Confondre effort tranchant <span class="f">V</span> et moment fléchissant <span class="f">M</span>, ou confondre cisaillement de flexion (formule de Jourawski) et cisaillement pur des assemblages (<span class="f">τ = F/A</span>).</li>
+<li>Oublier les unités : travailler en mm et N sans convertir en m, ce qui décale le résultat de 10⁶.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="moments-quadratiques.html">← Moments quadratiques de section</a><span class="meta">Fiche précédente</span></li><li><a href="rdm-flexion.html">RDM : flexion des poutres →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
+</body>
+</html>

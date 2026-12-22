@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilités continues · AlexandrIcam</title>
+<meta name="description" content="Densité, fonction de répartition, espérance, variance et loi normale par centrage-réduction.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Maths">Maths</a> · Niveau A2 · 6 min de lecture</p>
+<h1>Probabilités continues</h1>
+<p class="baseline">Densité, fonction de répartition, espérance, variance et loi normale par centrage-réduction.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Contrairement aux variables discrètes, une variable aléatoire continue prend ses valeurs dans un intervalle de ℝ et se décrit par une densité de probabilité f, positive et d'intégrale totale 1. La probabilité d'un intervalle se lit comme l'aire sous la courbe de f : <span class="f">P(a ≤ X ≤ b) = ∫ₐ..b f(x) dx</span>. La fonction de répartition <span class="f">F(x) = P(X ≤ x)</span> est la primitive de f. L'espérance et la variance se calculent par intégration, avec <span class="f">E(X) = ∫ x f(x) dx</span> et <span class="f">Var(X) = E(X²) − E(X)²</span>. Les lois usuelles à connaître : uniforme, exponentielle, normale, plus la technique de centrage-réduction. En ingénierie, ces lois modélisent le bruit de mesure, la durée de vie d'un composant ou la dispersion d'une cote de fabrication : savoir passer d'une densité à une probabilité d'intervalle, c'est savoir quantifier un risque, par exemple la proportion de pièces hors tolérance ou la probabilité qu'un système survive au-delà d'une durée donnée.</p>
+<h2>Méthode</h2>
+<p>Pour vérifier qu'une fonction est une densité : positivité et intégrale égale à 1. Pour calculer une probabilité : intégrer la densité sur l'intervalle concerné, ou passer par F. Pour l'espérance : intégrer <span class="f">x f(x)</span> ; pour la variance : calculer <span class="f">E(X²)</span> puis appliquer <span class="f">Var(X) = E(X²) − E(X)²</span>. Pour la loi normale <span class="f">N(μ, σ²)</span>, on centre-réduit avec <span class="f">Z = (X − μ)/σ</span> qui suit <span class="f">N(0,1)</span>, puis on lit dans la table de <span class="f">Φ</span>.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Densité : <span class="f">f ≥ 0</span> et <span class="f">∫ f(x) dx = 1</span></li>
+<li>Probabilité : <span class="f">P(a ≤ X ≤ b) = ∫ₐ..b f(x) dx = F(b) − F(a)</span></li>
+<li>Espérance : <span class="f">E(X) = ∫ x f(x) dx</span></li>
+<li>Variance : <span class="f">Var(X) = E(X²) − E(X)² = ∫ (x − E(X))² f(x) dx</span></li>
+<li>Centrage-réduction : si <span class="f">X ~ N(μ, σ²)</span>, alors <span class="f">Z = (X − μ)/σ ~ N(0,1)</span></li>
+<li>Lois usuelles : uniforme sur [a,b] de densité <span class="f">1/(b−a)</span> ; exponentielle de paramètre λ de densité <span class="f">λe^(−λx)</span> sur ℝ⁺</li>
+</ul>
+<p>Trois réflexes structurent les calculs. D'abord, identifier le support de la loi : l'intervalle où la densité est non nulle, car toutes les intégrales s'y limitent. Ensuite, choisir l'outil adapté : intégration directe de la densité pour une loi définie par morceaux, fonction de répartition quand elle est connue, centrage-réduction et table de <span class="f">Φ</span> pour la loi normale, dont la densité n'a pas de primitive élémentaire. Enfin, contrôler le résultat : une probabilité est toujours entre 0 et 1, une espérance tombe dans le support, et un écart-type a la même unité que la variable. La loi exponentielle mérite une mention : elle modélise les durées d'attente sans mémoire, c'est-à-dire que la probabilité d'attendre encore un certain temps ne dépend pas du temps déjà écoulé, propriété qui la distingue de toutes les autres lois continues usuelles.</p>
+<h2>Exemple traité</h2>
+<p>Soit <span class="f">X ~ N(100, 15²)</span>. On centre-réduit : <span class="f">P(X &lt; 115) = P(Z &lt; (115−100)/15) = P(Z &lt; 1) = Φ(1) ≈ 0,8413</span>. De même, <span class="f">P(85 &lt; X &lt; 115) = P(−1 &lt; Z &lt; 1) = Φ(1) − Φ(−1) = 2Φ(1) − 1 ≈ 0,6827</span>, ce qui illustre la règle empirique des 68 % à un écart-type.</p>
+<h2>Exercice</h2>
+<p>Soit X de densité <span class="f">f(x) = 2x</span> sur [0, 1], et 0 ailleurs. Vérifier que f est une densité, puis calculer <span class="f">P(X &lt; 0,5)</span>, <span class="f">E(X)</span>, <span class="f">E(X²)</span> et <span class="f">Var(X)</span>.</p>
+<details><summary>Correction</summary>
+<p><span class="f">∫₀..1 2x dx = [x²]₀..1 = 1</span> et f ≥ 0, donc f est une densité. <span class="f">P(X &lt; 0,5) = ∫₀..0,5 2x dx = 0,25</span>. <span class="f">E(X) = ∫₀..1 2x² dx = 2/3 ≈ 0,667</span>. <span class="f">E(X²) = ∫₀..1 2x³ dx = 1/2</span>. Donc <span class="f">Var(X) = 1/2 − (2/3)² = 1/2 − 4/9 = 1/18 ≈ 0,056</span>.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre densité et probabilité : f(x) peut dépasser 1, seule l'intégrale vaut 1</li>
+<li>Calculer P(X = a) pour une variable continue : c'est toujours 0, on intègre sur des intervalles</li>
+<li>Oublier de centrer-réduire avant de lire la table de la loi normale</li>
+<li>Dans Var(X) = E(X²) − E(X)², oublier le carré sur E(X) ou soustraire dans le mauvais ordre</li>
+<li>Intégrer la densité hors de son support (par exemple au-delà de 1) au lieu de restreindre l'intégrale</li>
+<li>Confondre paramètre σ et variance σ² dans la notation N(μ, σ²)</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="nombres-complexes.html">← Nombres complexes</a><span class="meta">Fiche précédente</span></li><li><a href="probabilites-discretes.html">Probabilités discrètes →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
+</body>
+</html>
