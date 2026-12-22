@@ -1,0 +1,29 @@
+<h2>L'idée</h2>
+<p>La régression linéaire cherche la droite qui « colle » le mieux à un nuage de points. On ne fait pas passer la droite par tous les points : on minimise la somme des carrés des écarts verticaux entre les valeurs observées et la droite. Ces écarts sont les résidus. La droite obtenue sert à résumer la tendance et à prédire, mais seulement dans le domaine observé. En ingénierie, cette méthode intervient partout où l'on mesure une grandeur en fonction d'une autre : étalonnage d'un capteur, loi de comportement d'un matériau, rendement d'un procédé en fonction de la température, consommation énergétique d'un bâtiment selon sa surface. L'hypothèse centrale est que la relation entre les deux variables est affine, au moins localement, et que les écarts autour de la droite sont aléatoires, de moyenne nulle et de variance à peu près constante. Quand ces hypothèses tiennent, la droite des moindres carrés fournit le meilleur estimateur linéaire sans biais de la tendance réelle.</p>
+<h2>Méthode</h2>
+<p>On note les points <span class="f">(xᵢ, yᵢ)</span>, les moyennes <span class="f">x̄</span> et <span class="f">ȳ</span>. On calcule les dispersions <span class="f">Sxx = Σ(xᵢ − x̄)²</span>, <span class="f">Syy = Σ(yᵢ − ȳ)²</span> et la covariance <span class="f">Sxy = Σ(xᵢ − x̄)(yᵢ − ȳ)</span>. La pente est <span class="f">a = Sxy / Sxx</span>, l'ordonnée à l'origine <span class="f">b = ȳ − a x̄</span>. La droite est <span class="f">ŷ = a x + b</span>. Pour un point, le résidu est <span class="f">eᵢ = yᵢ − ŷᵢ</span>. Le coefficient de détermination vaut <span class="f">R² = Sxy² / (Sxx Syy)</span> ; il mesure la part de variance expliquée. Le coefficient de corrélation est <span class="f">r = Sxy / √(Sxx Syy)</span>, avec <span class="f">r² = R²</span>. En pratique, on procède en cinq étapes : tracer le nuage pour vérifier la linéarité, calculer les moyennes, former les sommes centrées, en déduire <span class="f">a</span> puis <span class="f">b</span>, enfin examiner les résidus. La droite passe toujours par le point moyen <span class="f">(x̄, ȳ)</span>, ce qui fournit un contrôle rapide. Les conditions d'application sont : relation linéaire, résidus indépendants, variance homogène (homoscédasticité), absence de point aberrant trop influent. L'interprétation de <span class="f">R²</span> doit rester prudente : il quantifie l'ajustement, pas la validité du modèle. Cette notion se relie à l'analyse de la variance (la variance expliquée contre la variance résiduelle), aux intervalles de prédiction, et sert de base à la régression multiple où plusieurs variables explicatives remplacent <span class="f">x</span>.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li><span class="f">a = Sxy / Sxx</span></li>
+<li><span class="f">b = ȳ − a x̄</span></li>
+<li><span class="f">ŷ = a x + b</span></li>
+<li><span class="f">eᵢ = yᵢ − ŷᵢ</span></li>
+<li><span class="f">R² = Sxy² / (Sxx Syy)</span></li>
+<li><span class="f">r = Sxy / √(Sxx Syy)</span></li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Points <span class="f">(0,1), (1,3), (2,4), (3,6)</span>. On a <span class="f">x̄ = 1,5</span>, <span class="f">ȳ = 3,5</span>, <span class="f">Sxy = 8</span>, <span class="f">Sxx = 5</span>. Donc pente <span class="f">a = 8/5 = 1,6</span> et ordonnée <span class="f">b = 3,5 − 1,6 × 1,5 = 1,1</span>. La droite est <span class="f">ŷ = 1,6x + 1,1</span>. Prédiction en <span class="f">x = 4</span> : <span class="f">ŷ = 1,6 × 4 + 1,1 = 7,5</span>. Avec <span class="f">Syy = 13</span>, on obtient <span class="f">R² = 8² / (5 × 13) = 64/65 ≈ 0,985</span>. Ici le <span class="f">R²</span> proche de 1 indique que la droite explique presque toute la variabilité observée ; la prédiction en <span class="f">x = 4</span> est une légère extrapolation, juste au-delà du domaine observé qui s'arrête à <span class="f">x = 3</span> : elle reste plausible si la tendance se prolonge, mais elle n'a pas la fiabilité d'une interpolation entre points mesurés.</p>
+<h2>Exercice</h2>
+<p>Déterminer la droite des moindres carrés pour les points <span class="f">(1,2), (2,3), (3,5)</span>.</p>
+<details><summary>Correction</summary>
+<p>On trouve <span class="f">x̄ = 2</span>, <span class="f">ȳ = 10/3</span>, <span class="f">Sxy = 3</span>, <span class="f">Sxx = 2</span>. Pente <span class="f">a = 3/2 = 1,5</span>, ordonnée <span class="f">b = 10/3 − 1,5 × 2 = 1/3</span>. La droite cherchée est <span class="f">ŷ = 1,5x + 1/3</span>. On vérifie que le point moyen <span class="f">(2, 10/3)</span> appartient bien à la droite, ce qui constitue un contrôle de cohérence du calcul.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre <span class="f">Sxy</span> et <span class="f">Sxx</span> dans la pente.</li>
+<li>Oublier que la droite passe par le point moyen <span class="f">(x̄, ȳ)</span>.</li>
+<li>Prendre les résidus horizontaux au lieu des résidus verticaux.</li>
+<li>Interpréter <span class="f">R²</span> comme une causalité.</li>
+<li>Extrapoler loin hors du nuage de points sans prudence.</li>
+<li>Dire qu'un <span class="f">R²</span> élevé prouve que le modèle linéaire est le bon.</li>
+</ul>

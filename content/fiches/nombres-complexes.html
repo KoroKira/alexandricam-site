@@ -1,0 +1,30 @@
+<h2>L'idée</h2>
+<p>Un nombre complexe étend les réels pour résoudre des équations sans solution réelle, notamment <span class="f">x² + 1 = 0</span>. On écrit <span class="f">z = a + ib</span> avec <span class="f">i² = −1</span>. La forme algébrique donne les coordonnées <span class="f">(a, b)</span> ; la forme trigonométrique ou exponentielle donne module et argument, très utiles pour les puissances. En électricité, les impédances et les signaux sinusoïdaux se représentent naturellement par des complexes : le module porte l'amplitude et l'argument le déphasage. En automatique, les pôles d'une fonction de transfert vivent dans le plan complexe et déterminent la stabilité. En traitement du signal, la transformée de Fourier manipule des spectres complexes. Le plan complexe offre ainsi un cadre géométrique où multiplication rime avec rotation et dilatation.</p>
+<h2>Méthode</h2>
+<p>Le conjugué de <span class="f">z = a + ib</span> est <span class="f">z̄ = a − ib</span>. Le module est <span class="f">|z| = √(a² + b²)</span> et vérifie <span class="f">z z̄ = |z|²</span>. Un argument <span class="f">θ</span> vérifie <span class="f">a = |z| cos θ</span> et <span class="f">b = |z| sin θ</span>, donc <span class="f">z = |z|(cos θ + i sin θ) = |z| e^(iθ)</span>. La formule de Moivre donne <span class="f">zⁿ = |z|ⁿ e^(inθ)</span>. Pour diviser, on multiplie par le conjugué : <span class="f">1/z = z̄ / |z|²</span>. En pratique : pour passer à la forme exponentielle, on calcule d'abord le module, puis on détermine l'argument en tenant compte du quadrant (signe de <span class="f">a</span> et de <span class="f">b</span>). Les opérations s'enchaînent ensuite naturellement : produit de modules et somme d'arguments pour la multiplication, quotient de modules et différence d'arguments pour la division, puissance du module et multiple de l'argument pour les puissances. Cette structure relie directement les complexes aux rotations du plan, ce qui explique leur rôle dans les équations différentielles linéaires et les séries de Fourier.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li><span class="f">i² = −1</span></li>
+<li><span class="f">z̄ = a − ib</span></li>
+<li><span class="f">|z| = √(a² + b²)</span></li>
+<li><span class="f">z = |z| e^(iθ)</span></li>
+<li><span class="f">zⁿ = |z|ⁿ e^(inθ)</span></li>
+<li><span class="f">1/z = z̄ / |z|²</span></li>
+</ul>
+<p>La forme exponentielle rend aussi les racines calculables : les solutions de <span class="f">zⁿ = w</span>, pour <span class="f">w</span> non nul, sont au nombre de <span class="f">n</span>, de même module <span class="f">|w|^(1/n)</span> et d'arguments régulièrement espacés, obtenus en ajoutant des multiples de <span class="f">2π/n</span> à l'argument de <span class="f">w</span> avant de diviser par <span class="f">n</span>. Géométriquement, elles forment un polygone régulier centré à l'origine. C'est le même mécanisme que Moivre, lu à l'envers : élever à la puissance <span class="f">n</span> multiplie l'argument par <span class="f">n</span>, extraire une racine <span class="f">n</span>-ième le divise par <span class="f">n</span>, au prix de plusieurs solutions là où le réel n'en gardait qu'une.</p>
+<h2>Exemple traité</h2>
+<p>Pour <span class="f">z = 1 + i√3</span>, on a <span class="f">|z| = √(1 + 3) = 2</span> et <span class="f">θ = π/3</span> car <span class="f">cos θ = 1/2</span>, <span class="f">sin θ = √3/2</span>. Donc <span class="f">z = 2e^(iπ/3)</span>. Par Moivre, <span class="f">z⁶ = 2⁶ e^(i6π/3) = 64 e^(i2π) = 64</span>. Le résultat réel s'interprète géométriquement : élever à la puissance 6 a tourné l'argument de <span class="f">2π</span>, soit un tour complet, ramenant le nombre sur l'axe réel positif.</p>
+<h2>Exercice</h2>
+<p>Mettre <span class="f">w = √3 − i</span> sous forme exponentielle, calculer <span class="f">1/w</span> et <span class="f">w³</span>.</p>
+<details><summary>Correction</summary>
+<p>On a <span class="f">|w| = √(3 + 1) = 2</span> et <span class="f">θ = −π/6</span>. Donc <span class="f">w = 2e^(−iπ/6)</span>. Ensuite <span class="f">1/w = w̄ / |w|² = (√3 + i)/4</span>. Enfin <span class="f">w³ = 2³ e^(−i3π/6) = 8 e^(−iπ/2) = −8i</span>. Le signe négatif de l'argument traduit la position de <span class="f">w</span> dans le quatrième quadrant, et la puissance 3 fait tourner l'argument jusqu'à <span class="f">−π/2</span>, d'où un imaginaire pur négatif.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Oublier le signe de <span class="f">i²</span> dans les calculs.</li>
+<li>Confondre module et partie réelle.</li>
+<li>Prendre un argument faux de <span class="f">π</span> à cause du quadrant.</li>
+<li>Écrire <span class="f">|z₁ z₂| = |z₁| + |z₂|</span> au lieu de <span class="f">|z₁| |z₂|</span>.</li>
+<li>Oublier que <span class="f">e^(iθ)</span> a toujours module 1.</li>
+<li>Dans la division, oublier de diviser aussi le numérateur par <span class="f">|z|²</span>.</li>
+</ul>
