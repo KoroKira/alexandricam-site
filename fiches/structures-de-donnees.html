@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structures de données · AlexandrIcam</title>
+<meta name="description" content="Tableau, liste chaînée, pile, file, hachage, arbre et graphe : choisir selon les opérations dominantes.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Informatique">Informatique</a> · Niveau A2 · 6 min de lecture</p>
+<h1>Structures de données</h1>
+<p class="baseline">Tableau, liste chaînée, pile, file, hachage, arbre et graphe : choisir selon les opérations dominantes.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Une structure de données n'est pas qu'un détail d'implémentation : c'est un choix qui détermine la complexité des opérations que l'on fera le plus souvent — accéder, rechercher, insérer, supprimer. Aucune structure n'est universelle : un tableau offre un accès instantané par indice mais une insertion coûteuse en tête, tandis qu'une liste chaînée fait l'inverse. L'ingénieur compétent connaît les forces et les faiblesses de chaque structure et choisit en fonction de l'usage réel du programme, pas par habitude.</p>
+<h2>Méthode</h2>
+<p>Pour choisir une structure, on dresse la liste des opérations dominantes du problème, puis on consulte le tableau des complexités de chaque structure pour ces opérations. On vérifie aussi la contrainte mémoire : une matrice d'adjacence de graphe occupe <span class="f">O(n²)</span> cellules, ce qui devient prohibitif pour de grands graphes. Enfin, on tient compte du langage : en Python, la <code>list</code> est un tableau dynamique optimisé pour l'accès et l'ajout en queue, tandis que <code>collections.deque</code> offre des opérations efficaces aux deux extrémités.</p>
+<h2>Formules à retenir</h2>
+<table>
+<tr><th>Structure</th><th>Accès</th><th>Recherche</th><th>Insertion</th><th>Suppression</th></tr>
+<tr><td>Tableau</td><td><span class="f">O(1)</span></td><td><span class="f">O(n)</span></td><td><span class="f">O(n)</span> (tête) / <span class="f">O(1)</span> amorti (queue)</td><td><span class="f">O(n)</span></td></tr>
+<tr><td>Liste chaînée</td><td><span class="f">O(n)</span></td><td><span class="f">O(n)</span></td><td><span class="f">O(1)</span> en tête</td><td><span class="f">O(1)</span> si pointeur connu</td></tr>
+<tr><td>Pile / File</td><td>—</td><td><span class="f">O(n)</span></td><td><span class="f">O(1)</span></td><td><span class="f">O(1)</span></td></tr>
+<tr><td>Table de hachage</td><td><span class="f">O(1)</span> moyen</td><td><span class="f">O(1)</span> moyen</td><td><span class="f">O(1)</span> moyen</td><td><span class="f">O(1)</span> moyen</td></tr>
+<tr><td>ABR équilibré</td><td><span class="f">O(log n)</span></td><td><span class="f">O(log n)</span></td><td><span class="f">O(log n)</span></td><td><span class="f">O(log n)</span></td></tr>
+<tr><td>Graphe (liste d'adjacence)</td><td>—</td><td><span class="f">O(n + m)</span></td><td><span class="f">O(1)</span></td><td>—</td></tr>
+<tr><td>Graphe (matrice d'adjacence)</td><td><span class="f">O(1)</span></td><td><span class="f">O(n²)</span></td><td><span class="f">O(1)</span></td><td>—</td></tr>
+</table>
+<p>Mémoire : liste d'adjacence <span class="f">O(n + m)</span> avec <span class="f">m</span> arêtes ; matrice d'adjacence <span class="f">O(n²)</span>.</p>
+<p>Deux précisions importantes. D'abord, les coûts d'une table de hachage sont des coûts <em>moyens</em>, valables si la fonction de hachage répartit bien les clés ; dans le pire cas (toutes les clés en collision), on retombe sur du <span class="f">O(n)</span>. Ensuite, l'arbre binaire de recherche n'atteint <span class="f">O(log n)</span> que s'il reste équilibré : insérer des clés déjà triées dans un ABR naïf produit une chaîne, et chaque opération coûte alors <span class="f">O(n)</span>. Pile et file, enfin, ne servent pas à chercher mais à imposer un ordre de traitement : dernier arrivé premier servi pour la pile (appels de fonctions, retour arrière), premier arrivé premier servi pour la file (parcours en largeur, tâches en attente).</p>
+<h2>Exemple traité</h2>
+<p>Vérifions le parenthésage de la chaîne <span class="f">« (a+[b-c]) »</span> avec une pile (règle LIFO : dernier entré, premier sorti). On empile chaque ouvrante et on dépile à chaque fermante, en vérifiant la correspondance.</p>
+<ol>
+<li><span class="f">(</span> → empiler. Pile : <span class="f">[ ( ]</span></li>
+<li><span class="f">[</span> → empiler. Pile : <span class="f">[ (, [ ]</span></li>
+<li><span class="f">]</span> → fermante : le sommet est <span class="f">[</span>, correspondance OK, on dépile. Pile : <span class="f">[ ( ]</span></li>
+<li><span class="f">)</span> → fermante : le sommet est <span class="f">(</span>, correspondance OK, on dépile. Pile vide.</li>
+</ol>
+<p>La pile est vide à la fin et aucune erreur n'a été détectée : le parenthésage est correct.</p>
+<h2>Exercice</h2>
+<p>On doit insérer un nouvel élément en tête d'une collection contenant <span class="f">10 000</span> éléments, et répéter cette opération pour chaque nouvel élément. Comparez le coût d'une insertion en tête dans une <code>list</code> Python (tableau dynamique) et dans une liste chaînée, puis concluez sur le choix de structure.</p>
+<details><summary>Correction</summary>
+<p>Dans une <code>list</code> Python, <code>lst.insert(0, x)</code> décale les <span class="f">10 000</span> éléments existants d'une position : coût <span class="f">O(n) = 10 000</span> opérations par insertion. Dans une liste chaînée, l'insertion en tête consiste à créer un nœud et à modifier deux pointeurs : coût <span class="f">O(1)</span>, indépendant de la taille. Pour des insertions fréquentes en tête, la liste chaînée (ou mieux, une <code>deque</code> en Python) est donc le bon choix ; le tableau reste préférable pour l'accès aléatoire et le parcours séquentiel.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre pile (LIFO) et file (FIFO) : empiler/dépiler d'un côté, ajouter d'un côté et retirer de l'autre.</li>
+<li>Utiliser <code>list.insert(0, x)</code> en boucle sans réaliser que chaque appel est en <span class="f">O(n)</span>, ce qui rend le programme globalement en <span class="f">O(n²)</span>.</li>
+<li>Choisir une matrice d'adjacence pour un grand graphe creux : la mémoire <span class="f">O(n²)</span> explose alors que la liste d'adjacence en <span class="f">O(n + m)</span> suffit.</li>
+<li>Oublier le pire cas d'une table de hachage : avec de mauvaises fonctions de hachage, les opérations dégénèrent en <span class="f">O(n)</span>.</li>
+<li>Croire qu'un arbre binaire de recherche non équilibré garantit <span class="f">O(log n)</span> : sans équilibrage, il peut dégénérer en liste, soit <span class="f">O(n)</span>.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="python-pour-l-ingenieur.html">← Python pour l&#x27;ingénieur</a><span class="meta">Fiche précédente</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

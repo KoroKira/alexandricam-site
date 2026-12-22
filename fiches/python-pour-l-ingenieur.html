@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python pour l&#x27;ingénieur · AlexandrIcam</title>
+<meta name="description" content="Bases Python, NumPy et bonnes pratiques pour traiter des données de mesure de façon fiable.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Informatique">Informatique</a> · Niveau A1 · 6 min de lecture</p>
+<h1>Python pour l&#x27;ingénieur</h1>
+<p class="baseline">Bases Python, NumPy et bonnes pratiques pour traiter des données de mesure de façon fiable.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Python est le langage de travail de nombreux ingénieurs : lisible, rapide à écrire, doté d'un écosystème scientifique riche (NumPy, Matplotlib). Maîtriser ses bases — variables, listes, dictionnaires, fonctions — ne suffit pas : il faut aussi adopter de bonnes pratiques (nommage explicite, fonctions courtes, gestion des erreurs, unités documentées) pour que le code reste maintenable et fiable, notamment lorsqu'il produit des résultats numériques destinés à une décision technique.</p>
+<h2>Méthode</h2>
+<p>On déclare des variables sans typage statique obligatoire, mais on annote les types quand c'est utile. Les listes se manipulent par compréhension, les dictionnaires associent une clé à une valeur en <span class="f">O(1)</span> moyen. Les fonctions se définissent avec <code>def</code> et doivent rester courtes et nommées par un verbe. Pour les données numériques, NumPy vectorise les calculs sur des tableaux (<code>array</code>) et Matplotlib trace les courbes. Les fichiers CSV se lisent ligne à ligne ou via <code>csv</code>/<code>pandas</code>. Toute opération risquée (fichier absent, division par zéro, conversion invalide) s'encadre d'un bloc <code>try/except</code>.</p>
+<p>Concrètement, un petit traitement de mesures tient en quelques lignes lisibles. On stocke les réglages dans un dictionnaire, on transforme les données par compréhension, et on protège la conversion des entrées :</p>
+<pre><code>reglages = {"unite": "degC", "seuil": 80.0}
+mesures_brutes = ["21.5", "22.0", "erreur", "23.1"]
+mesures = []
+for texte in mesures_brutes:
+    try:
+        mesures.append(float(texte))
+    except ValueError:
+        print("valeur ignoree :", texte)
+moyenne = sum(mesures) / len(mesures)   # 22.2
+print(reglages["unite"], moyenne)</code></pre>
+<p>Pour tracer un résultat avec Matplotlib, on nomme toujours les axes avec leurs unités (<code>plt.xlabel("temps (s)")</code>, <code>plt.ylabel("temperature (degC)")</code>) et on ajoute un titre : une courbe sans unités est inexploitable pour un autre ingénieur. Enfin, on teste les fonctions sur des cas connus avant de leur confier des données réelles, par exemple en vérifiant qu'une moyenne de valeurs constantes redonne cette constante.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Moyenne : <span class="f">μ = (1/n) · Σ xᵢ</span>.</li>
+<li>Écart-type (population, valeur par défaut de <code>numpy.std</code>) : <span class="f">σ = √( (1/n) · Σ (xᵢ − μ)² )</span>.</li>
+<li>Variance : <span class="f">σ² = (1/n) · Σ (xᵢ − μ)²</span> ; écart-type empirique corrigé : division par <span class="f">n − 1</span> au lieu de <span class="f">n</span>.</li>
+<li>Compréhension de liste : <code>[f(x) for x in seq if condition]</code>.</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Données <span class="f">[12, 15, 9, 18]</span>. Calcul à la main : <span class="f">μ = (12 + 15 + 9 + 18) / 4 = 54 / 4 = 13,5</span>. Écarts : <span class="f">−1,5 ; 1,5 ; −4,5 ; 4,5</span>, soit des carrés <span class="f">2,25 ; 2,25 ; 20,25 ; 20,25</span> dont la somme vaut <span class="f">45</span>. Variance <span class="f">σ² = 45 / 4 = 11,25</span>, donc <span class="f">σ = √11,25 ≈ 3,3541</span>.</p>
+<pre><code>import numpy as np
+donnees = np.array([12, 15, 9, 18])
+print(donnees.mean())   # 13.5
+print(donnees.std())    # 3.3541019662496847 (population)</code></pre>
+<h2>Exercice</h2>
+<p>Écrivez une fonction <code>somme_carres(n)</code> qui renvoie <span class="f">1² + 2² + … + n²</span>, puis donnez la valeur de <code>somme_carres(10)</code>.</p>
+<details><summary>Correction</summary>
+<pre><code>def somme_carres(n):
+    total = 0
+    for k in range(1, n + 1):
+        total += k ** 2
+    return total
+
+print(somme_carres(10))  # 385</code></pre>
+<p>Vérification : <span class="f">1 + 4 + 9 + 16 + 25 + 36 + 49 + 64 + 81 + 100 = 385</span>. On peut aussi utiliser la formule fermée <span class="f">n(n+1)(2n+1)/6</span> : <span class="f">10 × 11 × 21 / 6 = 2310 / 6 = 385</span>.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre écart-type population (<span class="f">n</span> au dénominateur, défaut NumPy) et écart-type échantillon (<span class="f">n − 1</span>) : le choix dépend de la question posée.</li>
+<li>Oublier que les indices de liste commencent à 0, ce qui décale les boucles <code>range</code>.</li>
+<li>Nommer des variables <code>x</code>, <code>tmp</code> ou <code>data2</code> : préférer des noms explicites comme <code>temperature_moyenne</code>.</li>
+<li>Laisser une fonction de cinquante lignes faire cinq choses : la découper en fonctions courtes et testables.</li>
+<li>Oublier le <code>try/except</code> autour des lectures de fichiers ou des conversions, provoquant un arrêt brutal du programme.</li>
+<li>Ne pas documenter les unités (mètres ou millimètres ?) dans les noms de variables et les commentaires.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="complexite-algorithmique.html">← Complexité algorithmique</a><span class="meta">Fiche précédente</span></li><li><a href="structures-de-donnees.html">Structures de données →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

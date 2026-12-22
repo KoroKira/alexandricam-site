@@ -1,0 +1,16 @@
+{
+ "name": "AlexandrIcam",
+ "short_name": "AlexandrIcam",
+ "lang": "fr",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#faf6ef",
+ "theme_color": "#a63d2a",
+ "icons": [
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

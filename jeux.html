@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeux · AlexandrIcam</title>
+<meta name="description" content="Démineur jouable et jeux étudiants en réécriture.">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/demineur.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="fiches/">Fiches</a><a href="outils.html">Outils</a><a href="recettes.html">Recettes</a><a href="jeux.html" aria-current="page">Jeux</a><a href="espace-icam.html">Espace ICAM</a><a href="contribuer.html">Contribuer</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>Jeux</h1>
+<p class="muted">La pause entre deux fiches. Le démineur est jouable tout de suite ; les autres jeux des anciens AlexandrIcam reviennent un par un, réécrits proprement.</p>
+<!-- AlexandrIcam — fragment démineur. À inclure avec demineur.js (defer).
+     CSS attendu côté page : .dem-cell, .dem-open, .dem-flag, .dem-mine,
+     et #dem-grille en display:grid (colonnes posées par le JS). -->
+<section class="outil" aria-labelledby="dem-titre">
+  <h2 id="dem-titre">Démineur</h2>
+  <p>Clic gauche pour révéler, clic droit pour poser un drapeau. Sur tactile, active le mode drapeau puis touche les cases suspectes. Le premier clic est toujours sûr.</p>
+  <div class="champ">
+    <label for="dem-niveau">Niveau</label>
+    <select id="dem-niveau">
+      <option value="debutant" selected>Débutant (9×9, 10 mines)</option>
+      <option value="intermediaire">Intermédiaire (16×16, 40 mines)</option>
+    </select>
+  </div>
+  <button type="button" id="dem-recommencer">Recommencer</button>
+  <button type="button" id="dem-drapeau" aria-pressed="false">🚩 Mode drapeau</button>
+  <p>
+    <span id="dem-compteur" role="status">Mines restantes : 10</span> ·
+    <span id="dem-chrono" role="status">Temps : 0 s</span>
+  </p>
+  <div id="dem-grille" role="group" aria-label="Grille du démineur"></div>
+  <p class="resultat" id="dem-message" role="status" aria-live="polite"></p>
+</section>
+
+<h2>En préparation</h2>
+<ul class="rows">
+<li>Sudoku<span class="meta">en réécriture</span><span class="desc">Grilles générées, aide aux candidats, chrono.</span></li>
+<li>Tetris<span class="meta">en réécriture</span><span class="desc">La version clavier et tactile des anciens sites, nettoyée.</span></li>
+<li>Échecs<span class="meta">en réécriture</span><span class="desc">Partie contre un moteur léger, sans compte.</span></li>
+</ul>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="fiches/">Fiches</a><a href="outils.html">Outils</a>
+<a href="recettes.html">Recettes</a><a href="jeux.html">Jeux</a>
+<a href="espace-icam.html">Espace ICAM</a><a href="contribuer.html">Contribuer</a>
+<a href="mentions-legales.html">Mentions légales</a>
+<a href="confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
