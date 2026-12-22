@@ -6,31 +6,60 @@
 <title>Jeux · AlexandrIcam</title>
 <meta name="description" content="Démineur, Sudoku, Tetris et échecs jouables dans le navigateur, sans compte.">
 
+<link rel="canonical" href="https://korokira.github.io/alexandricam-site/jeux.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AlexandrIcam">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Jeux · AlexandrIcam">
+<meta property="og:description" content="Démineur, Sudoku, Tetris et échecs jouables dans le navigateur, sans compte.">
+<meta property="og:url" content="https://korokira.github.io/alexandricam-site/jeux.html">
+<meta property="og:image" content="https://korokira.github.io/alexandricam-site/og.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AlexandrIcam, fiches pour étudiants ingénieurs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jeux · AlexandrIcam">
+<meta name="twitter:description" content="Démineur, Sudoku, Tetris et échecs jouables dans le navigateur, sans compte.">
+<meta name="twitter:image" content="https://korokira.github.io/alexandricam-site/og.svg">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#a63d2a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171512">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/print.css" media="print">
+
 <script src="assets/demineur.js" defer></script><script src="assets/sudoku.js" defer></script><script src="assets/tetris.js" defer></script><script src="assets/echecs.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site"><div class="wrap">
-<a class="logo" href="index.html"><span class="mono">A</span>AlexandrIcam</a>
-<nav class="main"><a href="fiches/">Fiches</a><a href="outils.html">Outils</a><a href="recettes.html">Recettes</a><a href="jeux.html" aria-current="page">Jeux</a><a href="espace-icam.html">Espace ICAM</a><a href="contribuer.html">Contribuer</a></nav>
+<a class="logo" href="index.html"><span class="mono" aria-hidden="true">A</span>AlexandrIcam</a>
+<nav class="main" aria-label="Navigation principale"><a href="fiches/">Fiches</a><a href="outils.html">Outils</a><a href="recettes.html">Recettes</a><a href="jeux.html" aria-current="page">Jeux</a><a href="espace-icam.html">Espace ICAM</a><a href="contribuer.html">Contribuer</a></nav>
 <form class="searchbox searchbox-head" action="fiches/" method="get" role="search">
 <input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
 <button type="submit">Chercher</button>
 </form>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="contenu" tabindex="-1">
 
 <h1>Jeux</h1>
 <p class="muted">La pause entre deux fiches. Quatre jeux jouables tout de suite, sans compte, réécrits proprement depuis les anciens AlexandrIcam.</p>
 <!-- AlexandrIcam — fragment démineur. À inclure avec demineur.js (defer).
-     CSS attendu côté page : .dem-cell, .dem-open, .dem-flag, .dem-mine,
-     et #dem-grille en display:grid (colonnes posées par le JS). -->
-<section class="outil" aria-labelledby="dem-titre">
+     Styles de base dans style.css (.dem-cell, #dem-grille…) ;
+     accessibilité ci-dessous, scopée. -->
+<style>
+  #dem-section button:focus-visible, #dem-section select:focus-visible {
+    outline: 3px solid var(--brick, #a63d2a); outline-offset: 2px;
+  }
+  #dem-section > button, #dem-section select { min-height: 44px; }
+  #dem-grille { width: min(520px, 100%); }
+  #dem-section .dem-cell { min-height: 0; }
+  #dem-section .dem-cell:focus-visible { outline-offset: -3px; }
+</style>
+<section class="outil" id="dem-section" aria-labelledby="dem-titre">
   <h2 id="dem-titre">Démineur</h2>
-  <p>Clic gauche pour révéler, clic droit pour poser un drapeau. Sur tactile, active le mode drapeau puis touche les cases suspectes. Le premier clic est toujours sûr.</p>
+  <p>Clic gauche pour révéler, clic droit pour poser un drapeau. Sur tactile, active le mode drapeau puis touche les cases suspectes. Au clavier : flèches pour changer de case, Entrée pour révéler, F pour un drapeau. Le premier clic est toujours sûr.</p>
   <div class="champ">
     <label for="dem-niveau">Niveau</label>
     <select id="dem-niveau">
@@ -41,20 +70,44 @@
   <button type="button" id="dem-recommencer">Recommencer</button>
   <button type="button" id="dem-drapeau" aria-pressed="false">🚩 Mode drapeau</button>
   <p>
-    <span id="dem-compteur" role="status">Mines restantes : 10</span> ·
-    <span id="dem-chrono" role="status">Temps : 0 s</span>
+    <span id="dem-compteur">Mines restantes : 10</span> ·
+    <span id="dem-chrono">Temps : 0 s</span>
   </p>
   <div id="dem-grille" role="group" aria-label="Grille du démineur"></div>
   <p class="resultat" id="dem-message" role="status" aria-live="polite"></p>
 </section>
 
 <!-- AlexandrIcam — fragment sudoku. À inclure avec sudoku.js (defer).
-     CSS à ajouter dans style.css (voir rapport du lot jeux) :
-     #sud-grille, .sud-cell, .sud-donne, .sud-sel, .sud-meme, .sud-erreur,
-     .sud-bord-d, .sud-bord-b, .sud-pad, .jeu-bar -->
-<section class="outil" aria-labelledby="sud-titre">
+     Styles de base dans style.css (#sud-grille, .sud-cell, .sud-pad…) ;
+     styles propres aux notes et à l'accessibilité ci-dessous, scopés. -->
+<style>
+  #sud-section button:focus-visible, #sud-section select:focus-visible {
+    outline: 3px solid var(--brick, #a63d2a); outline-offset: 2px;
+  }
+  #sud-section .jeu-bar button, #sud-section .jeu-bar select { min-height: 44px; }
+  #sud-grille { width: min(450px, 100%); }
+  #sud-section .sud-cell { position: relative; min-height: 0; min-width: 0; }
+  #sud-section .sud-cell:focus-visible { outline-offset: -3px; }
+  .sud-notes {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 100%; height: 100%; padding: 1px; box-sizing: border-box;
+    font-size: .62rem; line-height: 1.1; font-weight: 400;
+    color: var(--muted, #6b6257); pointer-events: none;
+  }
+  .sud-notes span { display: flex; align-items: center; justify-content: center; }
+  .sud-pad button { min-height: 48px; }
+  #sud-notes[aria-pressed="true"] {
+    background: var(--brick, #a63d2a); color: var(--on-brick, #fff); border-color: var(--brick, #a63d2a);
+  }
+  @media (max-width: 480px) {
+    .sud-notes { font-size: .58rem; }
+    #sud-section .sud-cell { font-size: 1.05rem; }
+  }
+</style>
+<section class="outil" id="sud-section" aria-labelledby="sud-titre">
   <h2 id="sud-titre">Sudoku</h2>
-  <p>Grilles générées dans ton navigateur, chacune à solution unique. Touche une case puis un chiffre du pavé, ou utilise le clavier : chiffres pour saisir, flèches pour te déplacer, retour arrière pour effacer. Les cases fausses passent en brique.</p>
+  <p>Grilles générées dans ton navigateur, chacune à solution unique. Touche une case puis un chiffre du pavé, ou utilise le clavier : chiffres pour saisir, flèches pour te déplacer, retour arrière pour effacer. Le mode notes (bouton ci-dessous ou touche N) note des candidats en petit dans la case ; Maj+chiffre note un candidat sans basculer. Poser un chiffre retire ce candidat des notes de sa ligne, sa colonne et son bloc. Les cases fausses passent en brique.</p>
   <div class="jeu-bar">
     <div class="champ">
       <label for="sud-niveau">Niveau</label>
@@ -65,12 +118,14 @@
       </select>
     </div>
     <button type="button" class="secondaire" id="sud-nouvelle">Nouvelle partie</button>
+    <button type="button" class="secondaire" id="sud-notes" aria-pressed="false"
+      aria-label="Basculer le mode notes (candidats)">Mode notes</button>
     <button type="button" class="secondaire" id="sud-verifier">Vérifier</button>
     <button type="button" class="secondaire" id="sud-reveler">Révéler</button>
   </div>
   <p>
-    <span id="sud-chrono" role="status">Temps : 0 min 00 s</span> ·
-    <span id="sud-erreurs" role="status">Erreurs : 0</span>
+    <span id="sud-chrono">Temps : 0 min 00 s</span> ·
+    <span id="sud-erreurs">Erreurs : 0</span>
   </p>
   <div id="sud-grille" role="group" aria-label="Grille de sudoku, 9 lignes et 9 colonnes"></div>
   <div class="sud-pad" id="sud-pad" role="group" aria-label="Pavé de chiffres">
@@ -83,32 +138,52 @@
     <button type="button" data-chiffre="7" aria-label="Saisir 7">7</button>
     <button type="button" data-chiffre="8" aria-label="Saisir 8">8</button>
     <button type="button" data-chiffre="9" aria-label="Saisir 9">9</button>
-    <button type="button" data-chiffre="0" aria-label="Effacer la case">Effacer</button>
+    <button type="button" data-chiffre="0" aria-label="Effacer la case ou ses candidats">Effacer</button>
   </div>
   <p class="small muted">« Révéler » donne la case sélectionnée ; sans sélection, il affiche toute la solution.</p>
   <p class="resultat" id="sud-message" role="status" aria-live="polite"></p>
 </section>
 
 <!-- AlexandrIcam — fragment tetris. À inclure avec tetris.js (defer).
-     CSS à ajouter dans style.css (voir rapport du lot jeux) :
-     .tet-zone, #tet-canvas, #tet-suivante, .tet-boutons, .jeu-bar -->
+     Styles de base dans style.css (.tet-zone, #tet-canvas…) ;
+     styles propres à la réserve et à l'accessibilité ci-dessous, scopés. -->
+<style>
+  #tet-section button:focus-visible, #tet-canvas:focus-visible {
+    outline: 3px solid var(--brick, #a63d2a); outline-offset: 2px;
+  }
+  #tet-section .jeu-bar button { min-height: 44px; }
+  /* Plateau + colonne suivante/réserve côte à côte même à 390 px. */
+  #tet-section .tet-zone { flex-wrap: nowrap; }
+  #tet-canvas { width: min(300px, calc(100% - 112px)); height: auto; }
+  .tet-cote { display: flex; flex-direction: column; gap: 4px; }
+  .tet-cote p { margin: 0; }
+  #tet-suivante, #tet-reserve {
+    width: min(96px, 24vw); height: auto;
+    border: 1px solid var(--line, #ddd0bd); background: var(--field, #fffdf8);
+  }
+  .tet-boutons { max-width: 450px; }
+  .tet-boutons button { flex: 1 1 30%; min-height: 48px; }
+</style>
 <section class="outil" id="tet-section" aria-labelledby="tet-titre">
   <h2 id="tet-titre">Tetris</h2>
-  <p>Empile les pièces, complète des lignes. Au clavier : flèches gauche/droite pour déplacer, bas pour descendre plus vite, haut pour tourner, espace pour la chute, P pour la pause. Le clavier agit quand le plateau a le focus (clique dessus). Sur tactile, les boutons sous le plateau font la même chose.</p>
+  <p>Empile les pièces, complète des lignes. Au clavier : flèches gauche/droite pour déplacer, bas pour descendre plus vite, haut (ou X) pour tourner, Z pour tourner dans l'autre sens, espace pour la chute, C pour mettre la pièce en réserve (une fois par pièce), P pour la pause. Le clavier agit quand le focus est dans cette section (clique le plateau). Sur tactile, les boutons sous le plateau font la même chose. Au sol, tu as une demi-seconde pour ajuster avant que la pièce se fige ; bouger ou tourner relance ce délai, dans la limite de 15 fois.</p>
   <div class="jeu-bar">
     <button type="button" class="action" id="tet-nouvelle">Jouer</button>
     <button type="button" class="secondaire" id="tet-pause" aria-pressed="false">Pause</button>
-    <span id="tet-score" role="status">Score : 0</span>
-    <span id="tet-niveau" role="status">Niveau : 1</span>
-    <span id="tet-lignes" role="status">Lignes : 0</span>
+    <span id="tet-score">Score : 0</span>
+    <span id="tet-niveau">Niveau : 1</span>
+    <span id="tet-lignes">Lignes : 0</span>
   </div>
   <div class="tet-zone">
     <canvas id="tet-canvas" width="300" height="600" tabindex="0"
-      aria-label="Plateau de Tetris, 10 colonnes et 20 lignes. Clique puis utilise les flèches."></canvas>
-    <div>
+      aria-label="Plateau de Tetris, 10 colonnes et 20 lignes. Clique puis utilise les flèches pour déplacer, haut pour tourner, espace pour la chute, C pour la réserve."></canvas>
+    <div class="tet-cote">
       <p class="small muted" id="tet-suivante-label">Pièce suivante</p>
       <canvas id="tet-suivante" width="96" height="96" role="img"
         aria-labelledby="tet-suivante-label"></canvas>
+      <p class="small muted" id="tet-reserve-label">Réserve (C)</p>
+      <canvas id="tet-reserve" width="96" height="96" role="img"
+        aria-labelledby="tet-reserve-label"></canvas>
     </div>
   </div>
   <div class="tet-boutons" role="group" aria-label="Commandes tactiles">
@@ -117,18 +192,36 @@
     <button type="button" id="tet-droite" aria-label="Déplacer à droite">→</button>
     <button type="button" id="tet-bas" aria-label="Descendre d'une case">↓</button>
     <button type="button" id="tet-chute" aria-label="Chute immédiate">Chute</button>
+    <button type="button" id="tet-reserve-btn" aria-label="Mettre la pièce en réserve ou l'échanger">Réserve</button>
   </div>
-  <p class="small muted">Barème : 100, 300, 500 ou 800 points par ligne complétée selon le nombre d'un coup, multiplié par le niveau. La vitesse augmente toutes les 10 lignes.</p>
+  <p class="small muted">Barème : 100, 300, 500 ou 800 points par ligne complétée selon le nombre d'un coup, multiplié par le niveau. La vitesse augmente toutes les 10 lignes. Rotations aux règles SRS (kicks officiels).</p>
   <p class="resultat" id="tet-message" role="status" aria-live="polite">Appuie sur Jouer pour commencer.</p>
 </section>
 
 <!-- AlexandrIcam — fragment échecs. À inclure avec echecs.js (defer).
-     CSS à ajouter dans style.css (voir rapport du lot jeux) :
-     #ech-plateau, .ech-case, .ech-claire, .ech-sombre, .ech-sel,
-     .ech-cible, .ech-dernier, .ech-promo, .jeu-bar -->
-<section class="outil" aria-labelledby="ech-titre">
+     Styles de base dans style.css (#ech-plateau, .ech-case…) ;
+     styles propres à l'historique et à l'accessibilité ci-dessous, scopés. -->
+<style>
+  #ech-section button:focus-visible, #ech-section select:focus-visible {
+    outline: 3px solid var(--brick, #a63d2a); outline-offset: 2px;
+  }
+  #ech-section .jeu-bar button, #ech-section .jeu-bar select { min-height: 44px; }
+  #ech-plateau { width: min(480px, 100%); }
+  #ech-section .ech-case:focus-visible { outline-offset: -3px; }
+  .ech-promo button { min-height: 44px; min-width: 44px; }
+  #ech-historique-titre { margin: 14px 0 6px; font-size: 1rem; }
+  #ech-historique {
+    margin: 0; padding: 8px 12px 8px 32px; max-width: 480px;
+    max-height: 180px; overflow-y: auto;
+    border: 1px solid var(--line, #ddd0bd); background: var(--field, #fffdf8);
+    columns: 2; column-gap: 28px;
+  }
+  #ech-historique li { padding: 2px 0; break-inside: avoid; }
+  #ech-historique .ech-hist-vide { list-style: none; color: var(--muted, #6b6257); }
+</style>
+<section class="outil" id="ech-section" aria-labelledby="ech-titre">
   <h2 id="ech-titre">Échecs</h2>
-  <p>Règles complètes : roque, prise en passant, promotion, échec et mat, pat. Touche une de tes pièces pour voir ses coups possibles, puis la case d'arrivée. Joue à deux sur le même écran, ou contre le moteur maison (minimax, profondeur 2 ou 3).</p>
+  <p>Règles complètes : roque, prise en passant, promotion, échec et mat, pat, et nulles par triple répétition, règle des 50 coups ou matériel insuffisant. Touche une de tes pièces pour voir ses coups possibles, puis la case d'arrivée (au clavier : flèches pour changer de case, Entrée pour choisir). Joue à deux sur le même écran, ou contre le moteur maison (minimax, profondeur 2 ou 3). « Annuler le coup » revient en arrière ; contre l'ordinateur, il annule son coup et le tien.</p>
   <div class="jeu-bar">
     <div class="champ">
       <label for="ech-mode">Mode</label>
@@ -146,17 +239,20 @@
       </select>
     </div>
     <button type="button" class="secondaire" id="ech-nouvelle">Nouvelle partie</button>
-    <button type="button" class="secondaire" id="ech-annuler">Annuler le coup</button>
+    <button type="button" class="secondaire" id="ech-annuler"
+      aria-label="Annuler le dernier coup (contre l'ordinateur : son coup et le tien)">Annuler le coup</button>
   </div>
   <div id="ech-plateau" role="group" aria-label="Échiquier, 8 lignes et 8 colonnes"></div>
   <div class="ech-promo" id="ech-promo" role="group" aria-label="Choisir la pièce de promotion" hidden>
     <span>Promouvoir en :</span>
-    <button type="button" data-promo="q">Dame</button>
-    <button type="button" data-promo="r">Tour</button>
-    <button type="button" data-promo="b">Fou</button>
-    <button type="button" data-promo="n">Cavalier</button>
+    <button type="button" data-promo="q" aria-label="Promouvoir en dame">Dame</button>
+    <button type="button" data-promo="r" aria-label="Promouvoir en tour">Tour</button>
+    <button type="button" data-promo="b" aria-label="Promouvoir en fou">Fou</button>
+    <button type="button" data-promo="n" aria-label="Promouvoir en cavalier">Cavalier</button>
   </div>
   <p class="resultat" id="ech-message" role="status" aria-live="polite"></p>
+  <h3 id="ech-historique-titre">Historique des coups</h3>
+  <ol id="ech-historique" aria-labelledby="ech-historique-titre"></ol>
 </section>
 
 <div class="pub" aria-hidden="true">Emplacement pub</div>
@@ -165,7 +261,7 @@
 <footer class="site"><div class="wrap">
 <p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
 <p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
-<nav>
+<nav aria-label="Pied de page">
 <a href="fiches/">Fiches</a><a href="outils.html">Outils</a>
 <a href="recettes.html">Recettes</a><a href="jeux.html">Jeux</a>
 <a href="espace-icam.html">Espace ICAM</a><a href="contribuer.html">Contribuer</a>

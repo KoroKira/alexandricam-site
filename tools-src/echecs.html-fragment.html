@@ -1,10 +1,27 @@
 <!-- AlexandrIcam — fragment échecs. À inclure avec echecs.js (defer).
-     CSS à ajouter dans style.css (voir rapport du lot jeux) :
-     #ech-plateau, .ech-case, .ech-claire, .ech-sombre, .ech-sel,
-     .ech-cible, .ech-dernier, .ech-promo, .jeu-bar -->
-<section class="outil" aria-labelledby="ech-titre">
+     Styles de base dans style.css (#ech-plateau, .ech-case…) ;
+     styles propres à l'historique et à l'accessibilité ci-dessous, scopés. -->
+<style>
+  #ech-section button:focus-visible, #ech-section select:focus-visible {
+    outline: 3px solid var(--brick, #a63d2a); outline-offset: 2px;
+  }
+  #ech-section .jeu-bar button, #ech-section .jeu-bar select { min-height: 44px; }
+  #ech-plateau { width: min(480px, 100%); }
+  #ech-section .ech-case:focus-visible { outline-offset: -3px; }
+  .ech-promo button { min-height: 44px; min-width: 44px; }
+  #ech-historique-titre { margin: 14px 0 6px; font-size: 1rem; }
+  #ech-historique {
+    margin: 0; padding: 8px 12px 8px 32px; max-width: 480px;
+    max-height: 180px; overflow-y: auto;
+    border: 1px solid var(--line, #ddd0bd); background: var(--field, #fffdf8);
+    columns: 2; column-gap: 28px;
+  }
+  #ech-historique li { padding: 2px 0; break-inside: avoid; }
+  #ech-historique .ech-hist-vide { list-style: none; color: var(--muted, #6b6257); }
+</style>
+<section class="outil" id="ech-section" aria-labelledby="ech-titre">
   <h2 id="ech-titre">Échecs</h2>
-  <p>Règles complètes : roque, prise en passant, promotion, échec et mat, pat. Touche une de tes pièces pour voir ses coups possibles, puis la case d'arrivée. Joue à deux sur le même écran, ou contre le moteur maison (minimax, profondeur 2 ou 3).</p>
+  <p>Règles complètes : roque, prise en passant, promotion, échec et mat, pat, et nulles par triple répétition, règle des 50 coups ou matériel insuffisant. Touche une de tes pièces pour voir ses coups possibles, puis la case d'arrivée (au clavier : flèches pour changer de case, Entrée pour choisir). Joue à deux sur le même écran, ou contre le moteur maison (minimax, profondeur 2 ou 3). « Annuler le coup » revient en arrière ; contre l'ordinateur, il annule son coup et le tien.</p>
   <div class="jeu-bar">
     <div class="champ">
       <label for="ech-mode">Mode</label>
@@ -22,15 +39,18 @@
       </select>
     </div>
     <button type="button" class="secondaire" id="ech-nouvelle">Nouvelle partie</button>
-    <button type="button" class="secondaire" id="ech-annuler">Annuler le coup</button>
+    <button type="button" class="secondaire" id="ech-annuler"
+      aria-label="Annuler le dernier coup (contre l'ordinateur : son coup et le tien)">Annuler le coup</button>
   </div>
   <div id="ech-plateau" role="group" aria-label="Échiquier, 8 lignes et 8 colonnes"></div>
   <div class="ech-promo" id="ech-promo" role="group" aria-label="Choisir la pièce de promotion" hidden>
     <span>Promouvoir en :</span>
-    <button type="button" data-promo="q">Dame</button>
-    <button type="button" data-promo="r">Tour</button>
-    <button type="button" data-promo="b">Fou</button>
-    <button type="button" data-promo="n">Cavalier</button>
+    <button type="button" data-promo="q" aria-label="Promouvoir en dame">Dame</button>
+    <button type="button" data-promo="r" aria-label="Promouvoir en tour">Tour</button>
+    <button type="button" data-promo="b" aria-label="Promouvoir en fou">Fou</button>
+    <button type="button" data-promo="n" aria-label="Promouvoir en cavalier">Cavalier</button>
   </div>
   <p class="resultat" id="ech-message" role="status" aria-live="polite"></p>
+  <h3 id="ech-historique-titre">Historique des coups</h3>
+  <ol id="ech-historique" aria-labelledby="ech-historique-titre"></ol>
 </section>

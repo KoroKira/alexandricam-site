@@ -1,9 +1,18 @@
 <!-- AlexandrIcam — fragment démineur. À inclure avec demineur.js (defer).
-     CSS attendu côté page : .dem-cell, .dem-open, .dem-flag, .dem-mine,
-     et #dem-grille en display:grid (colonnes posées par le JS). -->
-<section class="outil" aria-labelledby="dem-titre">
+     Styles de base dans style.css (.dem-cell, #dem-grille…) ;
+     accessibilité ci-dessous, scopée. -->
+<style>
+  #dem-section button:focus-visible, #dem-section select:focus-visible {
+    outline: 3px solid var(--brick, #a63d2a); outline-offset: 2px;
+  }
+  #dem-section > button, #dem-section select { min-height: 44px; }
+  #dem-grille { width: min(520px, 100%); }
+  #dem-section .dem-cell { min-height: 0; }
+  #dem-section .dem-cell:focus-visible { outline-offset: -3px; }
+</style>
+<section class="outil" id="dem-section" aria-labelledby="dem-titre">
   <h2 id="dem-titre">Démineur</h2>
-  <p>Clic gauche pour révéler, clic droit pour poser un drapeau. Sur tactile, active le mode drapeau puis touche les cases suspectes. Le premier clic est toujours sûr.</p>
+  <p>Clic gauche pour révéler, clic droit pour poser un drapeau. Sur tactile, active le mode drapeau puis touche les cases suspectes. Au clavier : flèches pour changer de case, Entrée pour révéler, F pour un drapeau. Le premier clic est toujours sûr.</p>
   <div class="champ">
     <label for="dem-niveau">Niveau</label>
     <select id="dem-niveau">
@@ -14,8 +23,8 @@
   <button type="button" id="dem-recommencer">Recommencer</button>
   <button type="button" id="dem-drapeau" aria-pressed="false">🚩 Mode drapeau</button>
   <p>
-    <span id="dem-compteur" role="status">Mines restantes : 10</span> ·
-    <span id="dem-chrono" role="status">Temps : 0 s</span>
+    <span id="dem-compteur">Mines restantes : 10</span> ·
+    <span id="dem-chrono">Temps : 0 s</span>
   </p>
   <div id="dem-grille" role="group" aria-label="Grille du démineur"></div>
   <p class="resultat" id="dem-message" role="status" aria-live="polite"></p>
