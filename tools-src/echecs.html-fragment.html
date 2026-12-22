@@ -1,0 +1,36 @@
+<!-- AlexandrIcam — fragment échecs. À inclure avec echecs.js (defer).
+     CSS à ajouter dans style.css (voir rapport du lot jeux) :
+     #ech-plateau, .ech-case, .ech-claire, .ech-sombre, .ech-sel,
+     .ech-cible, .ech-dernier, .ech-promo, .jeu-bar -->
+<section class="outil" aria-labelledby="ech-titre">
+  <h2 id="ech-titre">Échecs</h2>
+  <p>Règles complètes : roque, prise en passant, promotion, échec et mat, pat. Touche une de tes pièces pour voir ses coups possibles, puis la case d'arrivée. Joue à deux sur le même écran, ou contre le moteur maison (minimax, profondeur 2 ou 3).</p>
+  <div class="jeu-bar">
+    <div class="champ">
+      <label for="ech-mode">Mode</label>
+      <select id="ech-mode">
+        <option value="deux" selected>Deux joueurs, même écran</option>
+        <option value="ia-noirs">Contre l'ordinateur, tu as les Blancs</option>
+        <option value="ia-blancs">Contre l'ordinateur, tu as les Noirs</option>
+      </select>
+    </div>
+    <div class="champ">
+      <label for="ech-profondeur">Force de l'ordinateur</label>
+      <select id="ech-profondeur">
+        <option value="2" selected>Tranquille (profondeur 2)</option>
+        <option value="3">Sérieuse (profondeur 3)</option>
+      </select>
+    </div>
+    <button type="button" class="secondaire" id="ech-nouvelle">Nouvelle partie</button>
+    <button type="button" class="secondaire" id="ech-annuler">Annuler le coup</button>
+  </div>
+  <div id="ech-plateau" role="group" aria-label="Échiquier, 8 lignes et 8 colonnes"></div>
+  <div class="ech-promo" id="ech-promo" role="group" aria-label="Choisir la pièce de promotion" hidden>
+    <span>Promouvoir en :</span>
+    <button type="button" data-promo="q">Dame</button>
+    <button type="button" data-promo="r">Tour</button>
+    <button type="button" data-promo="b">Fou</button>
+    <button type="button" data-promo="n">Cavalier</button>
+  </div>
+  <p class="resultat" id="ech-message" role="status" aria-live="polite"></p>
+</section>

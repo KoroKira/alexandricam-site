@@ -4,22 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jeux · AlexandrIcam</title>
-<meta name="description" content="Démineur jouable et jeux étudiants en réécriture.">
+<meta name="description" content="Démineur, Sudoku, Tetris et échecs jouables dans le navigateur, sans compte.">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/style.css">
-<script src="assets/demineur.js" defer></script>
+<link rel="stylesheet" href="assets/print.css" media="print">
+<script src="assets/demineur.js" defer></script><script src="assets/sudoku.js" defer></script><script src="assets/tetris.js" defer></script><script src="assets/echecs.js" defer></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><span class="mono">A</span>AlexandrIcam</a>
 <nav class="main"><a href="fiches/">Fiches</a><a href="outils.html">Outils</a><a href="recettes.html">Recettes</a><a href="jeux.html" aria-current="page">Jeux</a><a href="espace-icam.html">Espace ICAM</a><a href="contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
 </div></header>
 <main class="wrap">
 
 <h1>Jeux</h1>
-<p class="muted">La pause entre deux fiches. Le démineur est jouable tout de suite ; les autres jeux des anciens AlexandrIcam reviennent un par un, réécrits proprement.</p>
+<p class="muted">La pause entre deux fiches. Quatre jeux jouables tout de suite, sans compte, réécrits proprement depuis les anciens AlexandrIcam.</p>
 <!-- AlexandrIcam — fragment démineur. À inclure avec demineur.js (defer).
      CSS attendu côté page : .dem-cell, .dem-open, .dem-flag, .dem-mine,
      et #dem-grille en display:grid (colonnes posées par le JS). -->
@@ -43,12 +48,117 @@
   <p class="resultat" id="dem-message" role="status" aria-live="polite"></p>
 </section>
 
-<h2>En préparation</h2>
-<ul class="rows">
-<li>Sudoku<span class="meta">en réécriture</span><span class="desc">Grilles générées, aide aux candidats, chrono.</span></li>
-<li>Tetris<span class="meta">en réécriture</span><span class="desc">La version clavier et tactile des anciens sites, nettoyée.</span></li>
-<li>Échecs<span class="meta">en réécriture</span><span class="desc">Partie contre un moteur léger, sans compte.</span></li>
-</ul>
+<!-- AlexandrIcam — fragment sudoku. À inclure avec sudoku.js (defer).
+     CSS à ajouter dans style.css (voir rapport du lot jeux) :
+     #sud-grille, .sud-cell, .sud-donne, .sud-sel, .sud-meme, .sud-erreur,
+     .sud-bord-d, .sud-bord-b, .sud-pad, .jeu-bar -->
+<section class="outil" aria-labelledby="sud-titre">
+  <h2 id="sud-titre">Sudoku</h2>
+  <p>Grilles générées dans ton navigateur, chacune à solution unique. Touche une case puis un chiffre du pavé, ou utilise le clavier : chiffres pour saisir, flèches pour te déplacer, retour arrière pour effacer. Les cases fausses passent en brique.</p>
+  <div class="jeu-bar">
+    <div class="champ">
+      <label for="sud-niveau">Niveau</label>
+      <select id="sud-niveau">
+        <option value="facile" selected>Facile (environ 42 indices)</option>
+        <option value="moyen">Moyen (environ 34 indices)</option>
+        <option value="difficile">Difficile (environ 28 indices)</option>
+      </select>
+    </div>
+    <button type="button" class="secondaire" id="sud-nouvelle">Nouvelle partie</button>
+    <button type="button" class="secondaire" id="sud-verifier">Vérifier</button>
+    <button type="button" class="secondaire" id="sud-reveler">Révéler</button>
+  </div>
+  <p>
+    <span id="sud-chrono" role="status">Temps : 0 min 00 s</span> ·
+    <span id="sud-erreurs" role="status">Erreurs : 0</span>
+  </p>
+  <div id="sud-grille" role="group" aria-label="Grille de sudoku, 9 lignes et 9 colonnes"></div>
+  <div class="sud-pad" id="sud-pad" role="group" aria-label="Pavé de chiffres">
+    <button type="button" data-chiffre="1" aria-label="Saisir 1">1</button>
+    <button type="button" data-chiffre="2" aria-label="Saisir 2">2</button>
+    <button type="button" data-chiffre="3" aria-label="Saisir 3">3</button>
+    <button type="button" data-chiffre="4" aria-label="Saisir 4">4</button>
+    <button type="button" data-chiffre="5" aria-label="Saisir 5">5</button>
+    <button type="button" data-chiffre="6" aria-label="Saisir 6">6</button>
+    <button type="button" data-chiffre="7" aria-label="Saisir 7">7</button>
+    <button type="button" data-chiffre="8" aria-label="Saisir 8">8</button>
+    <button type="button" data-chiffre="9" aria-label="Saisir 9">9</button>
+    <button type="button" data-chiffre="0" aria-label="Effacer la case">Effacer</button>
+  </div>
+  <p class="small muted">« Révéler » donne la case sélectionnée ; sans sélection, il affiche toute la solution.</p>
+  <p class="resultat" id="sud-message" role="status" aria-live="polite"></p>
+</section>
+
+<!-- AlexandrIcam — fragment tetris. À inclure avec tetris.js (defer).
+     CSS à ajouter dans style.css (voir rapport du lot jeux) :
+     .tet-zone, #tet-canvas, #tet-suivante, .tet-boutons, .jeu-bar -->
+<section class="outil" id="tet-section" aria-labelledby="tet-titre">
+  <h2 id="tet-titre">Tetris</h2>
+  <p>Empile les pièces, complète des lignes. Au clavier : flèches gauche/droite pour déplacer, bas pour descendre plus vite, haut pour tourner, espace pour la chute, P pour la pause. Le clavier agit quand le plateau a le focus (clique dessus). Sur tactile, les boutons sous le plateau font la même chose.</p>
+  <div class="jeu-bar">
+    <button type="button" class="action" id="tet-nouvelle">Jouer</button>
+    <button type="button" class="secondaire" id="tet-pause" aria-pressed="false">Pause</button>
+    <span id="tet-score" role="status">Score : 0</span>
+    <span id="tet-niveau" role="status">Niveau : 1</span>
+    <span id="tet-lignes" role="status">Lignes : 0</span>
+  </div>
+  <div class="tet-zone">
+    <canvas id="tet-canvas" width="300" height="600" tabindex="0"
+      aria-label="Plateau de Tetris, 10 colonnes et 20 lignes. Clique puis utilise les flèches."></canvas>
+    <div>
+      <p class="small muted" id="tet-suivante-label">Pièce suivante</p>
+      <canvas id="tet-suivante" width="96" height="96" role="img"
+        aria-labelledby="tet-suivante-label"></canvas>
+    </div>
+  </div>
+  <div class="tet-boutons" role="group" aria-label="Commandes tactiles">
+    <button type="button" id="tet-gauche" aria-label="Déplacer à gauche">←</button>
+    <button type="button" id="tet-tourner" aria-label="Tourner la pièce">Tourner</button>
+    <button type="button" id="tet-droite" aria-label="Déplacer à droite">→</button>
+    <button type="button" id="tet-bas" aria-label="Descendre d'une case">↓</button>
+    <button type="button" id="tet-chute" aria-label="Chute immédiate">Chute</button>
+  </div>
+  <p class="small muted">Barème : 100, 300, 500 ou 800 points par ligne complétée selon le nombre d'un coup, multiplié par le niveau. La vitesse augmente toutes les 10 lignes.</p>
+  <p class="resultat" id="tet-message" role="status" aria-live="polite">Appuie sur Jouer pour commencer.</p>
+</section>
+
+<!-- AlexandrIcam — fragment échecs. À inclure avec echecs.js (defer).
+     CSS à ajouter dans style.css (voir rapport du lot jeux) :
+     #ech-plateau, .ech-case, .ech-claire, .ech-sombre, .ech-sel,
+     .ech-cible, .ech-dernier, .ech-promo, .jeu-bar -->
+<section class="outil" aria-labelledby="ech-titre">
+  <h2 id="ech-titre">Échecs</h2>
+  <p>Règles complètes : roque, prise en passant, promotion, échec et mat, pat. Touche une de tes pièces pour voir ses coups possibles, puis la case d'arrivée. Joue à deux sur le même écran, ou contre le moteur maison (minimax, profondeur 2 ou 3).</p>
+  <div class="jeu-bar">
+    <div class="champ">
+      <label for="ech-mode">Mode</label>
+      <select id="ech-mode">
+        <option value="deux" selected>Deux joueurs, même écran</option>
+        <option value="ia-noirs">Contre l'ordinateur, tu as les Blancs</option>
+        <option value="ia-blancs">Contre l'ordinateur, tu as les Noirs</option>
+      </select>
+    </div>
+    <div class="champ">
+      <label for="ech-profondeur">Force de l'ordinateur</label>
+      <select id="ech-profondeur">
+        <option value="2" selected>Tranquille (profondeur 2)</option>
+        <option value="3">Sérieuse (profondeur 3)</option>
+      </select>
+    </div>
+    <button type="button" class="secondaire" id="ech-nouvelle">Nouvelle partie</button>
+    <button type="button" class="secondaire" id="ech-annuler">Annuler le coup</button>
+  </div>
+  <div id="ech-plateau" role="group" aria-label="Échiquier, 8 lignes et 8 colonnes"></div>
+  <div class="ech-promo" id="ech-promo" role="group" aria-label="Choisir la pièce de promotion" hidden>
+    <span>Promouvoir en :</span>
+    <button type="button" data-promo="q">Dame</button>
+    <button type="button" data-promo="r">Tour</button>
+    <button type="button" data-promo="b">Fou</button>
+    <button type="button" data-promo="n">Cavalier</button>
+  </div>
+  <p class="resultat" id="ech-message" role="status" aria-live="polite"></p>
+</section>
+
 <div class="pub" aria-hidden="true">Emplacement pub</div>
 
 </main>
@@ -65,5 +175,6 @@
 <p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
 </div></footer>
 <script src="assets/app.js" defer></script>
+<script src="assets/favoris.js" defer></script>
 </body>
 </html>

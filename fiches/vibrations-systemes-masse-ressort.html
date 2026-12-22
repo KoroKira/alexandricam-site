@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibrations : système masse-ressort-amortisseur · AlexandrIcam</title>
+<meta name="description" content="Pulsation propre, taux d&#x27;amortissement, régimes libre et forcé, résonance et facteur d&#x27;amplification.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Mécanique">Mécanique</a> · Niveau A2 · 5 min de lecture</p>
+<h1>Vibrations : système masse-ressort-amortisseur</h1>
+<p class="baseline">Pulsation propre, taux d&#x27;amortissement, régimes libre et forcé, résonance et facteur d&#x27;amplification.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Tout système mécanique possédant une masse, une raideur et un amortissement se comporte, au voisinage de sa position d'équilibre, comme un oscillateur harmonique. L'équation du mouvement s'obtient en écrivant le principe fondamental de la dynamique projeté sur l'axe du mouvement : la masse est soumise à la force de rappel du ressort <span class="f">−kx</span>, à la force d'amortissement visqueux <span class="f">−cx′</span> et éventuellement à une excitation extérieure <span class="f">F(t)</span>. Selon le rapport entre l'amortissement réel <span class="f">c</span> et l'amortissement critique <span class="f">c_c = 2√(km)</span>, le système oscille (régime sous-amorti), revient à l'équilibre sans osciller le plus vite possible (critique) ou lentement (sur-amorti). En régime forcé, si la fréquence d'excitation approche la pulsation propre, l'amplitude explose : c'est la résonance, qu'il faut impérativement éviter en conception.</p>
+<h2>Méthode</h2>
+<p>On commence par écrire l'équation <span class="f">m x″ + c x′ + k x = F(t)</span> en prenant l'origine à la position d'équilibre (la pesanteur est alors déjà compensée par la déformation statique du ressort). En régime libre (<span class="f">F = 0</span>), on divise par <span class="f">m</span> : <span class="f">x″ + 2ζω₀ x′ + ω₀² x = 0</span>, avec la pulsation propre <span class="f">ω₀ = √(k/m)</span> (rad/s), la fréquence propre <span class="f">f₀ = ω₀/(2π)</span>, la période <span class="f">T = 1/f₀ = 2π√(m/k)</span> et le taux d'amortissement <span class="f">ζ = c/(2√(km)) = c/c_c</span>. Le régime est sous-amorti si <span class="f">ζ &lt; 1</span> (oscillations de pulsation <span class="f">ω_d = ω₀√(1−ζ²)</span>), critique si <span class="f">ζ = 1</span>, sur-amorti si <span class="f">ζ &gt; 1</span>. La flèche statique sous le poids est <span class="f">x_st = mg/k</span>. En régime forcé sinusoïdal <span class="f">F = F₀ cos(ωt)</span>, le facteur d'amplification vaut <span class="f">A = 1/√((1−r²)² + (2ζr)²)</span> avec <span class="f">r = ω/ω₀</span> ; il est maximal à la résonance (<span class="f">r ≈ 1</span> pour faible amortissement, <span class="f">A_max ≈ 1/(2ζ)</span>). Le décrément logarithmique <span class="f">δ = ln(x_n/x_{n+1}) = 2πζ/√(1−ζ²)</span> permet de mesurer expérimentalement <span class="f">ζ</span>. En transmission des vibrations (suspension), la transmissibilité <span class="f">T = √((1+(2ζr)²)/((1−r²)²+(2ζr)²))</span> doit être inférieure à 1 au-delà de <span class="f">r = √2</span>.</p>
+<h2>Formules à retenir</h2>
+<p>Équation du mouvement : <span class="f">m x″ + c x′ + k x = F(t)</span>. Pulsation propre : <span class="f">ω₀ = √(k/m)</span>. Fréquence et période : <span class="f">f₀ = ω₀/(2π)</span>, <span class="f">T = 2π√(m/k)</span>. Amortissement critique et taux : <span class="f">c_c = 2√(km)</span>, <span class="f">ζ = c/c_c</span>. Flèche statique : <span class="f">x_st = mg/k = g/ω₀²</span>. Pulsation amortie : <span class="f">ω_d = ω₀√(1−ζ²)</span> (<span class="f">ζ &lt; 1</span>). Décrément logarithmique : <span class="f">δ = 2πζ/√(1−ζ²)</span>. Facteur d'amplification : <span class="f">A(r) = 1/√((1−r²)² + (2ζr)²)</span>, <span class="f">r = ω/ω₀</span>. Résonance : <span class="f">A_max ≈ 1/(2ζ)</span> pour <span class="f">ζ</span> faible.</p>
+<h2>Exemple traité</h2>
+<p>Soit <span class="f">m = 2 kg</span>, <span class="f">k = 200 N/m</span>, <span class="f">c = 4 N·s/m</span>. Pulsation propre : <span class="f">ω₀ = √(200/2) = √100 = 10 rad/s</span>. Fréquence : <span class="f">f₀ = 10/(2π) = 1,59 Hz</span>. Période : <span class="f">T = 1/1,59 = 0,628 s</span>. Amortissement critique : <span class="f">c_c = 2√(200×2) = 2×20 = 40 N·s/m</span>. Taux : <span class="f">ζ = 4/40 = 0,1</span> &lt; 1 : régime sous-amorti, oscillations de pulsation <span class="f">ω_d = 10√(1−0,01) = 9,95 rad/s</span>. Flèche statique sous le poids : <span class="f">x_st = mg/k = 2×9,81/200 = 0,0981 m = 98,1 mm</span>. À la résonance, l'amplification atteindrait <span class="f">A ≈ 1/(2×0,1) = 5</span> : l'amplitude forcée vaut cinq fois l'amplitude statique, d'où l'importance de s'éloigner de <span class="f">f₀</span> en service.</p>
+<h2>Exercice</h2>
+<p>Un oscillateur sans amortissement a une masse <span class="f">m = 5 kg</span> et une raideur <span class="f">k = 500 N/m</span>. Calculer la pulsation propre <span class="f">ω₀</span>, la fréquence propre <span class="f">f₀</span> et la période <span class="f">T</span>. Quelle raideur <span class="f">k</span> faudrait-il choisir, à masse constante, pour obtenir une fréquence propre de <span class="f">2 Hz</span> ?</p>
+<details><summary>Correction</summary><p><span class="f">ω₀ = √(500/5) = √100 = 10 rad/s</span> ; <span class="f">f₀ = 10/(2π) = 1,59 Hz</span> ; <span class="f">T = 2π/10 = 0,628 s</span>. Pour <span class="f">f₀ = 2 Hz</span> : <span class="f">ω₀ = 2π×2 = 12,57 rad/s</span>, d'où <span class="f">k = mω₀² = 5×12,57² = 5×157,9 = 790 N/m</span> (soit <span class="f">7,9×10² N/m</span>). Il faut donc raidir le ressort d'environ 58 %.</p></details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre pulsation propre <span class="f">ω₀</span> (rad/s) et fréquence <span class="f">f₀</span> (Hz) : oublier le facteur <span class="f">2π</span>.</li>
+<li>Calculer <span class="f">ζ = c/(2mk)</span> sans la racine : la bonne formule est <span class="f">ζ = c/(2√(km))</span> (équivalente à <span class="f">c/(2mω₀)</span>).</li>
+<li>Prendre l'origine du déplacement à l'extrémité libre du ressort au lieu de la position d'équilibre : le poids disparaît alors de l'équation de façon erronée.</li>
+<li>Prétendre que la fréquence propre dépend de l'amplitude : en linéaire, <span class="f">f₀</span> ne dépend que de <span class="f">m</span> et <span class="f">k</span>.</li>
+<li>Oublier que la résonance n'est destructive que si l'amortissement est faible : <span class="f">A_max ≈ 1/(2ζ)</span>.</li>
+<li>Inverser les régimes : <span class="f">ζ &lt; 1</span> sous-amorti (oscille), <span class="f">ζ &gt; 1</span> sur-amorti (n’oscille pas).</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="statique-du-solide.html">← Statique du solide : principe fondamental et liaisons</a><span class="meta">Fiche précédente</span></li><li><a href="changement-de-base-matrices.html">Changement de base et matrices de passage →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
+</body>
+</html>
