@@ -1,0 +1,40 @@
+<!-- AlexandrIcam — fragment sudoku. À inclure avec sudoku.js (defer).
+     CSS à ajouter dans style.css (voir rapport du lot jeux) :
+     #sud-grille, .sud-cell, .sud-donne, .sud-sel, .sud-meme, .sud-erreur,
+     .sud-bord-d, .sud-bord-b, .sud-pad, .jeu-bar -->
+<section class="outil" aria-labelledby="sud-titre">
+  <h2 id="sud-titre">Sudoku</h2>
+  <p>Grilles générées dans ton navigateur, chacune à solution unique. Touche une case puis un chiffre du pavé, ou utilise le clavier : chiffres pour saisir, flèches pour te déplacer, retour arrière pour effacer. Les cases fausses passent en brique.</p>
+  <div class="jeu-bar">
+    <div class="champ">
+      <label for="sud-niveau">Niveau</label>
+      <select id="sud-niveau">
+        <option value="facile" selected>Facile (environ 42 indices)</option>
+        <option value="moyen">Moyen (environ 34 indices)</option>
+        <option value="difficile">Difficile (environ 28 indices)</option>
+      </select>
+    </div>
+    <button type="button" class="secondaire" id="sud-nouvelle">Nouvelle partie</button>
+    <button type="button" class="secondaire" id="sud-verifier">Vérifier</button>
+    <button type="button" class="secondaire" id="sud-reveler">Révéler</button>
+  </div>
+  <p>
+    <span id="sud-chrono" role="status">Temps : 0 min 00 s</span> ·
+    <span id="sud-erreurs" role="status">Erreurs : 0</span>
+  </p>
+  <div id="sud-grille" role="group" aria-label="Grille de sudoku, 9 lignes et 9 colonnes"></div>
+  <div class="sud-pad" id="sud-pad" role="group" aria-label="Pavé de chiffres">
+    <button type="button" data-chiffre="1" aria-label="Saisir 1">1</button>
+    <button type="button" data-chiffre="2" aria-label="Saisir 2">2</button>
+    <button type="button" data-chiffre="3" aria-label="Saisir 3">3</button>
+    <button type="button" data-chiffre="4" aria-label="Saisir 4">4</button>
+    <button type="button" data-chiffre="5" aria-label="Saisir 5">5</button>
+    <button type="button" data-chiffre="6" aria-label="Saisir 6">6</button>
+    <button type="button" data-chiffre="7" aria-label="Saisir 7">7</button>
+    <button type="button" data-chiffre="8" aria-label="Saisir 8">8</button>
+    <button type="button" data-chiffre="9" aria-label="Saisir 9">9</button>
+    <button type="button" data-chiffre="0" aria-label="Effacer la case">Effacer</button>
+  </div>
+  <p class="small muted">« Révéler » donne la case sélectionnée ; sans sélection, il affiche toute la solution.</p>
+  <p class="resultat" id="sud-message" role="status" aria-live="polite"></p>
+</section>

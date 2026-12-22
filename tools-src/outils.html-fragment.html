@@ -96,3 +96,55 @@
   <button type="button" data-action="rendement">Calculer le rendement</button>
   <p class="resultat" id="rend-resultat" role="status" aria-live="polite"></p>
 </section>
+
+<section class="outil" aria-labelledby="stats-titre">
+  <h2 id="stats-titre">Statistiques d’une série</h2>
+  <p>Colle tes nombres, séparés par des espaces, des points-virgules ou des retours à la ligne. La virgule sert de séparateur décimal (1,5). Quartiles par interpolation linéaire, comme NumPy et Excel.</p>
+  <div class="champ">
+    <label for="stats-serie">Série de nombres</label>
+    <textarea id="stats-serie" rows="3">2 4 4 4 5 5 7 9</textarea>
+  </div>
+  <button type="button" data-action="statistiques">Calculer les statistiques</button>
+  <p class="resultat" id="stats-resultat" role="status" aria-live="polite"></p>
+</section>
+
+<section class="outil" aria-labelledby="quad-titre">
+  <h2 id="quad-titre">Équation du second degré</h2>
+  <p>Pour a·x² + b·x + c = 0, avec a non nul : discriminant, racines réelles ou complexes, forme canonique et signe du trinôme.</p>
+  <div class="grille-champs">
+    <div class="champ">
+      <label for="quad-a">a</label>
+      <input id="quad-a" type="number" step="any" value="1">
+    </div>
+    <div class="champ">
+      <label for="quad-b">b</label>
+      <input id="quad-b" type="number" step="any" value="-5">
+    </div>
+    <div class="champ">
+      <label for="quad-c">c</label>
+      <input id="quad-c" type="number" step="any" value="6">
+    </div>
+  </div>
+  <button type="button" data-action="second-degre">Résoudre</button>
+  <p class="resultat" id="quad-resultat" role="status" aria-live="polite"></p>
+</section>
+
+<section class="outil" aria-labelledby="tors-titre">
+  <h2 id="tors-titre">Torseur : résultante et moment</h2>
+  <p>Une force par ligne : <span class="f">x y z Fx Fy Fz</span>, point d’application en mètres, force en newtons. Le moment est calculé au point O, puis transporté au point B par M<sub>B</sub> = M<sub>O</sub> + (O − B) ∧ R.</p>
+  <div class="champ">
+    <label for="tors-forces">Forces (une par ligne)</label>
+    <textarea id="tors-forces" rows="3">1 0 0 0 10 0
+0 2 0 5 0 0</textarea>
+  </div>
+  <div class="grille-champs">
+    <div class="champ"><label for="tors-o-x">O, x (m)</label><input id="tors-o-x" type="number" step="any" value="0"></div>
+    <div class="champ"><label for="tors-o-y">O, y (m)</label><input id="tors-o-y" type="number" step="any" value="0"></div>
+    <div class="champ"><label for="tors-o-z">O, z (m)</label><input id="tors-o-z" type="number" step="any" value="0"></div>
+    <div class="champ"><label for="tors-b-x">B, x (m)</label><input id="tors-b-x" type="number" step="any" value="1"></div>
+    <div class="champ"><label for="tors-b-y">B, y (m)</label><input id="tors-b-y" type="number" step="any" value="1"></div>
+    <div class="champ"><label for="tors-b-z">B, z (m)</label><input id="tors-b-z" type="number" step="any" value="0"></div>
+  </div>
+  <button type="button" data-action="torseur">Calculer le torseur</button>
+  <p class="resultat" id="tors-resultat" role="status" aria-live="polite"></p>
+</section>
