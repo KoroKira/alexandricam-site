@@ -5,9 +5,11 @@
    'pnbrqk' noires, '' = vide. État : { plateau, trait:'w'|'b',
    roques:'KQkq' (sous-chaîne), enPassant: index|-1, demiCoups }.
    Règles complètes : roque (pas à travers l'échec), prise en passant
-   (y compris le cas épinglé), promotion, échec, mat, pat, nulle aux
-   50 coups et matériel insuffisant. IA : minimax alpha-bêta profondeur
-   2-3, évaluation matérielle + bonus positionnels simples maison. */
+   (y compris le cas épinglé), promotion, échec, mat, pat, nulles par
+   triple répétition, règle des 50 coups et matériel insuffisant.
+   Historique en notation algébrique française (R, D, T, F, C), retour
+   arrière (contre l'IA : son coup + le tien). IA : minimax alpha-bêta
+   profondeur 2-3, évaluation matérielle + bonus positionnels maison. */
 
 var ECHECS_VALEURS = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
 var ECHECS_GLYPHES = {
@@ -259,17 +261,154 @@ function materielInsuffisantEchecs(plateau) {
   return false;
 }
 
-/** Statut de la position pour le camp au trait. */
-function statutEchecs(etat) {
+/** Clé d'identité d'une position pour la répétition : pièces, trait,
+    droits de roque, et prise en passant seulement si elle est réellement
+    jouable (mêmes coups possibles = même position, règle FIDE). */
+function clePositionEchecs(etat) {
+  var ep = '-';
+  if (etat.enPassant >= 0) {
+    var l = (etat.enPassant / 8) | 0, c = etat.enPassant % 8;
+    var lignePion = etat.trait === 'w' ? l + 1 : l - 1;
+    var pion = etat.trait === 'w' ? 'P' : 'p';
+    var candidat = [-1, 1].some(function (dc) {
+      var nc = c + dc;
+      return lignePion >= 0 && lignePion < 8 && nc >= 0 && nc < 8 &&
+        etat.plateau[lignePion * 8 + nc] === pion;
+    });
+    /* Un pion adjacent peut être cloué : on vérifie la légalité réelle. */
+    if (candidat && coupsLegauxEchecs(etat).some(function (coup) {
+      return coup.enPassant;
+    })) ep = nomCaseEchecs(etat.enPassant);
+  }
+  var roques = 'KQkq'.split('').filter(function (r) {
+    return etat.roques.indexOf(r) >= 0;
+  }).join('') || '-';
+  return etat.plateau.map(function (p) { return p || '.'; }).join('') +
+    ' ' + etat.trait + ' ' + roques + ' ' + ep;
+}
+
+/** Combien de fois la position actuelle est-elle apparue, elle comprise ?
+    historique = états précédents (sans l'état actuel). */
+function compterRepetitionsEchecs(etat, historique) {
+  var cle = clePositionEchecs(etat), total = 1;
+  (historique || []).forEach(function (ancien) {
+    if (clePositionEchecs(ancien) === cle) total++;
+  });
+  return total;
+}
+
+/** Statut de la position pour le camp au trait. historique (optionnel) =
+    états précédents, pour la triple répétition. Un mat livré au 100e
+    demi-coup reste un mat, pas une nulle. */
+function statutEchecs(etat, historique) {
   var coups = coupsLegauxEchecs(etat);
   var echec = enEchecEchecs(etat);
+  var mat = echec && coups.length === 0;
+  var repetitions = compterRepetitionsEchecs(etat, historique);
+  var tripleRepetition = repetitions >= 3;
+  var cinquanteCoups = etat.demiCoups >= 100;
+  var materiel = materielInsuffisantEchecs(etat.plateau);
+  var raisonNulle = mat ? null
+    : tripleRepetition ? 'triple répétition'
+    : cinquanteCoups ? 'règle des 50 coups'
+    : materiel ? 'matériel insuffisant' : null;
   return {
     echec: echec,
-    mat: echec && coups.length === 0,
+    mat: mat,
     pat: !echec && coups.length === 0,
-    nulle: etat.demiCoups >= 100 || materielInsuffisantEchecs(etat.plateau),
+    nulle: raisonNulle !== null,
+    raisonNulle: raisonNulle,
+    repetitions: repetitions,
+    tripleRepetition: tripleRepetition,
+    cinquanteCoups: cinquanteCoups,
+    materielInsuffisant: materiel,
     nbCoups: coups.length
   };
+}
+
+/* ---------- Notation algébrique française ---------- */
+var ECHECS_LETTRES = { k: 'R', q: 'D', r: 'T', b: 'F', n: 'C', p: '' };
+
+/** Notation d'un coup légal dans la position `etat` (avant le coup) :
+    e4, Cf3, exd5, Txe8+, O-O, axb8=D#, avec désambiguïsation (Tad1…). */
+function notationCoupEchecs(etat, coup) {
+  var texte;
+  if (coup.roque === 'petit') texte = 'O-O';
+  else if (coup.roque === 'grand') texte = 'O-O-O';
+  else {
+    var piece = etat.plateau[coup.de];
+    var type = piece.toLowerCase();
+    if (type === 'p') {
+      texte = coup.capture
+        ? 'abcdefgh'[coup.de % 8] + 'x' + nomCaseEchecs(coup.vers)
+        : nomCaseEchecs(coup.vers);
+    } else {
+      /* Autre pièce du même type pouvant aller sur la même case ? */
+      var rivales = coupsLegauxEchecs(etat).filter(function (autre) {
+        return autre.de !== coup.de && autre.vers === coup.vers &&
+          etat.plateau[autre.de] === piece;
+      });
+      var precision = '';
+      if (rivales.length) {
+        var memeColonne = rivales.some(function (r) {
+          return r.de % 8 === coup.de % 8;
+        });
+        var memeRangee = rivales.some(function (r) {
+          return ((r.de / 8) | 0) === ((coup.de / 8) | 0);
+        });
+        if (!memeColonne) precision = 'abcdefgh'[coup.de % 8];
+        else if (!memeRangee) precision = String(8 - ((coup.de / 8) | 0));
+        else precision = nomCaseEchecs(coup.de);
+      }
+      texte = ECHECS_LETTRES[type] + precision +
+        (coup.capture ? 'x' : '') + nomCaseEchecs(coup.vers);
+    }
+    if (coup.promotion) {
+      texte += '=' + ECHECS_LETTRES[coup.promotion.toLowerCase()];
+    }
+  }
+  var apres = appliquerCoupEchecs(etat, coup);
+  if (enEchecEchecs(apres)) {
+    texte += coupsLegauxEchecs(apres).length === 0 ? '#' : '+';
+  }
+  return texte;
+}
+
+/* ---------- Partie : historique, notations, retour arrière ----------
+   partie = {etat, historique:[états précédents], coups:[], notations:[]}
+   Les trois tableaux restent synchronisés, y compris après annulation. */
+function creerPartieEchecs(etat) {
+  return { etat: etat || positionInitialeEchecs(),
+           historique: [], coups: [], notations: [] };
+}
+
+/** Joue un coup légal, retourne sa notation. */
+function jouerDansPartieEchecs(partie, coup) {
+  var notation = notationCoupEchecs(partie.etat, coup);
+  partie.historique.push(partie.etat);
+  partie.coups.push(coup);
+  partie.notations.push(notation);
+  partie.etat = appliquerCoupEchecs(partie.etat, coup);
+  return notation;
+}
+
+/** Annule le dernier coup ; contre l'IA (couleurIA = 'w'|'b'), annule
+    jusqu'à rendre le trait à l'humain (son coup + celui de l'IA, ou un
+    seul si l'humain vient de mater). Retourne le nombre de demi-coups
+    annulés (0 si rien à annuler, ex. l'IA a joué le premier coup). */
+function annulerDansPartieEchecs(partie, couleurIA) {
+  if (!partie.historique.length) return 0;
+  if (couleurIA && partie.etat.trait !== couleurIA &&
+      partie.historique.length < 2) return 0;
+  var pas = 0;
+  do {
+    partie.etat = partie.historique.pop();
+    partie.coups.pop();
+    partie.notations.pop();
+    pas++;
+  } while (couleurIA && partie.historique.length &&
+           partie.etat.trait === couleurIA);
+  return pas;
 }
 
 /* Bonus positionnels maison, du point de vue des blancs (ligne 0 = rangée 8).
@@ -376,8 +515,9 @@ if (typeof document !== 'undefined') {
     var elProfondeur = document.getElementById('ech-profondeur');
     var elMessage = document.getElementById('ech-message');
     var elPromo = document.getElementById('ech-promo');
+    var elHistorique = document.getElementById('ech-historique');
 
-    var etat, historique, selection, coupsSelection, dernierCoup;
+    var partie, selection, coupsSelection;
     var promoEnAttente = null, iaReflechit = false;
 
     function couleurIA() {
@@ -389,21 +529,41 @@ if (typeof document !== 'undefined') {
     function orientation() {
       return couleurIA() === 'w' ? 'b' : 'w'; /* on voit le plateau de son camp */
     }
+    function statut() {
+      return statutEchecs(partie.etat, partie.historique);
+    }
     function partieFinie() {
-      var s = statutEchecs(etat);
+      var s = statut();
       return s.mat || s.pat || s.nulle;
     }
 
-    function decrireCoup(coup, avant) {
-      var piece = avant.plateau[coup.de];
-      if (coup.roque === 'petit') return 'petit roque';
-      if (coup.roque === 'grand') return 'grand roque';
-      var texte = ECHECS_NOMS[piece.toLowerCase()] + ' ' +
-        nomCaseEchecs(coup.de) + (coup.capture ? ' prend en ' : ' en ') +
-        nomCaseEchecs(coup.vers);
-      if (coup.promotion) texte += ', promotion en ' +
-        ECHECS_NOMS[coup.promotion.toLowerCase()];
-      return texte;
+    function dessinerHistorique() {
+      if (!elHistorique) return;
+      elHistorique.innerHTML = '';
+      if (!partie.notations.length) {
+        var vide = document.createElement('li');
+        vide.className = 'ech-hist-vide';
+        vide.textContent = 'Aucun coup pour l\'instant.';
+        elHistorique.appendChild(vide);
+        return;
+      }
+      for (var i = 0; i < partie.notations.length; i += 2) {
+        var li = document.createElement('li');
+        li.textContent = (i / 2 + 1) + '. ' + partie.notations[i] +
+          (partie.notations[i + 1] ? ' ' + partie.notations[i + 1] : '');
+        elHistorique.appendChild(li);
+      }
+      elHistorique.scrollTop = elHistorique.scrollHeight;
+    }
+
+    function refocaliserCase(index) {
+      var enfants = elPlateau.children;
+      for (var i = 0; i < enfants.length; i++) {
+        if (Number(enfants[i].dataset.index) === index) {
+          enfants[i].focus({ preventScroll: true });
+          return;
+        }
+      }
     }
 
     function dessiner() {
@@ -413,6 +573,7 @@ if (typeof document !== 'undefined') {
       for (var k = 0; k < 64; k++) indices.push(sens === 'w' ? k : 63 - k);
       var cibles = {};
       coupsSelection.forEach(function (coup) { cibles[coup.vers] = coup; });
+      var dernierCoup = partie.coups[partie.coups.length - 1] || null;
       indices.forEach(function (i) {
         var l = (i / 8) | 0, c = i % 8;
         var btn = document.createElement('button');
@@ -423,7 +584,7 @@ if (typeof document !== 'undefined') {
           (dernierCoup && (i === dernierCoup.de || i === dernierCoup.vers)
             ? ' ech-dernier' : '');
         btn.dataset.index = i;
-        var piece = etat.plateau[i];
+        var piece = partie.etat.plateau[i];
         btn.textContent = piece ? ECHECS_GLYPHES[piece] : '';
         btn.setAttribute('aria-label', nomCaseEchecs(i) + (piece
           ? ', ' + ECHECS_NOMS[piece.toLowerCase()] + ' ' +
@@ -431,50 +592,50 @@ if (typeof document !== 'undefined') {
           : ', vide') + (cibles[i] ? ', coup possible' : ''));
         elPlateau.appendChild(btn);
       });
+      dessinerHistorique();
     }
 
     function majMessage(prefixe) {
-      var s = statutEchecs(etat);
-      var traitNom = etat.trait === 'w' ? 'Blancs' : 'Noirs';
+      var s = statut();
+      var traitNom = partie.etat.trait === 'w' ? 'Blancs' : 'Noirs';
       var texte;
       if (s.mat) texte = 'Échec et mat. Les ' +
-        (etat.trait === 'w' ? 'Noirs' : 'Blancs') + ' gagnent.';
+        (partie.etat.trait === 'w' ? 'Noirs' : 'Blancs') + ' gagnent.';
       else if (s.pat) texte = 'Pat : partie nulle.';
-      else if (s.nulle) texte = 'Partie nulle (50 coups ou matériel insuffisant).';
+      else if (s.nulle) texte = 'Partie nulle (' + s.raisonNulle + ').';
       else texte = 'Trait aux ' + traitNom + (s.echec ? ', échec !' : '.') +
-        (couleurIA() === etat.trait ? ' L\'ordinateur réfléchit…' : '');
+        (s.repetitions === 2 ? ' Position déjà vue une fois.' : '') +
+        (couleurIA() === partie.etat.trait ? ' L\'ordinateur réfléchit…' : '');
       if (elMessage) elMessage.textContent = (prefixe ? prefixe + ' ' : '') + texte;
     }
 
     function jouerCoup(coup) {
-      var avant = etat;
-      historique.push(etat);
-      etat = appliquerCoupEchecs(etat, coup);
-      dernierCoup = coup;
+      var focusPlateau = elPlateau.contains(document.activeElement);
+      var notation = jouerDansPartieEchecs(partie, coup);
       selection = -1; coupsSelection = []; promoEnAttente = null;
       if (elPromo) elPromo.hidden = true;
       dessiner();
-      majMessage((avant.trait === 'w' ? 'Blancs : ' : 'Noirs : ') +
-        decrireCoup(coup, avant) + '.');
+      if (focusPlateau) refocaliserCase(coup.vers);
+      majMessage(notation + '.');
       programmerIA();
     }
 
     function programmerIA() {
-      if (couleurIA() !== etat.trait || partieFinie() || iaReflechit) return;
+      if (couleurIA() !== partie.etat.trait || partieFinie() || iaReflechit) return;
       iaReflechit = true;
       setTimeout(function () {
         iaReflechit = false;
-        if (couleurIA() !== etat.trait || partieFinie()) return;
+        if (couleurIA() !== partie.etat.trait || partieFinie()) return;
         var profondeur = elProfondeur ? Number(elProfondeur.value) : 2;
-        var coup = meilleurCoupEchecs(etat, profondeur);
+        var coup = meilleurCoupEchecs(partie.etat, profondeur);
         if (coup) jouerCoup(coup);
       }, 60);
     }
 
     function nouvellePartie() {
-      etat = positionInitialeEchecs();
-      historique = []; selection = -1; coupsSelection = [];
-      dernierCoup = null; promoEnAttente = null;
+      partie = creerPartieEchecs();
+      selection = -1; coupsSelection = [];
+      promoEnAttente = null;
       if (elPromo) elPromo.hidden = true;
       dessiner();
       majMessage('Nouvelle partie.');
@@ -484,7 +645,7 @@ if (typeof document !== 'undefined') {
     elPlateau.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.ech-case');
       if (!btn || iaReflechit || partieFinie()) return;
-      if (couleurIA() === etat.trait) return;
+      if (couleurIA() === partie.etat.trait) return;
       var i = Number(btn.dataset.index);
       /* Clic sur une destination possible ? */
       var destinations = coupsSelection.filter(function (coup) {
@@ -505,16 +666,33 @@ if (typeof document !== 'undefined') {
         }
         return;
       }
-      var piece = etat.plateau[i];
-      if (piece && couleurEchecs(piece) === etat.trait) {
+      var piece = partie.etat.plateau[i];
+      if (piece && couleurEchecs(piece) === partie.etat.trait) {
         selection = i;
-        coupsSelection = coupsLegauxEchecs(etat).filter(function (coup) {
+        coupsSelection = coupsLegauxEchecs(partie.etat).filter(function (coup) {
           return coup.de === i;
         });
       } else {
         selection = -1; coupsSelection = [];
       }
       dessiner();
+      refocaliserCase(i);
+    });
+
+    /* Flèches : déplacer le focus de case en case (Entrée/Espace joue). */
+    elPlateau.addEventListener('keydown', function (ev) {
+      var deltas = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -8, ArrowDown: 8 };
+      if (!(ev.key in deltas)) return;
+      var enfants = Array.prototype.slice.call(elPlateau.children);
+      var pos = enfants.indexOf(document.activeElement);
+      if (pos < 0) return;
+      var cible = pos + deltas[ev.key];
+      if (cible < 0 || cible >= 64) return;
+      /* Pas de saut de rangée en gauche/droite. */
+      if (Math.abs(deltas[ev.key]) === 1 &&
+          ((pos / 8) | 0) !== ((cible / 8) | 0)) return;
+      ev.preventDefault();
+      enfants[cible].focus();
     });
 
     if (elPromo) elPromo.addEventListener('click', function (ev) {
@@ -533,13 +711,19 @@ if (typeof document !== 'undefined') {
 
     var btnAnnuler = document.getElementById('ech-annuler');
     if (btnAnnuler) btnAnnuler.addEventListener('click', function () {
-      if (iaReflechit || !historique.length) return;
-      /* Contre l'IA on recule de deux demi-coups pour rejouer son camp. */
-      var pas = couleurIA() && historique.length >= 2 ? 2 : 1;
-      for (var k = 0; k < pas; k++) etat = historique.pop();
-      selection = -1; coupsSelection = []; dernierCoup = null;
+      if (iaReflechit) return;
+      /* Contre l'IA : son coup + le tien, pour rejouer ton camp. */
+      var pas = annulerDansPartieEchecs(partie, couleurIA());
+      if (!pas) {
+        if (elMessage) elMessage.textContent =
+          'Aucun coup à annuler pour l\'instant.';
+        return;
+      }
+      selection = -1; coupsSelection = []; promoEnAttente = null;
+      if (elPromo) elPromo.hidden = true;
       dessiner();
-      majMessage('Coup annulé.');
+      majMessage(pas > 1 ? 'Coups annulés.' : 'Coup annulé.');
+      programmerIA();
     });
 
     nouvellePartie();
@@ -552,6 +736,12 @@ if (typeof module !== 'undefined' && module.exports) {
     nomCaseEchecs: nomCaseEchecs, indexCaseEchecs: indexCaseEchecs,
     caseAttaqueeEchecs: caseAttaqueeEchecs, enEchecEchecs: enEchecEchecs,
     coupsLegauxEchecs: coupsLegauxEchecs, appliquerCoupEchecs: appliquerCoupEchecs,
-    statutEchecs: statutEchecs, evaluerEchecs: evaluerEchecs,
+    statutEchecs: statutEchecs, clePositionEchecs: clePositionEchecs,
+    compterRepetitionsEchecs: compterRepetitionsEchecs,
+    notationCoupEchecs: notationCoupEchecs,
+    creerPartieEchecs: creerPartieEchecs,
+    jouerDansPartieEchecs: jouerDansPartieEchecs,
+    annulerDansPartieEchecs: annulerDansPartieEchecs,
+    evaluerEchecs: evaluerEchecs,
     meilleurCoupEchecs: meilleurCoupEchecs };
 }

@@ -107,8 +107,22 @@ if (typeof document !== 'undefined') {
         }
       });
     }
+    var reaffichageEnCours = false;
     function appliquerFiltreFavoris() {
-      if (!liste || !caseFavoris || !caseFavoris.checked) return;
+      if (!liste || !caseFavoris) return;
+      if (!caseFavoris.checked) {
+        /* Décocher doit réafficher : on relance le filtre du catalogue
+           (app.js écoute « input » sur cat-q), gardé contre la boucle
+           puisque ce même événement nous rappelle. */
+        if (reaffichageEnCours) return;
+        var q = document.getElementById('cat-q');
+        if (q) {
+          reaffichageEnCours = true;
+          q.dispatchEvent(new Event('input', { bubbles: true }));
+          reaffichageEnCours = false;
+        }
+        return;
+      }
       var n = 0;
       Array.prototype.forEach.call(liste.children, function (li) {
         var a = li.querySelector('a[href]');
