@@ -9,12 +9,17 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
 
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
 <nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
 </div></header>
 <main class="wrap">
 
@@ -63,7 +68,7 @@
 </article>
 <div class="pub" aria-hidden="true">Emplacement pub</div>
 <h2>Continuer</h2>
-<ul class="rows"><li><a href="torseurs.html">← Les torseurs en mécanique du solide</a><span class="meta">Fiche précédente</span></li><li><a href="rdm-flexion.html">RDM : flexion des poutres →</a><span class="meta">Fiche suivante</span></li></ul>
+<ul class="rows"><li><a href="torseurs.html">← Les torseurs en mécanique du solide</a><span class="meta">Fiche précédente</span></li><li><a href="rdm-cisaillement.html">RDM : cisaillement et effort tranchant →</a><span class="meta">Fiche suivante</span></li></ul>
 
 </main>
 <footer class="site"><div class="wrap">
@@ -79,5 +84,6 @@
 <p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
 </div></footer>
 <script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
 </body>
 </html>
