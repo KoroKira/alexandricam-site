@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changements de phase et titre en vapeur · AlexandrIcam</title>
+<meta name="description" content="Palier de changement d&#x27;état, chaleur latente, diagrammes et enthalpie d&#x27;un mélange liquide-vapeur.">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/print.css" media="print">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><span class="mono">A</span>AlexandrIcam</a>
+<nav class="main"><a href="../fiches/" aria-current="page">Fiches</a><a href="../outils.html">Outils</a><a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a><a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="../fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
+</div></header>
+<main class="wrap">
+
+<p class="small muted"><a href="./">Catalogue</a> · <a href="./?matiere=Thermodynamique">Thermodynamique</a> · Niveau A2 · 5 min de lecture</p>
+<h1>Changements de phase et titre en vapeur</h1>
+<p class="baseline">Palier de changement d&#x27;état, chaleur latente, diagrammes et enthalpie d&#x27;un mélange liquide-vapeur.</p>
+<p class="small muted">Fiche originale de l'équipe AlexandrIcam, relue avant publication. Une erreur ? <a href="../contribuer.html">Signale-la</a>, la correction partira avec ton nom si tu le souhaites.</p>
+<article class="fiche">
+<h2>L'idée</h2>
+<p>Lorsqu'un corps pur change de phase à pression constante, sa température reste constante pendant toute la transformation : toute la chaleur fournie sert à rompre les liaisons intermoléculaires, et non à élever la température. C'est le palier de changement d'état, visible sur le diagramme <span class="f">T-v</span> (température en fonction du volume massique) par un segment horizontal à l'intérieur du dôme de saturation, et sur le diagramme <span class="f">P-T</span> par la courbe de saturation qui sépare les domaines liquide et vapeur. La chaleur latente <span class="f">L</span> (ou <span class="f">hv − hl</span>) est l'énergie massique échangée pendant cette transformation. Entre les deux états, le mélange liquide-vapeur est caractérisé par son titre en vapeur <span class="f">x</span>, fraction massique de vapeur, et toute propriété extensive du mélange s'obtient par la règle du levier à partir des valeurs du liquide saturé et de la vapeur saturée. Au-delà du point critique, liquide et vapeur deviennent indiscernables.</p>
+
+<h2>Méthode</h2>
+<p>Pour traiter un problème de changement de phase, on commence par situer l'état du corps sur le diagramme <span class="f">P-T</span> ou <span class="f">T-v</span> grâce à la pression et à la température (ou au volume massique). Si le point est sur la courbe de saturation, on lit dans les tables de vapeur les valeurs du liquide saturé (indice <span class="f">l</span>) et de la vapeur saturée (indice <span class="f">v</span>) : enthalpies <span class="f">hl</span>, <span class="f">hv</span>, entropies, volumes massiques. Le titre se calcule par <span class="f">x = (v − vl)/(vv − vl) = (h − hl)/(hv − hl)</span>, et la masse de vapeur par <span class="f">mv = x·m</span>. L'enthalpie du mélange suit la loi linéaire <span class="f">h = hl + x(hv − hl) = (1 − x)hl + x·hv</span>. Pour calculer une chaleur échangée à pression constante, on utilise <span class="f">Q = m·Δh</span>. On peut aussi rencontrer des états métastables : surfusion (liquide sous la température de fusion) et surchauffe/ébullition retardée (liquide au-dessus de la température d'ébullition sans bouillir), qui disparaissent dès qu'une perturbation initie le changement d'état.</p>
+
+<h2>Formules à retenir</h2>
+<p>Titre en vapeur : <span class="f">x = mv/(ml + mv)</span>, compris entre 0 (liquide saturé) et 1 (vapeur saturée). Enthalpie du mélange : <span class="f">h = hl + x(hv − hl)</span>. Chaleur latente de vaporisation : <span class="f">Lv = hv − hl</span> (en J/kg ou kJ/kg). Chaleur à fournir à pression constante : <span class="f">Q = m(h₂ − h₁)</span>. Titre à partir de l'enthalpie : <span class="f">x = (h − hl)/(hv − hl)</span>. Point critique : au-delà, plus de distinction liquide/vapeur. Tables de vapeur : on y lit <span class="f">hl</span>, <span class="f">hv</span>, <span class="f">vl</span>, <span class="f">vv</span>, <span class="f">sl</span>, <span class="f">sv</span> à <span class="f">T</span> ou <span class="f">P</span> de saturation donnée.</p>
+
+<h2>Exemple traité</h2>
+<p>De l'eau à <span class="f">100 °C</span> est en équilibre liquide-vapeur avec <span class="f">hl = 419 kJ/kg</span> et <span class="f">hv = 2675 kJ/kg</span>, et son titre vaut <span class="f">x = 0,80</span>. L'enthalpie massique du mélange se calcule par la loi du levier : <span class="f">h = hl + x(hv − hl) = 419 + 0,80 × (2675 − 419) = 419 + 0,80 × 2256 = 419 + 1804,8 = 2223,8 kJ/kg</span>. Dans une masse totale de <span class="f">m = 5 kg</span>, la masse de vapeur vaut <span class="f">mv = x·m = 0,80 × 5 = 4 kg</span> (et la masse de liquide <span class="f">ml = 1 kg</span>). La chaleur latente de vaporisation à 100 °C vaut ici <span class="f">Lv = 2675 − 419 = 2256 kJ/kg</span>.</p>
+
+<h2>Exercice</h2>
+<p>On reprend la même eau à <span class="f">100 °C</span> (<span class="f">hl = 419 kJ/kg</span>, <span class="f">hv = 2675 kJ/kg</span>). Un mélange de cette eau a une enthalpie massique <span class="f">h = 2000 kJ/kg</span>. Calculer son titre en vapeur <span class="f">x</span>. Puis calculer la chaleur à fournir à <span class="f">2 kg</span> de ce mélange pour le vaporiser entièrement à <span class="f">100 °C</span>.</p>
+<details><summary>Correction</summary><p>Titre : <span class="f">x = (h − hl)/(hv − hl) = (2000 − 419)/(2675 − 419) = 1581/2256 ≈ 0,701</span> (soit environ 70,1 % de vapeur). Chaleur de vaporisation complète : l'état final est de la vapeur saturée à <span class="f">hv = 2675 kJ/kg</span>, donc <span class="f">Q = m(hv − h) = 2 × (2675 − 2000) = 2 × 675 = 1350 kJ</span>.</p></details>
+
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Confondre titre en vapeur <span class="f">x</span> et fraction massique de liquide <span class="f">1 − x</span> : <span class="f">x = 0</span> = liquide saturé, <span class="f">x = 1</span> = vapeur saturée.</li>
+<li>Oublier la chaleur latente dans l'enthalpie du mélange et écrire <span class="f">h = x·hv</span> au lieu de <span class="f">h = hl + x(hv − hl)</span>.</li>
+<li>Calculer une chaleur échangée par <span class="f">Q = m·cp·ΔT</span> pendant le changement de phase : à pression constante, <span class="f">ΔT = 0</span> et il faut utiliser <span class="f">Q = m·Δh</span>.</li>
+<li>Inverser <span class="f">hl</span> et <span class="f">hv</span> dans la formule du titre, ce qui donne un titre négatif ou supérieur à 1.</li>
+<li>Oublier de convertir les enthalpies en unités cohérentes (kJ/kg avec des masses en kg donnent des kJ, pas des J).</li>
+<li>Confondre le point critique (fin de la courbe de saturation sur le diagramme <span class="f">P-T</span>) avec un point quelconque de la courbe, et oublier que liquide et vapeur y sont indiscernables.</li>
+</ul>
+
+</article>
+<div class="pub" aria-hidden="true">Emplacement pub</div>
+<h2>Continuer</h2>
+<ul class="rows"><li><a href="air-humide-psychrometrie.html">← Air humide et psychrométrie</a><span class="meta">Fiche précédente</span></li><li><a href="cycles-moteurs-carnot.html">Cycles moteurs, rendement et cycle de Carnot →</a><span class="meta">Fiche suivante</span></li></ul>
+
+</main>
+<footer class="site"><div class="wrap">
+<p>AlexandrIcam est né en 2023 dans une promo d'étudiants ingénieurs qui partageaient leurs fiches avant les DS. Il se transmet de promo en promo : écris une fiche, relis celle d'un autre, le site continue sans son fondateur.</p>
+<p>Site étudiant non officiel, sans affiliation avec l'ICAM. Les fiches publiques sont originales et relues ; les documents réservés aux étudiants ICAM vivent dans l'espace privé, sans publicité.</p>
+<nav>
+<a href="../fiches/">Fiches</a><a href="../outils.html">Outils</a>
+<a href="../recettes.html">Recettes</a><a href="../jeux.html">Jeux</a>
+<a href="../espace-icam.html">Espace ICAM</a><a href="../contribuer.html">Contribuer</a>
+<a href="../mentions-legales.html">Mentions légales</a>
+<a href="../confidentialite.html">Confidentialité</a>
+</nav>
+<p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/favoris.js" defer></script>
+</body>
+</html>
