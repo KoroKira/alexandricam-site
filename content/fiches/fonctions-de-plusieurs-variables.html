@@ -1,0 +1,29 @@
+<h2>L'idée</h2>
+<p>Une fonction de deux variables associe un réel à chaque couple (x, y). En ingénierie, ce cadre modélise une grandeur scalaire dépendant de deux paramètres de réglage : coût de production en fonction de la quantité et du taux de rebut, puissance dissipée en fonction de la tension et du courant, ou erreur quadratique en fonction de deux coefficients d'un modèle. La dérivation partielle consiste à dériver par rapport à une variable en considérant l'autre comme une constante, ce qui donne le taux de variation instantané dans la direction d'un axe. Le gradient regroupe les deux dérivées partielles : c'est un vecteur qui pointe dans la direction de plus forte croissance de la fonction et dont la norme mesure l'intensité de cette croissance. La dérivée directionnelle mesure le taux de variation dans une direction quelconque donnée par un vecteur unitaire. Les points critiques sont les points où le gradient s'annule : ce sont les seuls candidats aux extrema locaux, que la matrice hessienne permet ensuite de classer en minimum, maximum ou point selle. Cette analyse est au cœur de l'optimisation locale, notamment dans les algorithmes de descente de gradient utilisés en apprentissage automatique.</p>
+<h2>Méthode</h2>
+<p>On calcule <span class="f">∂f/∂x</span> et <span class="f">∂f/∂y</span> séparément en traitant l'autre variable comme une constante. Le gradient est le vecteur <span class="f">∇f = (∂f/∂x, ∂f/∂y)</span>. La dérivée directionnelle selon un vecteur unitaire <span class="f">u = (u₁, u₂)</span> vaut <span class="f">Dᵤf = ∇f · u</span> (produit scalaire), ce qui donne le taux de variation dans cette direction. Pour trouver les points critiques, on résout le système <span class="f">∇f = (0,0)</span>. La hessienne <span class="f">H</span> regroupe les dérivées secondes : <span class="f">H = [[∂²f/∂x², ∂²f/∂x∂y],[∂²f/∂y∂x, ∂²f/∂y²]]</span>. Son déterminant au point critique, combiné au signe de <span class="f">∂²f/∂x²</span>, indique la nature du point : minimum local, maximum local ou point selle. Si le déterminant est nul, le test est inconclusif et il faut étudier le comportement local directement.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li>Gradient : <span class="f">∇f = (∂f/∂x, ∂f/∂y)</span></li>
+<li>Dérivée directionnelle : <span class="f">Dᵤf(a) = ∇f(a) · u</span> avec <span class="f">‖u‖ = 1</span></li>
+<li>Points critiques : <span class="f">∇f(a) = (0,0)</span></li>
+<li>Hessienne : <span class="f">H = [[fₓₓ, fₓᵧ],[fᵧₓ, fᵧᵧ]]</span></li>
+<li>Classification : <span class="f">det H &gt; 0</span> et <span class="f">fₓₓ &gt; 0</span> ⇒ minimum local ; <span class="f">det H &gt; 0</span> et <span class="f">fₓₓ &lt; 0</span> ⇒ maximum local ; <span class="f">det H &lt; 0</span> ⇒ point selle</li>
+<li>Théorème de Schwarz : <span class="f">fₓᵧ = fᵧₓ</span> si f est de classe C²</li>
+</ul>
+<h2>Exemple traité</h2>
+<p>Soit <span class="f">f(x,y) = x² + 3xy + y²</span>. Les dérivées partielles sont <span class="f">∂f/∂x = 2x + 3y</span> et <span class="f">∂f/∂y = 3x + 2y</span>. Au point (1, 2), le gradient vaut <span class="f">∇f(1,2) = (2·1 + 3·2, 3·1 + 2·2) = (8, 7)</span>. La dérivée directionnelle selon le vecteur unitaire <span class="f">u = (3/5, 4/5)</span> est <span class="f">Dᵤf(1,2) = 8·(3/5) + 7·(4/5) = 24/5 + 28/5 = 52/5 = 10,4</span>. Ce résultat indique que la fonction croît rapidement dans cette direction au point considéré, ce qui est utile pour ajuster les paramètres dans le sens de l'augmentation souhaitée.</p>
+<h2>Exercice</h2>
+<p>Déterminer les points critiques de <span class="f">h(x,y) = x² + y² − 4x + 6y</span> et préciser leur nature.</p>
+<details><summary>Correction</summary>
+<p>Le gradient est <span class="f">∇h = (2x − 4, 2y + 6)</span>. Il s'annule quand <span class="f">2x − 4 = 0</span> et <span class="f">2y + 6 = 0</span>, soit au point <span class="f">(2, −3)</span>. La hessienne vaut <span class="f">H = [[2, 0],[0, 2]]</span> : <span class="f">det H = 4 &gt; 0</span> et <span class="f">hₓₓ = 2 &gt; 0</span>, donc (2, −3) est un minimum local. Comme h est une forme quadratique définie positive, c'est en fait le minimum global, et <span class="f">h(2,−3) = 4 + 9 − 8 − 18 = −13</span>.</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Lors du calcul de ∂f/∂x, dériver aussi le terme en y comme s'il dépendait de x, ce qui fausse complètement le gradient</li>
+<li>Calculer la dérivée directionnelle avec un vecteur non unitaire : il faut d'abord normaliser u pour que le résultat représente bien un taux de variation par unité de déplacement</li>
+<li>Oublier le produit scalaire dans <span class="f">Dᵤf = ∇f · u</span> et sommer les composantes sans pondération par les coordonnées de u</li>
+<li>Confondre point critique et extremum : le gradient nul est une condition nécessaire, pas suffisante, un point selle a aussi un gradient nul</li>
+<li>Dans la classification par la hessienne, oublier de regarder le signe de <span class="f">fₓₓ</span> quand <span class="f">det H &gt; 0</span>, ce qui confond minimum et maximum</li>
+<li>Conclure quand <span class="f">det H = 0</span> : le test est inconclusif, il faut étudier le signe de la fonction autour du point</li>
+</ul>
