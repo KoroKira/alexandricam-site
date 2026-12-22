@@ -16,6 +16,7 @@
     var params = new URLSearchParams(location.search);
     if (params.get("q")) q.value = params.get("q");
     if (params.get("matiere")) mat.value = params.get("matiere");
+    if (params.get("niveau")) niv.value = params.get("niveau");
     var items = Array.prototype.slice.call(liste.children);
     var filtrer = function () {
       var mots = norm(q.value).split(/\s+/).filter(Boolean);
@@ -98,4 +99,52 @@ window.addEventListener("beforeprint", function () {
     }
   });
   h1.insertAdjacentElement("afterend", b);
+})();
+
+// PWA : enregistrement du service worker (hors ligne en amphi).
+// Chemin déduit de l'URL de ce script, donc correct depuis fiches/ comme
+// depuis la racine, et sous le sous-chemin GitHub Pages /alexandricam-site/.
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  if (location.protocol !== "https:" && location.hostname !== "localhost" &&
+      location.hostname !== "127.0.0.1") return;
+  var script = document.currentScript ||
+    document.querySelector('script[src$="assets/app.js"]');
+  if (!script || !script.src) return;
+  var swUrl = new URL("../sw.js", script.src).href;
+
+  function bandeauMaj() {
+    if (document.querySelector(".maj-bandeau")) return;
+    var div = document.createElement("div");
+    div.className = "maj-bandeau";
+    div.setAttribute("role", "status");
+    var txt = document.createElement("p");
+    txt.textContent = "Une nouvelle version d'AlexandrIcam est disponible.";
+    var recharger = document.createElement("button");
+    recharger.className = "action"; recharger.type = "button";
+    recharger.textContent = "Recharger";
+    recharger.addEventListener("click", function () { location.reload(); });
+    var fermer = document.createElement("button");
+    fermer.className = "maj-fermer"; fermer.type = "button";
+    fermer.setAttribute("aria-label", "Fermer");
+    fermer.textContent = "×";
+    fermer.addEventListener("click", function () { div.remove(); });
+    div.appendChild(txt); div.appendChild(recharger); div.appendChild(fermer);
+    document.body.appendChild(div);
+  }
+
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register(swUrl).then(function (reg) {
+      if (reg.waiting && navigator.serviceWorker.controller) bandeauMaj();
+      reg.addEventListener("updatefound", function () {
+        var nouveau = reg.installing;
+        if (!nouveau) return;
+        nouveau.addEventListener("statechange", function () {
+          if (nouveau.state === "installed" && navigator.serviceWorker.controller) {
+            bandeauMaj();
+          }
+        });
+      });
+    }).catch(function () { /* hors ligne indisponible, le site reste utilisable */ });
+  });
 })();

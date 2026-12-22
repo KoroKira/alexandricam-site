@@ -26,3 +26,16 @@ gaz-parfaits (24 L → 25 L), rdm-torsion (r = D/2 arbre creux),
 rdm-cisaillement (sens de l'erreur en double cisaillement),
 logique-booleenne (exemple Karnaugh F/G), suites-et-series-numeriques
 (d'Alembert avec valeur absolue).
+
+## Lot 3, 22 décembre 2026 soir (revue de code jeux/outils/build)
+
+Revue Mistral du code existant, chaque signalement revérifié par un agent
+Muse : total **78 867 tokens** (sudoku+tetris 14 210 ; échecs 16 491,
+appel bouclé finish=length, zéro point exploitable ; démineur+outils
+20 358 ; recettes+favoris+app 16 832 ; build.py mistral-large
+--reasoning-effort low 10 976). Codestral faible en revue (majorité de
+faux positifs), mistral-large nettement meilleur sur build.py (6/8
+confirmés). Les 3 bugs P1 corrigés ce soir (annuler échecs IA-blancs,
+promotion+annuler, décocher « Mes fiches ») ont été trouvés pendant la
+vérification Muse, pas par Mistral. Cumul projet : **448 561 tokens**
+(235 766 lots 1-2 + 133 928 relecture 60 fiches + 78 867 lot 3).

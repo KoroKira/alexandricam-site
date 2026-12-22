@@ -174,6 +174,12 @@ function rendement(opts) {
 function parseSerie(texte) {
   if (typeof texte !== 'string') throw new RangeError('Série invalide.');
   var valeurs = [];
+  /* Milliers à la française (« 1 000; 2 000 » collé depuis Excel) :
+     si un séparateur fort est présent, l'espace entre chiffres est un
+     séparateur de milliers, pas un séparateur de valeurs. */
+  if (/[;\n]/.test(texte)) {
+    texte = texte.replace(/(\d)[ \u00a0\u202f](?=\d{3}(\D|$))/g, '$1');
+  }
   texte.replace(/[;\t\n\r]+/g, ' ').split(/\s+/).forEach(function (jeton) {
     if (!jeton) return;
     jeton = jeton.replace(/,+$/, '');

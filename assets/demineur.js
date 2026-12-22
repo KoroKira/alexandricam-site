@@ -135,7 +135,11 @@ if (typeof document !== 'undefined') {
 
     function dessiner() {
       elGrille.innerHTML = '';
-      elGrille.style.gridTemplateColumns = 'repeat(' + niveau.colonnes + ', 2rem)';
+      /* 1fr : la grille tient dans l'écran (390 px compris), les cases
+       débutant font alors ~40 px ; en intermédiaire 16 colonnes
+       restent forcément plus petites. */
+      elGrille.style.gridTemplateColumns =
+        'repeat(' + niveau.colonnes + ', minmax(0, 1fr))';
       grille.forEach(function (ligne) {
         ligne.forEach(function (c) {
           var btn = document.createElement('button');
@@ -153,7 +157,7 @@ if (typeof document !== 'undefined') {
             'Case ' + (c.x + 1) + ', ' + (c.y + 1) +
             (c.ouverte ? (c.mine ? ', mine' : ', ' + c.voisins + ' mine(s) voisine(s)')
               : c.drapeau ? ', drapeau' : ', fermée'));
-          btn.disabled = terminee || c.ouverte;
+          btn.disabled = terminee;
           elGrille.appendChild(btn);
         });
       });
@@ -170,18 +174,37 @@ if (typeof document !== 'undefined') {
       dessiner();
     }
 
+    function refocaliser(x, y) {
+      var enfants = elGrille.children;
+      for (var i = 0; i < enfants.length; i++) {
+        if (Number(enfants[i].dataset.x) === x &&
+            Number(enfants[i].dataset.y) === y && !enfants[i].disabled) {
+          enfants[i].focus({ preventScroll: true });
+          return;
+        }
+      }
+    }
+
     function basculerDrapeau(x, y) {
       var c = grille[y][x];
       if (terminee || c.ouverte) return;
       c.drapeau = !c.drapeau;
       dessiner();
+      refocaliser(x, y);
     }
 
     function jouer(x, y) {
       if (terminee) return;
       if (modeDrapeau) { basculerDrapeau(x, y); return; }
+      if (grille[y] && grille[y][x] && grille[y][x].drapeau) return;
       if (!commencee) {
+        /* Les drapeaux posés avant le premier clic sont conservés. */
+        var drapeaux = [];
+        grille.forEach(function (ligne, yy) {
+          ligne.forEach(function (c, xx) { if (c.drapeau) drapeaux.push([xx, yy]); });
+        });
         grille = creerGrille(niveau.lignes, niveau.colonnes, niveau.mines, x, y);
+        drapeaux.forEach(function (d) { grille[d[1]][d[0]].drapeau = true; });
         commencee = true; demarrerChrono();
       }
       var resultat = revelerCascade(grille, x, y);
@@ -203,11 +226,29 @@ if (typeof document !== 'undefined') {
         elMessage.textContent = 'À toi de jouer…';
       }
       dessiner();
+      refocaliser(x, y);
     }
 
     elGrille.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.dem-cell');
       if (btn) jouer(Number(btn.dataset.x), Number(btn.dataset.y));
+    });
+    /* Flèches : déplacer le focus ; F : drapeau sur la case focalisée. */
+    elGrille.addEventListener('keydown', function (ev) {
+      var btn = ev.target.closest('.dem-cell');
+      if (!btn) return;
+      var x = Number(btn.dataset.x), y = Number(btn.dataset.y);
+      if (ev.key === 'f' || ev.key === 'F') {
+        ev.preventDefault(); basculerDrapeau(x, y); return;
+      }
+      var deltas = { ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+                     ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      var d = deltas[ev.key];
+      if (!d) return;
+      var nx = x + d[0], ny = y + d[1];
+      if (nx < 0 || ny < 0 || nx >= niveau.colonnes || ny >= niveau.lignes) return;
+      ev.preventDefault();
+      refocaliser(nx, ny);
     });
     elGrille.addEventListener('contextmenu', function (ev) {
       var btn = ev.target.closest('.dem-cell');
