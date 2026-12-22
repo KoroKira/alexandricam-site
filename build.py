@@ -51,12 +51,17 @@ def page(title, desc, body, depth=0, current="", noindex=False, extra_head=""):
 <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="{p}manifest.webmanifest">
 <link rel="stylesheet" href="{p}assets/style.css">
+<link rel="stylesheet" href="{p}assets/print.css" media="print">
 {extra_head}
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="{p}index.html"><span class="mono">A</span>AlexandrIcam</a>
 <nav class="main">{nav}</nav>
+<form class="searchbox searchbox-head" action="{p}fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
 </div></header>
 <main class="wrap">
 {body}
@@ -74,6 +79,7 @@ def page(title, desc, body, depth=0, current="", noindex=False, extra_head=""):
 <p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
 </div></footer>
 <script src="{p}assets/app.js" defer></script>
+<script src="{p}assets/favoris.js" defer></script>
 </body>
 </html>
 """
@@ -113,9 +119,9 @@ def build():
 {PUB}
 <h2>Accès rapides</h2>
 <ul class="rows">
-<li><a href="outils.html">Outils de calcul</a><span class="desc">Flexion de poutre, conversions d'ingénierie, rendements thermo.</span></li>
+<li><a href="outils.html">Outils de calcul</a><span class="desc">Flexion de poutre, conversions, rendements, statistiques, second degré, torseurs.</span></li>
 <li><a href="recettes.html">Recettes étudiantes</a><span class="desc">Prix par portion et liste de courses cumulable.</span></li>
-<li><a href="jeux.html">Jeux</a><span class="desc">Démineur jouable, pour la pause entre deux révisions.</span></li>
+<li><a href="jeux.html">Jeux</a><span class="desc">Démineur, Sudoku, Tetris, échecs, pour la pause entre deux révisions.</span></li>
 <li><a href="espace-icam.html">Espace ICAM</a><span class="desc">Annales et documents réservés aux étudiants ICAM, sans publicité.</span></li>
 <li><a href="contribuer.html">Contribuer</a><span class="desc">Proposer une fiche, relire, transmettre aux promos suivantes.</span></li>
 </ul>
@@ -179,12 +185,12 @@ def build():
 
     body = f"""
 <h1>Outils de calcul</h1>
-<p class="muted">Trois calculateurs qui calculent vraiment, dans ton navigateur, sans rien envoyer nulle part.</p>
+<p class="muted">Six calculateurs qui calculent vraiment, dans ton navigateur, sans rien envoyer nulle part.</p>
 {frag('outils.html-fragment.html')}
 {PUB}
 """
     (ROOT / "outils.html").write_text(page("Outils de calcul",
-        "Flexion de poutre RDM, conversions d'ingénierie et rendements thermodynamiques, calculés dans le navigateur.",
+        "Flexion de poutre RDM, conversions, rendements, statistiques, équation du second degré et torseurs, calculés dans le navigateur.",
         body, current="Outils",
         extra_head='<script src="assets/outils.js" defer></script>'), encoding="utf-8")
 
@@ -201,19 +207,16 @@ def build():
 
     body = f"""
 <h1>Jeux</h1>
-<p class="muted">La pause entre deux fiches. Le démineur est jouable tout de suite ; les autres jeux des anciens AlexandrIcam reviennent un par un, réécrits proprement.</p>
+<p class="muted">La pause entre deux fiches. Quatre jeux jouables tout de suite, sans compte, réécrits proprement depuis les anciens AlexandrIcam.</p>
 {frag('demineur.html-fragment.html')}
-<h2>En préparation</h2>
-<ul class="rows">
-<li>Sudoku<span class="meta">en réécriture</span><span class="desc">Grilles générées, aide aux candidats, chrono.</span></li>
-<li>Tetris<span class="meta">en réécriture</span><span class="desc">La version clavier et tactile des anciens sites, nettoyée.</span></li>
-<li>Échecs<span class="meta">en réécriture</span><span class="desc">Partie contre un moteur léger, sans compte.</span></li>
-</ul>
+{frag('sudoku.html-fragment.html')}
+{frag('tetris.html-fragment.html')}
+{frag('echecs.html-fragment.html')}
 {PUB}
 """
-    (ROOT / "jeux.html").write_text(page("Jeux", "Démineur jouable et jeux étudiants en réécriture.",
+    (ROOT / "jeux.html").write_text(page("Jeux", "Démineur, Sudoku, Tetris et échecs jouables dans le navigateur, sans compte.",
         body, current="Jeux",
-        extra_head='<script src="assets/demineur.js" defer></script>'), encoding="utf-8")
+        extra_head='<script src="assets/demineur.js" defer></script><script src="assets/sudoku.js" defer></script><script src="assets/tetris.js" defer></script><script src="assets/echecs.js" defer></script>'), encoding="utf-8")
 
     # --- Espace ICAM (présentation + connexion simulée)
     body = """
@@ -300,7 +303,7 @@ def build():
 
     body = """
 <h1>Confidentialité</h1>
-<p>Cette version du site ne dépose aucun cookie de mesure, n'embarque aucun tracker et ne collecte aucune donnée personnelle. Les calculateurs, la liste de courses et les jeux fonctionnent entièrement dans ton navigateur.</p>
+<p>Cette version du site ne dépose aucun cookie de mesure, n'embarque aucun tracker et ne collecte aucune donnée personnelle. Les calculateurs, la liste de courses et les jeux fonctionnent entièrement dans ton navigateur. Tes fiches favorites sont gardées dans ton navigateur (localStorage), jamais envoyées.</p>
 <h2>Formulaires de démonstration</h2>
 <p>La connexion Espace ICAM et le formulaire Contribuer sont des démonstrations étiquetées : rien n'est envoyé, rien n'est conservé.</p>
 <h2>Si la publicité arrive</h2>
@@ -323,7 +326,7 @@ def build():
 
     # --- Assets JS copiés depuis tools-src
     (ROOT / "assets").mkdir(exist_ok=True)
-    for name in ["outils.js", "demineur.js", "recettes.js"]:
+    for name in ["outils.js", "demineur.js", "recettes.js", "sudoku.js", "tetris.js", "echecs.js", "favoris.js", "print.css"]:
         src = ROOT / "tools-src" / name
         if src.exists():
             shutil.copyfile(src, ROOT / "assets" / name)

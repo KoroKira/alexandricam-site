@@ -9,17 +9,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/print.css" media="print">
 
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html"><span class="mono">A</span>AlexandrIcam</a>
 <nav class="main"><a href="fiches/">Fiches</a><a href="outils.html">Outils</a><a href="recettes.html">Recettes</a><a href="jeux.html">Jeux</a><a href="espace-icam.html">Espace ICAM</a><a href="contribuer.html">Contribuer</a></nav>
+<form class="searchbox searchbox-head" action="fiches/" method="get" role="search">
+<input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
+<button type="submit">Chercher</button>
+</form>
 </div></header>
 <main class="wrap">
 
 <h1>Confidentialité</h1>
-<p>Cette version du site ne dépose aucun cookie de mesure, n'embarque aucun tracker et ne collecte aucune donnée personnelle. Les calculateurs, la liste de courses et les jeux fonctionnent entièrement dans ton navigateur.</p>
+<p>Cette version du site ne dépose aucun cookie de mesure, n'embarque aucun tracker et ne collecte aucune donnée personnelle. Les calculateurs, la liste de courses et les jeux fonctionnent entièrement dans ton navigateur. Tes fiches favorites sont gardées dans ton navigateur (localStorage), jamais envoyées.</p>
 <h2>Formulaires de démonstration</h2>
 <p>La connexion Espace ICAM et le formulaire Contribuer sont des démonstrations étiquetées : rien n'est envoyé, rien n'est conservé.</p>
 <h2>Si la publicité arrive</h2>
@@ -41,5 +46,6 @@
 <p class="small">Aucun tracker, aucun cookie de mesure sur cette version. Emplacements publicitaires fictifs en attendant l'ouverture du programme publicitaire.</p>
 </div></footer>
 <script src="assets/app.js" defer></script>
+<script src="assets/favoris.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,384 @@
+'use strict';
+/* AlexandrIcam — tetris vanilla. Logique pure testable sous Node,
+   branchement DOM gardé par typeof document.
+   Plateau = 20 lignes × 10 colonnes d'entiers (0 vide, 1..7 = pièce posée).
+   Rendu canvas aux couleurs papier/brique du site, aucun néon. */
+
+var TETRIS_COLONNES = 10, TETRIS_LIGNES = 20;
+
+/* Formes de départ des 7 tétraminos (matrices carrées, rotation horaire
+   autour du centre). L'index + 1 sert de valeur dans le plateau. */
+var TETRIS_PIECES = {
+  I: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
+  O: [[1,1],[1,1]],
+  T: [[0,1,0],[1,1,1],[0,0,0]],
+  S: [[0,1,1],[1,1,0],[0,0,0]],
+  Z: [[1,1,0],[0,1,1],[0,0,0]],
+  J: [[1,0,0],[1,1,1],[0,0,0]],
+  L: [[0,0,1],[1,1,1],[0,0,0]]
+};
+var TETRIS_ORDRE = ['I', 'O', 'T', 'S', 'Z', 'J', 'L'];
+
+function plateauVideTetris() {
+  var plateau = [];
+  for (var y = 0; y < TETRIS_LIGNES; y++) {
+    var ligne = [];
+    for (var x = 0; x < TETRIS_COLONNES; x++) ligne.push(0);
+    plateau.push(ligne);
+  }
+  return plateau;
+}
+
+function copierFormeTetris(forme) {
+  return forme.map(function (ligne) { return ligne.slice(); });
+}
+
+/** Rotation horaire d'une matrice carrée (nouvelle matrice). */
+function rotationHoraireTetris(forme) {
+  var n = forme.length, res = [];
+  for (var y = 0; y < n; y++) {
+    var ligne = [];
+    for (var x = 0; x < n; x++) ligne.push(forme[n - 1 - x][y]);
+    res.push(ligne);
+  }
+  return res;
+}
+
+/** Vrai si la forme placée en (x,y) sort du plateau ou chevauche un bloc.
+    Les cellules au-dessus du plateau (y < 0) sont tolérées. */
+function collisionTetris(plateau, forme, x, y) {
+  for (var dy = 0; dy < forme.length; dy++) {
+    for (var dx = 0; dx < forme[dy].length; dx++) {
+      if (!forme[dy][dx]) continue;
+      var px = x + dx, py = y + dy;
+      if (px < 0 || px >= TETRIS_COLONNES || py >= TETRIS_LIGNES) return true;
+      if (py >= 0 && plateau[py][px]) return true;
+    }
+  }
+  return false;
+}
+
+/** Tente la rotation horaire avec wall-kicks simples : décalages
+    horizontaux [0,-1,1,-2,2], puis remontée d'une case si besoin.
+    Retourne {forme, x, y} ou null si impossible. */
+function essayerRotationTetris(plateau, forme, x, y) {
+  var tournee = rotationHoraireTetris(forme);
+  var kicks = [[0,0],[-1,0],[1,0],[-2,0],[2,0],[0,-1],[-1,-1],[1,-1]];
+  for (var i = 0; i < kicks.length; i++) {
+    var nx = x + kicks[i][0], ny = y + kicks[i][1];
+    if (!collisionTetris(plateau, tournee, nx, ny)) {
+      return { forme: tournee, x: nx, y: ny };
+    }
+  }
+  return null;
+}
+
+/** Nouveau plateau avec la pièce figée (valeur 1..7). Ne mute pas l'entrée. */
+function poserPieceTetris(plateau, forme, x, y, valeur) {
+  var res = plateau.map(function (ligne) { return ligne.slice(); });
+  for (var dy = 0; dy < forme.length; dy++) {
+    for (var dx = 0; dx < forme[dy].length; dx++) {
+      if (!forme[dy][dx]) continue;
+      var px = x + dx, py = y + dy;
+      if (py >= 0 && py < TETRIS_LIGNES && px >= 0 && px < TETRIS_COLONNES) {
+        res[py][px] = valeur;
+      }
+    }
+  }
+  return res;
+}
+
+/** Retire les lignes pleines, complète en haut. {plateau, lignes} */
+function supprimerLignesTetris(plateau) {
+  var gardees = plateau.filter(function (ligne) {
+    return ligne.some(function (c) { return c === 0; });
+  });
+  var lignes = TETRIS_LIGNES - gardees.length;
+  while (gardees.length < TETRIS_LIGNES) {
+    var vide = [];
+    for (var x = 0; x < TETRIS_COLONNES; x++) vide.push(0);
+    gardees.unshift(vide);
+  }
+  return { plateau: gardees, lignes: lignes };
+}
+
+/** Barème classique : 100/300/500/800 × niveau. */
+function scoreLignesTetris(lignes, niveau) {
+  return [0, 100, 300, 500, 800][lignes] * niveau;
+}
+
+/** Intervalle de chute (ms) selon le niveau : 800 ms au niveau 1,
+    −70 ms par niveau, plancher 80 ms. */
+function intervalleTetris(niveau) {
+  return Math.max(80, 800 - (niveau - 1) * 70);
+}
+
+/** Sac de 7 pièces mélangées (chaque tétramino une fois par sac). */
+function sacTetris(rng) {
+  rng = rng || Math.random;
+  var sac = TETRIS_ORDRE.slice();
+  for (var i = sac.length - 1; i > 0; i--) {
+    var j = Math.floor(rng() * (i + 1));
+    var t = sac[i]; sac[i] = sac[j]; sac[j] = t;
+  }
+  return sac;
+}
+
+/* ---------- Branchement DOM ---------- */
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', function () {
+    var canvas = document.getElementById('tet-canvas');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var canvasSuivante = document.getElementById('tet-suivante');
+    var ctxSuivante = canvasSuivante ? canvasSuivante.getContext('2d') : null;
+    var elScore = document.getElementById('tet-score');
+    var elNiveau = document.getElementById('tet-niveau');
+    var elLignes = document.getElementById('tet-lignes');
+    var elMessage = document.getElementById('tet-message');
+    var section = document.getElementById('tet-section');
+
+    /* Couleurs mates accordées au papier/brique, lisibles en clair et sombre. */
+    var COULEURS = ['', '#7a8b99', '#c9a227', '#a63d2a', '#5d7a4e',
+                    '#8e4a5b', '#4e6e7e', '#b06a35'];
+
+    var plateau, piece, suivante, sac;
+    var score, lignesTotales, niveau, enPause, terminee, demarree;
+    var minuteur = null;
+
+    function nouvellePiece(lettre) {
+      var forme = copierFormeTetris(TETRIS_PIECES[lettre]);
+      return { lettre: lettre, forme: forme,
+               valeur: TETRIS_ORDRE.indexOf(lettre) + 1,
+               x: Math.floor((TETRIS_COLONNES - forme.length) / 2), y: -1 };
+    }
+    function tirer() {
+      if (!sac.length) sac = sacTetris();
+      return sac.pop();
+    }
+
+    function couleurFond() {
+      var style = getComputedStyle(document.documentElement);
+      return style.getPropertyValue('--field').trim() || '#fffdf8';
+    }
+    function couleurLigne() {
+      var style = getComputedStyle(document.documentElement);
+      return style.getPropertyValue('--line').trim() || '#ddd0bd';
+    }
+
+    function dessinerCase(c, px, py, taille, valeur, fantome) {
+      if (fantome) {
+        c.strokeStyle = COULEURS[valeur];
+        c.lineWidth = 1.5;
+        c.strokeRect(px + 2, py + 2, taille - 4, taille - 4);
+        return;
+      }
+      c.fillStyle = COULEURS[valeur];
+      c.fillRect(px + 1, py + 1, taille - 2, taille - 2);
+      c.fillStyle = 'rgba(255,255,255,0.18)';
+      c.fillRect(px + 1, py + 1, taille - 2, 4);
+    }
+
+    function dessiner() {
+      var taille = canvas.width / TETRIS_COLONNES;
+      ctx.fillStyle = couleurFond();
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = couleurLigne();
+      ctx.lineWidth = 1;
+      for (var gx = 1; gx < TETRIS_COLONNES; gx++) {
+        ctx.beginPath(); ctx.moveTo(gx * taille, 0);
+        ctx.lineTo(gx * taille, canvas.height); ctx.stroke();
+      }
+      for (var gy = 1; gy < TETRIS_LIGNES; gy++) {
+        ctx.beginPath(); ctx.moveTo(0, gy * taille);
+        ctx.lineTo(canvas.width, gy * taille); ctx.stroke();
+      }
+      var y, x;
+      for (y = 0; y < TETRIS_LIGNES; y++) {
+        for (x = 0; x < TETRIS_COLONNES; x++) {
+          if (plateau[y][x]) {
+            dessinerCase(ctx, x * taille, y * taille, taille, plateau[y][x], false);
+          }
+        }
+      }
+      if (piece && !terminee) {
+        /* Ombre d'atterrissage. */
+        var yFantome = piece.y;
+        while (!collisionTetris(plateau, piece.forme, piece.x, yFantome + 1)) yFantome++;
+        if (yFantome > piece.y) {
+          piece.forme.forEach(function (ligne, dy) {
+            ligne.forEach(function (cellule, dx) {
+              if (cellule && yFantome + dy >= 0) {
+                dessinerCase(ctx, (piece.x + dx) * taille,
+                  (yFantome + dy) * taille, taille, piece.valeur, true);
+              }
+            });
+          });
+        }
+        piece.forme.forEach(function (ligne, dy) {
+          ligne.forEach(function (cellule, dx) {
+            if (cellule && piece.y + dy >= 0) {
+              dessinerCase(ctx, (piece.x + dx) * taille,
+                (piece.y + dy) * taille, taille, piece.valeur, false);
+            }
+          });
+        });
+      }
+      if (ctxSuivante && suivante) {
+        var t2 = canvasSuivante.width / 4;
+        ctxSuivante.fillStyle = couleurFond();
+        ctxSuivante.fillRect(0, 0, canvasSuivante.width, canvasSuivante.height);
+        var forme = TETRIS_PIECES[suivante];
+        var ox = (4 - forme.length) / 2, oy = (4 - forme.length) / 2;
+        forme.forEach(function (ligne, dy) {
+          ligne.forEach(function (cellule, dx) {
+            if (cellule) {
+              dessinerCase(ctxSuivante, (ox + dx) * t2, (oy + dy) * t2, t2,
+                TETRIS_ORDRE.indexOf(suivante) + 1, false);
+            }
+          });
+        });
+      }
+      if (elScore) elScore.textContent = 'Score : ' + score;
+      if (elNiveau) elNiveau.textContent = 'Niveau : ' + niveau;
+      if (elLignes) elLignes.textContent = 'Lignes : ' + lignesTotales;
+    }
+
+    function message(texte) { if (elMessage) elMessage.textContent = texte; }
+
+    function programmer() {
+      if (minuteur) clearInterval(minuteur);
+      minuteur = setInterval(function () {
+        if (!enPause && !terminee && demarree) descendre(false);
+      }, intervalleTetris(niveau));
+    }
+
+    function verrouiller() {
+      plateau = poserPieceTetris(plateau, piece.forme, piece.x, piece.y, piece.valeur);
+      var res = supprimerLignesTetris(plateau);
+      plateau = res.plateau;
+      if (res.lignes) {
+        score += scoreLignesTetris(res.lignes, niveau);
+        lignesTotales += res.lignes;
+        var nouveauNiveau = Math.floor(lignesTotales / 10) + 1;
+        if (nouveauNiveau !== niveau) { niveau = nouveauNiveau; programmer(); }
+      }
+      piece = nouvellePiece(suivante);
+      suivante = tirer();
+      if (collisionTetris(plateau, piece.forme, piece.x, piece.y)) {
+        terminee = true;
+        message('Partie terminée. Score : ' + score + ', ' + lignesTotales +
+          ' ligne(s), niveau ' + niveau + '. Recommence quand tu veux.');
+      }
+      dessiner();
+    }
+
+    function descendre(manuel) {
+      if (!piece || terminee || enPause) return;
+      if (!collisionTetris(plateau, piece.forme, piece.x, piece.y + 1)) {
+        piece.y++;
+        if (manuel) score += 1;
+        dessiner();
+      } else {
+        verrouiller();
+      }
+    }
+
+    function deplacer(dx) {
+      if (!piece || terminee || enPause) return;
+      if (!collisionTetris(plateau, piece.forme, piece.x + dx, piece.y)) {
+        piece.x += dx; dessiner();
+      }
+    }
+
+    function tourner() {
+      if (!piece || terminee || enPause) return;
+      var res = essayerRotationTetris(plateau, piece.forme, piece.x, piece.y);
+      if (res) { piece.forme = res.forme; piece.x = res.x; piece.y = res.y; dessiner(); }
+    }
+
+    function chute() {
+      if (!piece || terminee || enPause) return;
+      var distance = 0;
+      while (!collisionTetris(plateau, piece.forme, piece.x, piece.y + 1)) {
+        piece.y++; distance++;
+      }
+      score += distance * 2;
+      verrouiller();
+    }
+
+    function basculerPause() {
+      if (terminee || !demarree) return;
+      enPause = !enPause;
+      var btn = document.getElementById('tet-pause');
+      if (btn) {
+        btn.textContent = enPause ? 'Reprendre' : 'Pause';
+        btn.setAttribute('aria-pressed', String(enPause));
+      }
+      message(enPause ? 'Pause. Reprends quand tu es prêt.'
+                      : 'C\'est reparti.');
+      dessiner();
+    }
+
+    function nouvellePartie() {
+      plateau = plateauVideTetris();
+      sac = sacTetris();
+      piece = nouvellePiece(tirer());
+      suivante = tirer();
+      score = 0; lignesTotales = 0; niveau = 1;
+      enPause = false; terminee = false; demarree = true;
+      var btn = document.getElementById('tet-pause');
+      if (btn) { btn.textContent = 'Pause'; btn.setAttribute('aria-pressed', 'false'); }
+      message('Flèches pour bouger, haut pour tourner, espace pour la chute. ' +
+              'Sur tactile, les boutons sous le plateau.');
+      programmer();
+      dessiner();
+    }
+
+    /* Clavier : seulement quand le focus est dans la section tetris,
+       pour ne pas voler les flèches/espace du reste de la page. */
+    if (section) section.addEventListener('keydown', function (ev) {
+      if (!demarree) return;
+      var touche = ev.key;
+      if (touche === 'ArrowLeft') deplacer(-1);
+      else if (touche === 'ArrowRight') deplacer(1);
+      else if (touche === 'ArrowDown') descendre(true);
+      else if (touche === 'ArrowUp' || touche === 'x' || touche === 'X') tourner();
+      else if (touche === ' ') chute();
+      else if (touche === 'p' || touche === 'P') basculerPause();
+      else return;
+      ev.preventDefault();
+    });
+
+    function brancher(id, action) {
+      var btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', function () { action(); });
+    }
+    brancher('tet-gauche', function () { deplacer(-1); });
+    brancher('tet-droite', function () { deplacer(1); });
+    brancher('tet-bas', function () { descendre(true); });
+    brancher('tet-tourner', tourner);
+    brancher('tet-chute', chute);
+    brancher('tet-pause', basculerPause);
+    brancher('tet-nouvelle', function () {
+      nouvellePartie();
+      canvas.focus();
+    });
+
+    /* État initial : plateau vide, en attente du bouton Jouer. */
+    plateau = plateauVideTetris(); sac = []; piece = null; suivante = null;
+    score = 0; lignesTotales = 0; niveau = 1;
+    enPause = false; terminee = false; demarree = false;
+    dessiner();
+  });
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { TETRIS_COLONNES: TETRIS_COLONNES, TETRIS_LIGNES: TETRIS_LIGNES,
+    TETRIS_PIECES: TETRIS_PIECES, TETRIS_ORDRE: TETRIS_ORDRE,
+    plateauVideTetris: plateauVideTetris, rotationHoraireTetris: rotationHoraireTetris,
+    collisionTetris: collisionTetris, essayerRotationTetris: essayerRotationTetris,
+    poserPieceTetris: poserPieceTetris, supprimerLignesTetris: supprimerLignesTetris,
+    scoreLignesTetris: scoreLignesTetris, intervalleTetris: intervalleTetris,
+    sacTetris: sacTetris };
+}

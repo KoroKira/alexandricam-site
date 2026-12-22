@@ -1,0 +1,29 @@
+<h2>L'idée</h2>
+<p>Changer de base, c'est exprimer les mêmes objets mathématiques dans un autre repère : le vecteur et l'application linéaire ne changent pas, seules leurs coordonnées changent. La matrice de passage contient, en colonnes, les coordonnées des nouveaux vecteurs de base exprimés dans l'ancienne base. Cet outil est central en algèbre linéaire appliquée : réduction d'endomorphismes, calcul de puissances de matrices, changement de repère en mécanique (passage du repère galiléen à un repère tournant), et diagonalisation qui permet de découpler un système linéaire. Comprendre qui est P et qui est P⁻¹ dans les formules évite la moitié des erreurs de calcul.</p>
+<h2>Méthode</h2>
+<p>Si B' = (e₁',...,eₙ') est une nouvelle base et P = Mat(B,B') la matrice dont les colonnes sont les coordonnées de eᵢ' dans B, alors pour un vecteur v de coordonnées X dans B et X' dans B' : X = PX', donc X' = P⁻¹X. Méthode pas à pas pour trouver X' : écrire P, inverser P (par pivot de Gauss ou formule explicite en dimension 2 ou 3), multiplier P⁻¹ par X. Pour une application linéaire u de matrice A dans B, sa matrice A' dans B' au départ et à l'arrivée est A' = P⁻¹AP. La diagonalisation consiste à chercher une base de vecteurs propres : on résout det(A - λI) = 0 pour les valeurs propres, on détermine les sous-espaces propres, et si la somme des dimensions vaut n, on a A = PDP⁻¹ avec D diagonale des valeurs propres et P la matrice des vecteurs propres. Interprétation : dans la base propre, l'application agit indépendamment sur chaque axe, ce qui rend le calcul de Aᵏ immédiat. Lien avec le programme : cette notion irrigue la réduction des formes quadratiques, l'étude des suites récurrentes linéaires et les systèmes différentiels couplés.</p>
+<h2>Formules à retenir</h2>
+<ul>
+<li><span class="f">X = PX'</span> et <span class="f">X' = P⁻¹X</span></li>
+<li>Colonnes de P = coordonnées des nouveaux vecteurs de base dans l'ancienne base.</li>
+<li><span class="f">A' = P⁻¹AP</span> pour changement de base en départ et arrivée.</li>
+<li>Valeur propre : <span class="f">det(A - λI) = 0</span> ; vecteur propre : <span class="f">AX = λX</span>.</li>
+<li>Diagonalisation : <span class="f">A = PDP⁻¹</span>, D = diag(λ₁,...,λₙ).</li>
+<li><span class="f">Aᵏ = PDᵏP⁻¹</span> si A diagonalisable.</li>
+</ul>
+<p>Le point délicat est le sens de la conversion. La matrice P sait passer des nouvelles coordonnées aux anciennes, puisque ses colonnes sont les nouveaux vecteurs écrits dans l'ancienne base : multiplier P par les nouvelles coordonnées recompose le vecteur dans l'ancienne base. Pour faire le trajet inverse, il faut donc P⁻¹, et c'est cette inversion qu'on oublie le plus souvent. Même logique pour les matrices d'application : A' = P⁻¹AP se lit de droite à gauche comme un aller-retour, on convertit le vecteur d'entrée dans l'ancienne base, on applique A, puis on reconvertit le résultat dans la nouvelle base. Deux matrices reliées par A' = P⁻¹AP sont dites semblables : elles représentent la même application, donc elles partagent valeurs propres, déterminant et trace, ce qui fournit des contrôles rapides après un calcul. La diagonalisation est le cas extrême de ce changement de base, celui où la matrice devient diagonale et où chaque coordonnée évolue indépendamment des autres.</p>
+<h2>Exemple traité</h2>
+<p>Nouvelle base e₁'=(1,1), e₂'=(1,-1). La matrice de passage est P = [[1,1],[1,-1]]. Le vecteur v=(3,1) a pour coordonnées (2,1) dans la nouvelle base car 2(1,1)+1(1,-1)=(3,1). Ensuite, pour A=[[3,1],[0,2]], les valeurs propres sont 3 et 2, avec vecteurs propres (1,0) et (1,-1). En posant P=[[1,1],[0,-1]], on a A=PDP⁻¹ avec D=diag(3,2). Vérification : A est triangulaire supérieure, ses valeurs propres sont bien ses éléments diagonaux, et le calcul de PDP⁻¹ redonne A, ce qui valide l'ordre des colonnes de P.</p>
+<h2>Exercice</h2>
+<p>Dans la base canonique, on prend f₁=(2,1), f₂=(0,1). Quelles sont les coordonnées de v=(4,5) dans la base (f₁,f₂) ?</p>
+<details><summary>Correction</summary>
+<p>On cherche (α,β) tels que α(2,1)+β(0,1)=(4,5). Cela donne 2α=4 donc α=2, puis α+β=5 donc β=3. Les coordonnées sont (2,3), car 2(2,1)+3(0,1)=(4,5).</p>
+</details>
+<h2>Erreurs classiques</h2>
+<ul>
+<li>Mettre les anciennes coordonnées en colonnes de P au lieu des nouveaux vecteurs de base.</li>
+<li>Inverser X=PX' et X'=P⁻¹X.</li>
+<li>Oublier que A'=P⁻¹AP suppose le même changement de base en départ et arrivée.</li>
+<li>Confondre valeurs propres et vecteurs propres dans la matrice P.</li>
+<li>Écrire D avec les valeurs propres dans le mauvais ordre par rapport aux colonnes de P.</li>
+</ul>
