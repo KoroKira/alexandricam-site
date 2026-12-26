@@ -79,8 +79,8 @@ var TETRIS_KICKS_I = {
   'R>0': [[0,0],[2,0],[-1,0],[2,-1],[-1,2]],
   'R>2': [[0,0],[-1,0],[2,0],[-1,-2],[2,1]],
   '2>R': [[0,0],[1,0],[-2,0],[1,2],[-2,-1]],
-  '2>L': [[0,0],[2,0],[-1,0],[2,1],[-1,-2]],
-  'L>2': [[0,0],[-2,0],[1,0],[-2,-1],[1,2]],
+  '2>L': [[0,0],[2,0],[-1,0],[2,-1],[-1,2]],
+  'L>2': [[0,0],[-2,0],[1,0],[-2,1],[1,-2]],
   'L>0': [[0,0],[1,0],[-2,0],[1,2],[-2,-1]],
   '0>L': [[0,0],[-1,0],[2,0],[-1,-2],[2,1]]
 };
@@ -580,6 +580,11 @@ if (typeof document !== 'undefined') {
     if (section) section.addEventListener('keydown', function (ev) {
       if (!demarree) return;
       var touche = ev.key;
+      /* Sur un bouton/select, Espace active le contrôle et Maj+Tab navigue :
+         ne pas les intercepter pour la chute / la réserve. */
+      var surControle = ev.target && ev.target.closest &&
+        ev.target.closest('button, select, input, a');
+      if (surControle && (touche === ' ' || touche === 'Shift')) return;
       if (touche === 'ArrowLeft') deplacer(-1);
       else if (touche === 'ArrowRight') deplacer(1);
       else if (touche === 'ArrowDown') descendre(true);
@@ -619,6 +624,7 @@ if (typeof document !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { TETRIS_COLONNES: TETRIS_COLONNES, TETRIS_LIGNES: TETRIS_LIGNES,
     TETRIS_PIECES: TETRIS_PIECES, TETRIS_ORDRE: TETRIS_ORDRE,
+    TETRIS_KICKS_I: TETRIS_KICKS_I, TETRIS_KICKS_JLSTZ: TETRIS_KICKS_JLSTZ,
     plateauVideTetris: plateauVideTetris, rotationHoraireTetris: rotationHoraireTetris,
     rotationAntihoraireTetris: rotationAntihoraireTetris,
     identifierPieceTetris: identifierPieceTetris,

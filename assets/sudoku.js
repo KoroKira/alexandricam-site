@@ -357,10 +357,15 @@ if (typeof document !== 'undefined') {
     elGrille.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.sud-cell');
       if (!btn) return;
-      selection = Number(btn.dataset.index);
+      var index = Number(btn.dataset.index);
+      /* Re-cliquer la case sélectionnée la désélectionne (permet ensuite
+         « Révéler » sur toute la grille). */
+      selection = index === selection ? -1 : index;
       dessiner();
-      var nouveau = elGrille.children[selection];
-      if (nouveau) nouveau.focus();
+      if (selection >= 0) {
+        var nouveau = elGrille.children[selection];
+        if (nouveau) nouveau.focus();
+      }
     });
 
     function chiffreClavier(ev) {
@@ -371,6 +376,7 @@ if (typeof document !== 'undefined') {
       return 0;
     }
     function clavier(ev) {
+      if (ev.key === 'Escape') { selection = -1; dessiner(); return; }
       if (ev.key === 'n' || ev.key === 'N') {
         ev.preventDefault(); basculerModeNotes(); return;
       }
