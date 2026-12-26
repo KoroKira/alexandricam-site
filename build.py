@@ -52,8 +52,8 @@ NAV = [("Fiches", "fiches/"), ("Outils", "outils.html"), ("Recettes", "recettes.
        ("Jeux", "jeux.html"), ("Espace ICAM", "espace-icam.html"), ("Contribuer", "contribuer.html")]
 
 def page(title, desc, body, depth=0, current="", noindex=False, extra_head="",
-         path="", og_type="website", jsonld=None):
-    p = "../" * depth
+         path="", og_type="website", jsonld=None, prefix=None):
+    p = prefix if prefix is not None else "../" * depth
     nav = "".join(
         f'<a href="{p}{href}"{" aria-current=\"page\"" if label == current else ""}>{label}</a>'
         for label, href in NAV)
@@ -159,16 +159,17 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("alexandricam-") && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 // index.html <-> répertoire, pour servir le précache quelle que soit la forme du lien.
 function candidates(url) {
-  const list = [url.href];
-  if (url.pathname.endsWith("/index.html")) list.push(url.href.replace(/index\.html$/, ""));
-  else if (url.pathname.endsWith("/")) list.push(url.href + "index.html");
+  const sansQuery = url.origin + url.pathname;
+  const list = [sansQuery];
+  if (url.pathname.endsWith("/index.html")) list.push(sansQuery.replace(/index\.html$/, ""));
+  else if (url.pathname.endsWith("/")) list.push(sansQuery + "index.html");
   return list;
 }
 
@@ -473,27 +474,27 @@ def build():
         "Aucun tracker, aucun cookie de mesure sur cette version d'AlexandrIcam.", body,
         path="confidentialite.html"), encoding="utf-8")
 
-    body = """
+    body = f"""
 <h1>Page introuvable</h1>
-<p>Cette fiche n'existe pas, ou elle a déménagé. Repasse par le <a href="index.html">catalogue</a> ou cherche directement :</p>
-<form class="searchbox" action="fiches/" method="get" role="search">
+<p>Cette fiche n'existe pas, ou elle a déménagé. Repasse par le <a href="{BASE}/">catalogue</a> ou cherche directement :</p>
+<form class="searchbox" action="{BASE}/fiches/" method="get" role="search">
 <input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
 <button type="submit">Chercher</button>
 </form>
 """
-    (ROOT / "404.html").write_text(page("Page introuvable", "Cette page n'existe pas sur AlexandrIcam.", body, noindex=True), encoding="utf-8")
+    (ROOT / "404.html").write_text(page("Page introuvable", "Cette page n'existe pas sur AlexandrIcam.", body, noindex=True, prefix=BASE + "/"), encoding="utf-8")
 
     # --- Page hors ligne (secours du service worker, précachée)
-    body = """
+    body = f"""
 <h1>Tu es hors ligne</h1>
-<p>Cette page n'est pas dans le cache de ton navigateur. Les fiches déjà téléchargées restent lisibles sans connexion : repasse par le <a href="fiches/">catalogue</a> ou l'<a href="index.html">accueil</a>.</p>
-<form class="searchbox" action="fiches/" method="get" role="search">
+<p>Cette page n'est pas dans le cache de ton navigateur. Les fiches déjà téléchargées restent lisibles sans connexion : repasse par le <a href="{BASE}/fiches/">catalogue</a> ou l'<a href="{BASE}/">accueil</a>.</p>
+<form class="searchbox" action="{BASE}/fiches/" method="get" role="search">
 <input type="search" name="q" placeholder="Chercher une fiche…" aria-label="Chercher une fiche">
 <button type="submit">Chercher</button>
 </form>
 """
     (ROOT / "offline.html").write_text(page("Hors ligne",
-        "Page de secours hors ligne d'AlexandrIcam.", body, noindex=True), encoding="utf-8")
+        "Page de secours hors ligne d'AlexandrIcam.", body, noindex=True, prefix=BASE + "/"), encoding="utf-8")
 
     # --- Assets JS copiés depuis tools-src
     (ROOT / "assets").mkdir(exist_ok=True)
