@@ -255,9 +255,19 @@ function coupsLegauxEchecs(etat) {
 }
 
 function materielInsuffisantEchecs(plateau) {
-  var restes = plateau.filter(function (p) { return p && p.toLowerCase() !== 'k'; });
+  var restes = [];
+  plateau.forEach(function (p, i) {
+    if (p && p.toLowerCase() !== 'k') restes.push({ piece: p, index: i });
+  });
   if (restes.length === 0) return true;
-  if (restes.length === 1 && 'bn'.indexOf(restes[0].toLowerCase()) >= 0) return true;
+  if (restes.length === 1 && 'bn'.indexOf(restes[0].piece.toLowerCase()) >= 0) return true;
+  /* Fou contre fou, fous sur cases de même couleur : aucun mat possible. */
+  if (restes.length === 2 &&
+      restes.every(function (r) { return r.piece.toLowerCase() === 'b'; }) &&
+      restes[0].piece !== restes[1].piece) {
+    var couleurCase = function (i) { return ((i / 8) | 0) + (i % 8); };
+    if (couleurCase(restes[0].index) % 2 === couleurCase(restes[1].index) % 2) return true;
+  }
   return false;
 }
 
@@ -666,6 +676,9 @@ if (typeof document !== 'undefined') {
         }
         return;
       }
+      /* Choisir une autre pièce annule une promotion en attente. */
+      promoEnAttente = null;
+      if (elPromo) elPromo.hidden = true;
       var piece = partie.etat.plateau[i];
       if (piece && couleurEchecs(piece) === partie.etat.trait) {
         selection = i;

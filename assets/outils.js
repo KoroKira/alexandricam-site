@@ -137,6 +137,9 @@ function rendementDiesel(tauxCompression, gamma, rho) {
   if (tauxCompression <= 1) throw new RangeError('Le taux de compression doit dépasser 1.');
   if (!(gamma > 1)) throw new RangeError('Gamma doit dépasser 1.');
   if (!(rho > 1)) throw new RangeError("Le taux d'injection doit dépasser 1.");
+  if (rho >= tauxCompression) throw new RangeError(
+    "Cycle Diesel impossible : le taux d'injection ρ (" + rho +
+    ") doit rester inférieur au taux de compression r (" + tauxCompression + ").");
   return 1 - (Math.pow(rho, gamma) - 1) /
     (gamma * (rho - 1) * Math.pow(tauxCompression, gamma - 1));
 }
@@ -174,13 +177,21 @@ function rendement(opts) {
 function parseSerie(texte) {
   if (typeof texte !== 'string') throw new RangeError('Série invalide.');
   var valeurs = [];
-  /* Milliers à la française (« 1 000; 2 000 » collé depuis Excel) :
-     si un séparateur fort est présent, l'espace entre chiffres est un
-     séparateur de milliers, pas un séparateur de valeurs. */
-  if (/[;\n]/.test(texte)) {
-    texte = texte.replace(/(\d)[ \u00a0\u202f](?=\d{3}(\D|$))/g, '$1');
-  }
-  texte.replace(/[;\t\n\r]+/g, ' ').split(/\s+/).forEach(function (jeton) {
+  /* Milliers à la française (« 1 000; 2 000 » collé depuis Excel) : la
+     fusion n'a lieu que si le morceau entier (entre séparateurs forts)
+     matche le motif milliers. Sinon les espaces séparent des valeurs :
+     « 1,5 200; 3 » vaut 1,5 / 200 / 3, jamais 1,5200 / 3. */
+  var jetons = [];
+  texte.split(/[;\t\n\r]+/).forEach(function (morceau) {
+    morceau = morceau.trim();
+    if (!morceau) return;
+    if (/^[+-]?\d{1,3}([ \u00a0\u202f]\d{3})+([.,]\d+)?$/.test(morceau)) {
+      jetons.push(morceau.replace(/[ \u00a0\u202f]/g, ''));
+    } else {
+      morceau.split(/\s+/).forEach(function (j) { if (j) jetons.push(j); });
+    }
+  });
+  jetons.forEach(function (jeton) {
     if (!jeton) return;
     jeton = jeton.replace(/,+$/, '');
     if (!jeton) return;
@@ -217,11 +228,21 @@ function statistiques(valeurs) {
   });
   var triee = valeurs.slice().sort(function (a, b) { return a - b; });
   var n = triee.length;
-  var somme = triee.reduce(function (s, v) { return s + v; }, 0);
+  /* Somme compensée (Neumaier) : -1e16 + 1 + 1e16 doit donner 1, pas 0. */
+  function sommeCompensee(liste) {
+    var s = 0, c = 0;
+    liste.forEach(function (v) {
+      var t = s + v;
+      c += Math.abs(s) >= Math.abs(v) ? (s - t) + v : (v - t) + s;
+      s = t;
+    });
+    return s + c;
+  }
+  var somme = sommeCompensee(triee);
   var moyenne = somme / n;
-  var carres = triee.reduce(function (s, v) {
-    return s + (v - moyenne) * (v - moyenne);
-  }, 0);
+  var carres = sommeCompensee(triee.map(function (v) {
+    return (v - moyenne) * (v - moyenne);
+  }));
   var q1 = quantileTriee(triee, 0.25), q3 = quantileTriee(triee, 0.75);
   return {
     n: n, somme: somme, moyenne: moyenne,
@@ -248,23 +269,30 @@ function secondDegre(a, b, c) {
     throw new RangeError('a doit être non nul (sinon ce n’est plus du second degré).');
   }
   var delta = b * b - 4 * a * c;
+  /* Classification sur coefficients normalisés, tolérance proportionnelle :
+     0,1x²+0,6x+0,9 a Δ = -5,6e-17 en flottant, c'est une racine double. */
+  var echelle = Math.max(Math.abs(a), Math.abs(b), Math.abs(c));
+  var an = a / echelle, bn = b / echelle, cn = c / echelle;
+  var deltaN = bn * bn - 4 * an * cn;
+  var tolDelta = 1e-12 * (bn * bn + Math.abs(4 * an * cn));
   var alpha = -b / (2 * a);
   var beta = c - b * b / (4 * a);            /* = -delta / (4a) */
+  if (alpha === 0) alpha = 0;                /* jamais de -0 affiché */
   var racines, nature, signe;
   var sens = a > 0 ? 'positif' : 'négatif';
-  if (delta > 0) {
+  if (deltaN > tolDelta) {
     /* Forme stable : évite la perte de précision quand |b| ≈ racine(delta). */
-    var q = -0.5 * (b + (b >= 0 ? 1 : -1) * Math.sqrt(delta));
+    var q = -0.5 * (b + (b >= 0 ? 1 : -1) * echelle * Math.sqrt(deltaN));
     var r1 = q / a, r2 = q !== 0 ? c / q : 0;
     racines = [{ re: Math.min(r1, r2), im: 0 }, { re: Math.max(r1, r2), im: 0 }];
     nature = 'deux-racines-reelles';
     signe = 'Signe de a (' + sens + ') à l’extérieur des racines, signe contraire entre les racines.';
-  } else if (delta === 0) {
+  } else if (deltaN >= -tolDelta) {
     racines = [{ re: alpha, im: 0 }];
     nature = 'racine-double';
     signe = 'Toujours du signe de a (' + sens + '), nul en la racine double.';
   } else {
-    var im = Math.sqrt(-delta) / (2 * Math.abs(a));
+    var im = echelle * Math.sqrt(-deltaN) / (2 * Math.abs(a));
     racines = [{ re: alpha, im: im }, { re: alpha, im: -im }];
     nature = 'complexes-conjuguees';
     signe = 'Toujours du signe de a (' + sens + '), jamais nul.';
@@ -310,21 +338,24 @@ function torseur(forces, point, pointTransport) {
     throw new RangeError('Donne au moins une force.');
   }
   var O = point === undefined ? [0, 0, 0] : vecteur3('Le point de réduction', point);
-  var R = [0, 0, 0], M = [0, 0, 0];
+  var R = [0, 0, 0], M = [0, 0, 0], echelleF = 0, echelleM = 0;
   forces.forEach(function (f, i) {
     if (!f) throw new RangeError('Force n°' + (i + 1) + ' invalide.');
     var P = vecteur3('Le point d’application n°' + (i + 1), f.point);
     var F = vecteur3('La force n°' + (i + 1), f.force);
     R = [R[0] + F[0], R[1] + F[1], R[2] + F[2]];
     var m = produitVectoriel([P[0] - O[0], P[1] - O[1], P[2] - O[2]], F);
+    echelleF += norme(F); echelleM += norme(m);
     M = [M[0] + m[0], M[1] + m[1], M[2] + m[2]];
   });
   var invariant = R[0] * M[0] + R[1] * M[1] + R[2] * M[2];
   var nR = norme(R), nM = norme(M);
-  var eps = 1e-12 * Math.max(1, nR * Math.max(1, nM));
-  var type = nR <= 1e-12 && nM <= 1e-12 ? 'nul'
-    : nR <= 1e-12 ? 'couple'
-    : Math.abs(invariant) <= eps ? 'glisseur' : 'quelconque';
+  /* Seuils relatifs aux normes en jeu : de petites forces ne doivent pas
+     être classées glisseur par un seuil absolu. */
+  var rNul = nR <= 1e-12 * echelleF, mNul = nM <= 1e-12 * echelleM;
+  var type = rNul && mNul ? 'nul'
+    : rNul ? 'couple'
+    : Math.abs(invariant) <= 1e-9 * nR * nM ? 'glisseur' : 'quelconque';
   var res = { resultante: R, normeResultante: nR, moment: M,
     normeMoment: nM, point: O, invariant: invariant, type: type };
   if (pointTransport !== undefined) {
