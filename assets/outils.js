@@ -173,37 +173,100 @@ function rendement(opts) {
 /** Découpe un texte collé en nombres. Séparateurs : espace, point-virgule,
  *  tabulation, retour à la ligne. La virgule est le séparateur décimal
  *  (« 1,5 ; 2,5 ») ; une virgule en fin de nombre (« 1, 2, 3 ») est tolérée,
- *  ainsi qu'une liste sans espaces (« 1,2,3 » vaut 1, 2, 3). */
+ *  ainsi qu'une liste sans espaces (« 1,2,3 » vaut 1, 2, 3).
+ *  Milliers à la française : dans un champ délimité par ; tabulation ou
+ *  retour ligne, « 12 345; 6 » vaut 12345 / 6 (collage Excel). Dans une
+ *  liste séparée par de simples espaces, la fusion n'a lieu que si le motif
+ *  est sans ambiguïté raisonnable : décimale sur le dernier groupe
+ *  (« 1 000,5 2 000,5 » vaut 1000,5 / 2000,5) ou groupe commençant par 0
+ *  (« 1 000 2 000 » vaut 1000 / 2000, « 000 » seul n'étant pas une valeur).
+ *  Espaces fine, insécable et insécable étroite reconnues. Si deux lectures
+ *  restent possibles, on refuse avec un message plutôt que deviner :
+ *  jamais de résultat silencieusement faux. */
 function parseSerie(texte) {
   if (typeof texte !== 'string') throw new RangeError('Série invalide.');
+  /* Normaliser les espaces typographiques en espace ordinaire. */
+  texte = texte.replace(/[\u00a0\u202f\u2009\u2007\u2002\u2003]/g, ' ');
+  var champsForts = /[;\t\n\r]/.test(texte);
   var valeurs = [];
-  /* Milliers à la française (« 1 000; 2 000 » collé depuis Excel) : la
-     fusion n'a lieu que si le morceau entier (entre séparateurs forts)
-     matche le motif milliers. Sinon les espaces séparent des valeurs :
-     « 1,5 200; 3 » vaut 1,5 / 200 / 3, jamais 1,5200 / 3. */
-  var jetons = [];
   texte.split(/[;\t\n\r]+/).forEach(function (morceau) {
     morceau = morceau.trim();
     if (!morceau) return;
-    if (/^[+-]?\d{1,3}([ \u00a0\u202f]\d{3})+([.,]\d+)?$/.test(morceau)) {
-      jetons.push(morceau.replace(/[ \u00a0\u202f]/g, ''));
-    } else {
-      morceau.split(/\s+/).forEach(function (j) { if (j) jetons.push(j); });
+    /* Champ fort entier au format milliers : une seule valeur. */
+    if (champsForts &&
+        /^[+-]?\d{1,3}( \d{3})+([.,]\d+)?$/.test(morceau)) {
+      valeurs.push(Number(morceau.replace(/ /g, '').replace(',', '.')));
+      return;
     }
-  });
-  jetons.forEach(function (jeton) {
-    if (!jeton) return;
-    jeton = jeton.replace(/,+$/, '');
-    if (!jeton) return;
-    var morceaux = (jeton.match(/,/g) || []).length > 1
-      ? jeton.split(',') : [jeton];
-    morceaux.forEach(function (m) {
-      var v = Number(m.replace(',', '.'));
-      if (m === '' || !isFinite(v)) {
-        throw new RangeError('Valeur illisible dans la série : « ' + m + ' »');
-      }
-      valeurs.push(v);
+    var jetons = morceau.split(/ +/).filter(function (j) { return j; })
+      .map(function (j) { return j.replace(/,+$/, ''); })
+      .filter(function (j) { return j; });
+    /* « 1,2,3 » sans espaces : liste à virgules, jamais des milliers. */
+    var plats = [];
+    jetons.forEach(function (j) {
+      if ((j.match(/,/g) || []).length > 1) {
+        j.split(',').forEach(function (m) { if (m) plats.push(m); });
+      } else plats.push(j);
     });
+    jetons = plats;
+    function valeurSimple(j) {
+      if (!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(j)) return null;
+      /* « 000 » ou « 012 » seuls : groupe de milliers orphelin, pas une valeur. */
+      if (/^[+-]?0\d/.test(j)) return null;
+      var v = Number(j.replace(',', '.'));
+      return isFinite(v) ? v : null;
+    }
+    /* Nombre au format milliers couvrant jetons[i..j-1], ou null. Fusion
+       seulement si décimale finale ou groupe commençant par 0. */
+    function valeurMilliers(i, j) {
+      if (j - i < 2 || j - i > 7) return null;
+      if (!/^[+-]?\d{1,3}$/.test(jetons[i])) return null;
+      var decimale = false, zeroInitial = false;
+      for (var k = i + 1; k < j; k++) {
+        var dernier = k === j - 1;
+        if (!(dernier ? /^\d{3}([.,]\d+)?$/ : /^\d{3}$/).test(jetons[k])) return null;
+        if (jetons[k].charAt(0) === '0') zeroInitial = true;
+        if (dernier && /[.,]/.test(jetons[k])) decimale = true;
+      }
+      if (!decimale && !zeroInitial) return null;
+      var v = Number(jetons.slice(i, j).join('').replace(',', '.'));
+      return isFinite(v) ? v : null;
+    }
+    /* Programmation dynamique : toutes les lectures possibles du champ,
+       plafonnées à 2 distinctes. Deux lectures = ambiguïté = refus. */
+    var n = jetons.length;
+    var lectures = new Array(n + 1);
+    lectures[n] = [null]; /* liste vide, en chaîne liée {v, reste} */
+    function memeLecture(a, b) {
+      while (a && b) { if (a.v !== b.v) return false; a = a.reste; b = b.reste; }
+      return !a && !b;
+    }
+    for (var i = n - 1; i >= 0; i--) {
+      var trouvees = [];
+      function ajouter(v, suite) {
+        if (v === null || !lectures[suite]) return;
+        lectures[suite].forEach(function (reste) {
+          var cand = { v: v, reste: reste };
+          if (!trouvees.some(function (t) { return memeLecture(t, cand); }) &&
+              trouvees.length < 2) trouvees.push(cand);
+        });
+      }
+      ajouter(valeurSimple(jetons[i]), i + 1);
+      for (var j = i + 2; j <= Math.min(n, i + 7); j++) {
+        ajouter(valeurMilliers(i, j), j);
+      }
+      lectures[i] = trouvees.length ? trouvees : null;
+    }
+    if (!lectures[0]) {
+      throw new RangeError('Valeur illisible dans la série : « ' + morceau + ' »');
+    }
+    if (lectures[0].length > 1) {
+      throw new RangeError('Série ambiguë : « ' + morceau + ' » peut se lire ' +
+        'de deux façons. Sépare les valeurs par des points-virgules.');
+    }
+    for (var noeud = lectures[0][0]; noeud; noeud = noeud.reste) {
+      valeurs.push(noeud.v);
+    }
   });
   if (!valeurs.length) throw new RangeError('Colle au moins un nombre.');
   return valeurs;

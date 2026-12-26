@@ -48,6 +48,9 @@ proche(outils.rendement({ type: 'carnot', tc: 226.85, tf: 26.85 }).rendementPour
 proche(outils.rendementOtto(10), 1 - 10 ** -0.4, 1e-12);
 const diesel = outils.rendementDiesel(18);
 assert.ok(diesel > 0 && diesel < outils.rendementOtto(18));
+/* Diesel impossible : ρ=2 fixe doit rester < r. */
+assert.throws(() => outils.rendementDiesel(1.1), RangeError);
+assert.throws(() => outils.rendementDiesel(2), RangeError);
 const reel = outils.rendement({ type: 'reel', tc: 226.85, tf: 26.85, taux: 20 });
 proche(reel.ratioCarnot, 0.5, 1e-9);
 console.log(`Carnot 500/300 K = 40 % ; Otto r=10 = ${(outils.rendementOtto(10) * 100).toFixed(2)} % ; Diesel r=18 = ${(diesel * 100).toFixed(2)} %`);
@@ -107,6 +110,19 @@ assert.deepStrictEqual(outils.parseSerie('1,5 ; 2,5\n3,5'), [1.5, 2.5, 3.5]);
 assert.deepStrictEqual(outils.parseSerie('1, 2, 3'), [1, 2, 3]);
 assert.throws(() => outils.parseSerie('1 deux 3'), RangeError);
 assert.throws(() => outils.statistiques([]), RangeError);
+/* Non-régression revue Claude/Codex 2026-12-22 : pas de fusion silencieuse. */
+assert.deepStrictEqual(outils.parseSerie('1,5 200; 3'), [1.5, 200, 3]);
+proche(outils.statistiques(outils.parseSerie('1,5 200; 3')).moyenne, 68.1666666667, 1e-9);
+assert.deepStrictEqual(outils.parseSerie('1 000; 2 000'), [1000, 2000]);
+assert.deepStrictEqual(outils.parseSerie('1 000,5; 2'), [1000.5, 2]);
+proche(outils.statistiques([-1e16, 1, 1e16]).moyenne, 1 / 3, 1e-12);
+/* P1 2026-12-26 : milliers + décimale en liste espaces, espace fine. */
+assert.deepStrictEqual(outils.parseSerie('1 000,5 2 000,5'), [1000.5, 2000.5]);
+assert.deepStrictEqual(outils.parseSerie('1\u2009000,5 2\u00a0000,5'), [1000.5, 2000.5]);
+assert.deepStrictEqual(outils.parseSerie('1 000 2 000'), [1000, 2000]);
+assert.deepStrictEqual(outils.parseSerie('100 200'), [100, 200]);
+assert.deepStrictEqual(outils.parseSerie('12 345; 6'), [12345, 6]);
+assert.throws(() => outils.parseSerie('1 200,5 300'), /ambiguë/);
 console.log('statistiques 2 4 4 4 5 5 7 9 : moyenne 5, médiane 4,5, σ 2, Q1 4, Q3 5,5 ✓');
 
 /* Second degré : x²-5x+6 (Δ=1, racines 2 et 3, sommet 2,5 / -0,25),
@@ -129,6 +145,10 @@ const q4 = outils.secondDegre(-1, 0, 4);
 proche(q4.racines[0].re, -2); proche(q4.racines[1].re, 2);
 assert.strictEqual(q4.extremum.nature, 'maximum'); proche(q4.beta, 4);
 assert.throws(() => outils.secondDegre(0, 1, 1), RangeError);
+/* Racine double décimale : Δ flottant -5,6e-17, nature racine-double, -3. */
+const q5 = outils.secondDegre(0.1, 0.6, 0.9);
+assert.strictEqual(q5.nature, 'racine-double');
+proche(q5.racines[0].re, -3, 1e-12);
 console.log('second degré : x²-5x+6 -> 2 et 3 ; x²+1 -> ±i ; 2x²+4x+2 -> -1 double ✓');
 
 /* Torseurs, vérifiés à la main.
