@@ -261,12 +261,15 @@ function materielInsuffisantEchecs(plateau) {
   });
   if (restes.length === 0) return true;
   if (restes.length === 1 && 'bn'.indexOf(restes[0].piece.toLowerCase()) >= 0) return true;
-  /* Fou contre fou, fous sur cases de même couleur : aucun mat possible. */
-  if (restes.length === 2 &&
-      restes.every(function (r) { return r.piece.toLowerCase() === 'b'; }) &&
-      restes[0].piece !== restes[1].piece) {
-    var couleurCase = function (i) { return ((i / 8) | 0) + (i % 8); };
-    if (couleurCase(restes[0].index) % 2 === couleurCase(restes[1].index) % 2) return true;
+  /* Que des fous, tous sur des cases de même couleur (y compris
+     roi + 2 fous même couleur contre roi, atteignable après promotion) :
+     aucun mat possible, les fous ne couvrent qu'une couleur de case. */
+  if (restes.every(function (r) { return r.piece.toLowerCase() === 'b'; })) {
+    var couleurCase = function (i) { return (((i / 8) | 0) + (i % 8)) % 2; };
+    var couleur = couleurCase(restes[0].index);
+    if (restes.every(function (r) { return couleurCase(r.index) === couleur; })) {
+      return true;
+    }
   }
   return false;
 }
@@ -692,8 +695,26 @@ if (typeof document !== 'undefined') {
       refocaliserCase(i);
     });
 
+    /* Échap annule une promotion en attente (focus sur les boutons de
+       promotion ou sur le plateau) et rend le focus à la case du pion. */
+    function annulerPromotion() {
+      if (!promoEnAttente) return false;
+      var de = promoEnAttente[0].de;
+      promoEnAttente = null;
+      if (elPromo) elPromo.hidden = true;
+      if (elMessage) elMessage.textContent = 'Promotion annulée.';
+      refocaliserCase(de);
+      return true;
+    }
+    if (elPromo) elPromo.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && annulerPromotion()) ev.preventDefault();
+    });
+
     /* Flèches : déplacer le focus de case en case (Entrée/Espace joue). */
     elPlateau.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && annulerPromotion()) {
+        ev.preventDefault(); return;
+      }
       var deltas = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -8, ArrowDown: 8 };
       if (!(ev.key in deltas)) return;
       var enfants = Array.prototype.slice.call(elPlateau.children);
@@ -749,7 +770,8 @@ if (typeof module !== 'undefined' && module.exports) {
     nomCaseEchecs: nomCaseEchecs, indexCaseEchecs: indexCaseEchecs,
     caseAttaqueeEchecs: caseAttaqueeEchecs, enEchecEchecs: enEchecEchecs,
     coupsLegauxEchecs: coupsLegauxEchecs, appliquerCoupEchecs: appliquerCoupEchecs,
-    statutEchecs: statutEchecs, clePositionEchecs: clePositionEchecs,
+    statutEchecs: statutEchecs, materielInsuffisantEchecs: materielInsuffisantEchecs,
+    clePositionEchecs: clePositionEchecs,
     compterRepetitionsEchecs: compterRepetitionsEchecs,
     notationCoupEchecs: notationCoupEchecs,
     creerPartieEchecs: creerPartieEchecs,

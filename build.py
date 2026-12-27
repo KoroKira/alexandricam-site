@@ -164,12 +164,16 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// index.html <-> répertoire, pour servir le précache quelle que soit la forme du lien.
+// index.html <-> répertoire, et formes sans slash ni .html (« fiches »,
+// « outils »), pour servir le précache quelle que soit la forme du lien.
 function candidates(url) {
   const sansQuery = url.origin + url.pathname;
   const list = [sansQuery];
   if (url.pathname.endsWith("/index.html")) list.push(sansQuery.replace(/index\.html$/, ""));
   else if (url.pathname.endsWith("/")) list.push(sansQuery + "index.html");
+  else if (!url.pathname.split("/").pop().includes(".")) {
+    list.push(sansQuery + "/", sansQuery + "/index.html", sansQuery + ".html");
+  }
   return list;
 }
 
