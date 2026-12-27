@@ -206,4 +206,45 @@ assert.ok(printCss.includes('@media print') && printCss.includes('.pub'));
 console.log('print.css : @media print présent ✓');
 
 
+/* Extrêmes P2/P3 du 26 décembre, cas exacts rejoués. */
+/* Torseurs : norme à 1e160 et 1e-162, plus de faux « nul ». */
+const tGrand = outils.torseur([{ point: [0, 0, 0], force: [1e160, 0, 0] }]);
+proche(tGrand.normeResultante, 1e160, 1e-12);
+assert.strictEqual(tGrand.type, 'glisseur');
+const tPetit = outils.torseur([{ point: [0, 0, 0], force: [1e-162, 0, 0] }]);
+proche(tPetit.normeResultante, 1e-162, 1e-12);
+assert.strictEqual(tPetit.type, 'glisseur');
+/* Force énorme décalée : moment et invariant sans débordement faux. */
+const tDecale = outils.torseur([{ point: [1, 0, 0], force: [0, 1e160, 0] }]);
+proche(tDecale.normeMoment, 1e160, 1e-12);
+proche(tDecale.invariant, 0);
+assert.strictEqual(tDecale.type, 'glisseur');
+console.log('torseurs extrêmes : 1e160 et 1e-162 classés glisseur, normes exactes ✓');
+
+/* Second degré à 1e308 : a=b=c donne -0,5 ± i·√3/2, beta = 7,5e307. */
+const qGrand = outils.secondDegre(1e308, 1e308, 1e308);
+assert.strictEqual(qGrand.nature, 'complexes-conjuguees');
+proche(qGrand.racines[0].re, -0.5, 1e-12);
+proche(qGrand.racines[0].im, Math.sqrt(3) / 2, 1e-12);
+proche(qGrand.beta, 7.5e307, 1e-12);
+assert.ok(isFinite(qGrand.beta));
+/* Quasi-double : x²+2x+(1+1e-13) est complexes, pas racine double. */
+const qQuasi = outils.secondDegre(1, 2, 1 + 1e-13);
+assert.strictEqual(qQuasi.nature, 'complexes-conjuguees');
+proche(qQuasi.racines[0].im, Math.sqrt(1e-13), 1e-6);
+/* Coefficients trop disparates : refus propre, pas de résultat faux. */
+assert.throws(() => outils.secondDegre(1e-308, 1e308, 1), RangeError);
+console.log('second degré extrême : 1e308 exact, quasi-double distinguée ✓');
+
+/* Statistiques à 1e308 : moyenne, médiane, écart-type représentables. */
+const sGrand = outils.statistiques([1e308, 1e308]);
+proche(sGrand.moyenne, 1e308, 1e-12);
+proche(sGrand.mediane, 1e308, 1e-12);
+proche(sGrand.ecartType, 0);
+const sOppose = outils.statistiques([1e308, -1e308]);
+proche(sOppose.moyenne, 0);
+proche(sOppose.ecartType, 1e308, 1e-12);
+proche(sOppose.mediane, 0);
+console.log('statistiques extrêmes : 1e308 sans débordement faux ✓');
+
 console.log('TOUS LES TESTS PASSENT');

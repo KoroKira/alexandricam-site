@@ -79,8 +79,8 @@ var TETRIS_KICKS_I = {
   'R>0': [[0,0],[2,0],[-1,0],[2,-1],[-1,2]],
   'R>2': [[0,0],[-1,0],[2,0],[-1,-2],[2,1]],
   '2>R': [[0,0],[1,0],[-2,0],[1,2],[-2,-1]],
-  '2>L': [[0,0],[2,0],[-1,0],[2,1],[-1,-2]],
-  'L>2': [[0,0],[-2,0],[1,0],[-2,-1],[1,2]],
+  '2>L': [[0,0],[2,0],[-1,0],[2,-1],[-1,2]],
+  'L>2': [[0,0],[-2,0],[1,0],[-2,1],[1,-2]],
   'L>0': [[0,0],[1,0],[-2,0],[1,2],[-2,-1]],
   '0>L': [[0,0],[-1,0],[2,0],[-1,-2],[2,1]]
 };
@@ -153,6 +153,13 @@ function essayerRotationTetris(plateau, forme, x, y, options) {
     }
   }
   return null;
+}
+
+/** Vrai si une rotation aboutit au même placement (pièce O) : elle ne
+    doit pas relancer le délai de verrouillage, rien n'a bougé. */
+function memePlacementTetris(forme, x, y, res) {
+  if (!res || res.x !== x || res.y !== y) return false;
+  return JSON.stringify(res.forme) === JSON.stringify(forme);
 }
 
 /* ---------- Réserve (hold) ----------
@@ -506,9 +513,11 @@ if (typeof document !== 'undefined') {
         { lettre: piece.lettre, orientation: piece.orientation,
           sens: sens === -1 ? -1 : 1 });
       if (res) {
+        /* Rotation sans effet (pièce O) : pas de reset du verrouillage. */
+        var inchange = memePlacementTetris(piece.forme, piece.x, piece.y, res);
         piece.forme = res.forme; piece.x = res.x; piece.y = res.y;
         piece.orientation = res.orientation;
-        apresMouvement();
+        if (!inchange) apresMouvement();
       }
     }
 
@@ -577,19 +586,41 @@ if (typeof document !== 'undefined') {
 
     /* Clavier : seulement quand le focus est dans la section tetris,
        pour ne pas voler les flèches/espace du reste de la page. */
+    /* Maj seul = réserve, mais au relâchement seulement : en keydown,
+       Maj+Tab consommait la réserve avant même de naviguer. Toute autre
+       touche pendant que Maj est enfoncée annule le geste. */
+    var majSeule = false;
     if (section) section.addEventListener('keydown', function (ev) {
       if (!demarree) return;
       var touche = ev.key;
+      if (touche === 'Shift') { majSeule = !ev.repeat; return; }
+      majSeule = false;
+      /* Sur un bouton/select, Espace active le contrôle : ne pas
+         l'intercepter pour la chute. */
+      var surControle = ev.target && ev.target.closest &&
+        ev.target.closest('button, select, input, a');
+      if (surControle && touche === ' ') return;
+      /* Espace maintenu : une seule chute, pas une par répétition. */
+      if (ev.repeat && (touche === ' ' || touche === 'c' || touche === 'C')) {
+        ev.preventDefault(); return;
+      }
       if (touche === 'ArrowLeft') deplacer(-1);
       else if (touche === 'ArrowRight') deplacer(1);
       else if (touche === 'ArrowDown') descendre(true);
       else if (touche === 'ArrowUp' || touche === 'x' || touche === 'X') tourner(1);
       else if (touche === 'z' || touche === 'Z') tourner(-1);
-      else if (touche === 'c' || touche === 'C' || touche === 'Shift') mettreEnReserve();
+      else if (touche === 'c' || touche === 'C') mettreEnReserve();
       else if (touche === ' ') chute();
       else if (touche === 'p' || touche === 'P') basculerPause();
       else return;
       ev.preventDefault();
+    });
+    if (section) section.addEventListener('keyup', function (ev) {
+      if (ev.key !== 'Shift') return;
+      var surControle = ev.target && ev.target.closest &&
+        ev.target.closest('button, select, input, a');
+      if (majSeule && demarree && !surControle) mettreEnReserve();
+      majSeule = false;
     });
 
     function brancher(id, action) {
@@ -619,10 +650,12 @@ if (typeof document !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { TETRIS_COLONNES: TETRIS_COLONNES, TETRIS_LIGNES: TETRIS_LIGNES,
     TETRIS_PIECES: TETRIS_PIECES, TETRIS_ORDRE: TETRIS_ORDRE,
+    TETRIS_KICKS_I: TETRIS_KICKS_I, TETRIS_KICKS_JLSTZ: TETRIS_KICKS_JLSTZ,
     plateauVideTetris: plateauVideTetris, rotationHoraireTetris: rotationHoraireTetris,
     rotationAntihoraireTetris: rotationAntihoraireTetris,
     identifierPieceTetris: identifierPieceTetris,
     collisionTetris: collisionTetris, essayerRotationTetris: essayerRotationTetris,
+    memePlacementTetris: memePlacementTetris,
     nouvelEtatReserveTetris: nouvelEtatReserveTetris,
     echangerReserveTetris: echangerReserveTetris,
     libererReserveTetris: libererReserveTetris,

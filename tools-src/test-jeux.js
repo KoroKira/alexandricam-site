@@ -271,6 +271,10 @@ test('kicks SRS au sol : T horaire/antihoraire, I horaire (tables officielles)',
     egal(orientation, 0, lettre + ' orientation revenue');
   });
 });
+test('kicks SRS pièce I : transitions 2>L et L>2 officielles', function () {
+  egalProfond(tetris.TETRIS_KICKS_I['2>L'], [[0,0],[2,0],[-1,0],[2,-1],[-1,2]]);
+  egalProfond(tetris.TETRIS_KICKS_I['L>2'], [[0,0],[-2,0],[1,0],[-2,1],[1,-2]]);
+});
 test('réserve (hold) : échange, une fois par pièce, libération au verrouillage', function () {
   var etat = tetris.nouvelEtatReserveTetris();
   var premier = tetris.echangerReserveTetris(etat, 'T', 'I');
@@ -559,6 +563,52 @@ test('clé de position : roques et prise en passant réellement jouable', functi
   var epReelSans = echecs.depuisFENEchecs('4k3/8/8/3pP3/8/8/8/4K3 w - - 0 1');
   vrai(echecs.clePositionEchecs(epReel) !== echecs.clePositionEchecs(epReelSans),
     'en passant jouable ignoré dans la clé');
+});
+test('matériel insuffisant : fou contre fou même couleur = nulle', function () {
+  /* Fou blanc c1 (case sombre) contre fou noir f8 (case sombre aussi). */
+  var meme = echecs.depuisFENEchecs('4kb2/8/8/8/8/8/8/2B1K3 w - - 0 1');
+  var s = echecs.statutEchecs(meme);
+  vrai(s.nulle && s.materielInsuffisant, 'fou contre fou même couleur non déclaré nulle');
+  /* Fou noir e8 (case claire) : mat théoriquement possible, pas de nulle. */
+  var opposee = echecs.depuisFENEchecs('4b1k1/8/8/8/8/8/8/2B1K3 w - - 0 1');
+  vrai(!echecs.statutEchecs(opposee).materielInsuffisant,
+    'fous de couleurs opposées déclarés nulle à tort');
+});
+test('matériel insuffisant : roi + 2 fous même couleur contre roi = nulle', function () {
+  /* Fous blancs c1 et e1, tous deux sur cases sombres (promotion). */
+  var deux = echecs.depuisFENEchecs('4k3/8/8/8/8/8/8/2B1B1K1 w - - 0 1');
+  var s = echecs.statutEchecs(deux);
+  vrai(s.nulle && s.materielInsuffisant,
+    'roi + 2 fous même couleur non déclaré nulle');
+  /* c1 sombre + d1 claire : mat possible, pas de nulle. */
+  var paire = echecs.depuisFENEchecs('4k3/8/8/8/8/8/8/2BBK3 w - - 0 1');
+  vrai(!echecs.statutEchecs(paire).materielInsuffisant,
+    'paire de fous déclarée nulle à tort');
+  /* 2 fous blancs sombres + fou noir clair : pas de nulle. */
+  var mixte = echecs.depuisFENEchecs('4b1k1/8/8/8/8/8/8/2B1B1K1 w - - 0 1');
+  vrai(!echecs.statutEchecs(mixte).materielInsuffisant,
+    'fous des deux couleurs de case déclarés nulle à tort');
+});
+test('sudoku clavier : flèches du pavé numérique sans NumLock', function () {
+  egal(sudoku.chiffreClavierSudoku({ key: 'ArrowLeft', code: 'Numpad4' }), 0,
+    'Numpad4 sans NumLock saisit un chiffre');
+  egal(sudoku.chiffreClavierSudoku({ key: '4', code: 'Numpad4' }), 4);
+  egal(sudoku.chiffreClavierSudoku({ key: '!', code: 'Digit1' }), 1,
+    'AZERTY Maj+1');
+  egal(sudoku.chiffreClavierSudoku({ key: 'ArrowUp', code: 'ArrowUp' }), 0);
+});
+test('tetris : rotation pièce O = même placement, pas de reset', function () {
+  var plateau = tetris.plateauVideTetris();
+  var formeO = tetris.TETRIS_PIECES.O;
+  var res = tetris.essayerRotationTetris(plateau, formeO, 4, 18,
+    { lettre: 'O', orientation: 0, sens: 1 });
+  vrai(tetris.memePlacementTetris(formeO, 4, 18, res),
+    'rotation O détectée comme déplacement');
+  var formeT = tetris.TETRIS_PIECES.T;
+  var resT = tetris.essayerRotationTetris(plateau, formeT, 4, 18,
+    { lettre: 'T', orientation: 0, sens: 1 });
+  vrai(!tetris.memePlacementTetris(formeT, 4, 18, resT),
+    'rotation T détectée comme immobile');
 });
 test('règle des 50 coups : nulle à 100 demi-coups, resets, mat prioritaire', function () {
   var partie = echecs.creerPartieEchecs(

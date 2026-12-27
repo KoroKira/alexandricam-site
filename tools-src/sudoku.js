@@ -213,6 +213,17 @@ function nettoyerNotesSudoku(notes, index, chiffre) {
   return copie;
 }
 
+/** Chiffre 1-9 d'un événement clavier, 0 sinon. Pavé numérique sans
+    NumLock : Numpad4 vaut ArrowLeft en ev.key, la flèche gagne. ev.code
+    couvre AZERTY (Maj+1 donne « ! » en ev.key) et le pavé numérique. */
+function chiffreClavierSudoku(ev) {
+  if (/^(Arrow|Home|End|Page)/.test(ev.key || '')) return 0;
+  var m = /^(?:Digit|Numpad)([1-9])$/.exec(ev.code || '');
+  if (m) return Number(m[1]);
+  if (ev.key >= '1' && ev.key <= '9') return Number(ev.key);
+  return 0;
+}
+
 /* ---------- Branchement DOM ---------- */
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', function () {
@@ -354,23 +365,58 @@ if (typeof document !== 'undefined') {
       dessiner();
     }
 
+    /* Focus clavier = sélection : Tab dans la grille sélectionne la case
+       focalisée, sinon les flèches agissaient sur une autre case que
+       celle qu'on regarde. Mise à jour en place, sans reconstruire la
+       grille (reconstruire détruirait l'élément focalisé). Le clic, lui,
+       passe par pointerdown : on ignore le focusin qu'il provoque, sinon
+       le premier clic sélectionnerait puis le click désélectionnerait. */
+    var focusParPointeur = 0;
+    elGrille.addEventListener('pointerdown', function () {
+      focusParPointeur = Date.now();
+    });
+    elGrille.addEventListener('focusin', function (ev) {
+      var btn = ev.target.closest && ev.target.closest('.sud-cell');
+      if (!btn || Date.now() - focusParPointeur < 500) return;
+      var index = Number(btn.dataset.index);
+      if (index === selection) return;
+      selection = index;
+      var valeurSel = saisie[selection];
+      Array.prototype.forEach.call(elGrille.children, function (cellule, i) {
+        cellule.classList.toggle('sud-sel', i === selection);
+        cellule.classList.toggle('sud-meme',
+          !!(valeurSel && saisie[i] === valeurSel && i !== selection));
+        if (i === selection) cellule.setAttribute('aria-current', 'true');
+        else cellule.removeAttribute('aria-current');
+      });
+    });
+
     elGrille.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.sud-cell');
       if (!btn) return;
-      selection = Number(btn.dataset.index);
+      var index = Number(btn.dataset.index);
+      /* Re-cliquer la case sélectionnée la désélectionne (permet ensuite
+         « Révéler » sur toute la grille). */
+      selection = index === selection ? -1 : index;
       dessiner();
-      var nouveau = elGrille.children[selection];
+      /* Le focus reste sur la case cliquée, même désélectionnée :
+         dessiner() reconstruit la grille, sans ça le focus partait
+         sur body et le clavier ne répondait plus. */
+      var nouveau = elGrille.children[index];
       if (nouveau) nouveau.focus();
     });
 
-    function chiffreClavier(ev) {
-      /* ev.code couvre AZERTY (Maj+1 donne « ! » en ev.key) et le pavé num. */
-      var m = /^(?:Digit|Numpad)([1-9])$/.exec(ev.code || '');
-      if (m) return Number(m[1]);
-      if (ev.key >= '1' && ev.key <= '9') return Number(ev.key);
-      return 0;
-    }
+    function chiffreClavier(ev) { return chiffreClavierSudoku(ev); }
     function clavier(ev) {
+      if (ev.key === 'Escape') {
+        var avant = selection;
+        selection = -1; dessiner();
+        /* Focus rendu à la case désélectionnée, pas perdu sur body. */
+        if (avant >= 0 && elGrille.children[avant]) {
+          elGrille.children[avant].focus();
+        }
+        return;
+      }
       if (ev.key === 'n' || ev.key === 'N') {
         ev.preventDefault(); basculerModeNotes(); return;
       }
@@ -467,5 +513,6 @@ if (typeof module !== 'undefined' && module.exports) {
     notesVidesSudoku: notesVidesSudoku, listeNotesSudoku: listeNotesSudoku,
     pairsSudoku: pairsSudoku, basculerNoteSudoku: basculerNoteSudoku,
     effacerNotesSudoku: effacerNotesSudoku,
-    nettoyerNotesSudoku: nettoyerNotesSudoku };
+    nettoyerNotesSudoku: nettoyerNotesSudoku,
+    chiffreClavierSudoku: chiffreClavierSudoku };
 }
