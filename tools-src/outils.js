@@ -301,20 +301,29 @@ function statistiques(valeurs) {
     });
     return s + c;
   }
-  var somme = sommeCompensee(triee);
-  var moyenne = somme / n;
-  var carres = sommeCompensee(triee.map(function (v) {
-    return (v - moyenne) * (v - moyenne);
+  /* Calcul sur valeurs réduites par le max en valeur absolue : à 1e308,
+     somme et carrés débordaient alors que moyenne, médiane et écart-type
+     restent représentables. Seuls les résultats vraiment hors limites
+     (variance, étendue ou somme au-delà du max flottant) valent Infinity. */
+  var echelle = Math.max(Math.abs(triee[0]), Math.abs(triee[n - 1])) || 1;
+  var reduite = triee.map(function (v) { return v / echelle; });
+  var sommeReduite = sommeCompensee(reduite);
+  var moyenneReduite = sommeReduite / n;
+  var carresReduits = sommeCompensee(reduite.map(function (v) {
+    return (v - moyenneReduite) * (v - moyenneReduite);
   }));
-  var q1 = quantileTriee(triee, 0.25), q3 = quantileTriee(triee, 0.75);
+  var q1 = quantileTriee(reduite, 0.25) * echelle;
+  var q3 = quantileTriee(reduite, 0.75) * echelle;
   return {
-    n: n, somme: somme, moyenne: moyenne,
-    mediane: quantileTriee(triee, 0.5),
-    min: triee[0], max: triee[n - 1], etendue: triee[n - 1] - triee[0],
+    n: n, somme: sommeReduite * echelle, moyenne: moyenneReduite * echelle,
+    mediane: quantileTriee(reduite, 0.5) * echelle,
+    min: triee[0], max: triee[n - 1],
+    etendue: (reduite[n - 1] - reduite[0]) * echelle,
     q1: q1, q3: q3, ecartInterquartile: q3 - q1,
-    variance: carres / n, ecartType: Math.sqrt(carres / n),
-    varianceEchantillon: n > 1 ? carres / (n - 1) : null,
-    ecartTypeEchantillon: n > 1 ? Math.sqrt(carres / (n - 1)) : null
+    variance: carresReduits / n * echelle * echelle,
+    ecartType: Math.sqrt(carresReduits / n) * echelle,
+    varianceEchantillon: n > 1 ? carresReduits / (n - 1) * echelle * echelle : null,
+    ecartTypeEchantillon: n > 1 ? Math.sqrt(carresReduits / (n - 1)) * echelle : null
   };
 }
 
@@ -331,22 +340,29 @@ function secondDegre(a, b, c) {
   if (a === 0) {
     throw new RangeError('a doit être non nul (sinon ce n’est plus du second degré).');
   }
-  var delta = b * b - 4 * a * c;
-  /* Classification sur coefficients normalisés, tolérance proportionnelle :
-     0,1x²+0,6x+0,9 a Δ = -5,6e-17 en flottant, c'est une racine double. */
+  /* Tout est calculé sur coefficients normalisés : à 1e308, b² débordait
+     et donnait racines fausses et beta infini. Tolérance de classification
+     de l'ordre de l'erreur flottante (quelques epsilon), pas plus :
+     0,1x²+0,6x+0,9 a Δ normalisé ≈ -6e-17, c'est une racine double ;
+     x²+2x+(1+1e-13) a Δ = -4e-13, ce sont de vraies complexes. */
   var echelle = Math.max(Math.abs(a), Math.abs(b), Math.abs(c));
   var an = a / echelle, bn = b / echelle, cn = c / echelle;
+  if (an === 0) {
+    throw new RangeError('Coefficients trop disparates pour être calculés ' +
+      'de façon fiable : divise a, b et c par un même facteur.');
+  }
   var deltaN = bn * bn - 4 * an * cn;
-  var tolDelta = 1e-12 * (bn * bn + Math.abs(4 * an * cn));
-  var alpha = -b / (2 * a);
-  var beta = c - b * b / (4 * a);            /* = -delta / (4a) */
+  var tolDelta = 8 * Number.EPSILON * (bn * bn + Math.abs(4 * an * cn));
+  var alpha = -bn / (2 * an);
+  var beta = echelle * (cn - bn * bn / (4 * an));   /* = -delta / (4a) */
   if (alpha === 0) alpha = 0;                /* jamais de -0 affiché */
+  if (beta === 0) beta = 0;
   var racines, nature, signe;
   var sens = a > 0 ? 'positif' : 'négatif';
   if (deltaN > tolDelta) {
     /* Forme stable : évite la perte de précision quand |b| ≈ racine(delta). */
-    var q = -0.5 * (b + (b >= 0 ? 1 : -1) * echelle * Math.sqrt(deltaN));
-    var r1 = q / a, r2 = q !== 0 ? c / q : 0;
+    var q = -0.5 * (bn + (bn >= 0 ? 1 : -1) * Math.sqrt(deltaN));
+    var r1 = q / an, r2 = q !== 0 ? cn / q : 0;
     racines = [{ re: Math.min(r1, r2), im: 0 }, { re: Math.max(r1, r2), im: 0 }];
     nature = 'deux-racines-reelles';
     signe = 'Signe de a (' + sens + ') à l’extérieur des racines, signe contraire entre les racines.';
@@ -355,16 +371,20 @@ function secondDegre(a, b, c) {
     nature = 'racine-double';
     signe = 'Toujours du signe de a (' + sens + '), nul en la racine double.';
   } else {
-    var im = echelle * Math.sqrt(-deltaN) / (2 * Math.abs(a));
+    var im = Math.sqrt(-deltaN) / (2 * Math.abs(an));
     racines = [{ re: alpha, im: im }, { re: alpha, im: -im }];
     nature = 'complexes-conjuguees';
     signe = 'Toujours du signe de a (' + sens + '), jamais nul.';
   }
   return {
-    a: a, b: b, c: c, discriminant: delta, nature: nature, racines: racines,
+    a: a, b: b, c: c,
+    /* Δ vrai = deltaN · échelle², Infinity seulement s'il dépasse le
+       max flottant (affiché « — », jamais un nombre faux). */
+    discriminant: deltaN * echelle * echelle,
+    nature: nature, racines: racines,
     alpha: alpha, beta: beta,
     extremum: { x: alpha, y: beta, nature: a > 0 ? 'minimum' : 'maximum' },
-    sommeRacines: -b / a, produitRacines: c / a, signe: signe
+    sommeRacines: -bn / an, produitRacines: cn / an, signe: signe
   };
 }
 
@@ -381,7 +401,9 @@ function produitVectoriel(u, v) {
           u[2] * v[0] - u[0] * v[2],
           u[0] * v[1] - u[1] * v[0]];
 }
-function norme(v) { return Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
+/* Math.hypot met à l'échelle en interne : la norme par carrés débordait
+   à 1e160 (classé « nul ») et sous-débordait vers 1e-162. */
+function norme(v) { return Math.hypot(v[0], v[1], v[2]); }
 /** Transport du moment : M_B = M_A + (A - B) ∧ R.
  *  Attention au sens : c'est (A - B), pas (B - A). */
 function transporterMoment(momentA, pointA, pointB, resultante) {
@@ -408,17 +430,25 @@ function torseur(forces, point, pointTransport) {
     var F = vecteur3('La force n°' + (i + 1), f.force);
     R = [R[0] + F[0], R[1] + F[1], R[2] + F[2]];
     var m = produitVectoriel([P[0] - O[0], P[1] - O[1], P[2] - O[2]], F);
-    echelleF += norme(F); echelleM += norme(m);
+    /* Échelle = plus grande norme en jeu (une somme déborderait à 1e308). */
+    echelleF = Math.max(echelleF, norme(F));
+    echelleM = Math.max(echelleM, norme(m));
     M = [M[0] + m[0], M[1] + m[1], M[2] + m[2]];
   });
-  var invariant = R[0] * M[0] + R[1] * M[1] + R[2] * M[2];
   var nR = norme(R), nM = norme(M);
+  /* Invariant via vecteurs unitaires : R·M direct déborde aux extrêmes.
+     Infinity seulement si la vraie valeur dépasse le max flottant. */
+  var cosInvariant = (nR > 0 && nM > 0)
+    ? (R[0] / nR) * (M[0] / nM) + (R[1] / nR) * (M[1] / nM) +
+      (R[2] / nR) * (M[2] / nM)
+    : 0;
+  var invariant = cosInvariant * nR * nM;
   /* Seuils relatifs aux normes en jeu : de petites forces ne doivent pas
      être classées glisseur par un seuil absolu. */
   var rNul = nR <= 1e-12 * echelleF, mNul = nM <= 1e-12 * echelleM;
   var type = rNul && mNul ? 'nul'
     : rNul ? 'couple'
-    : Math.abs(invariant) <= 1e-9 * nR * nM ? 'glisseur' : 'quelconque';
+    : Math.abs(cosInvariant) <= 1e-9 ? 'glisseur' : 'quelconque';
   var res = { resultante: R, normeResultante: nR, moment: M,
     normeMoment: nM, point: O, invariant: invariant, type: type };
   if (pointTransport !== undefined) {
