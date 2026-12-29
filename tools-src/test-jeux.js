@@ -706,6 +706,19 @@ test('intermédiaire 16x16 : premier clic sûr, 40 mines', function () {
   egal(demineur.compter(grille, function (c) { return c.mine; }), 40);
 });
 
+console.log('Clavier');
+test('Ctrl/Meta/Alt laissés au navigateur dans les 4 jeux', function () {
+  /* Handlers DOM non exportés : on vérifie la garde dans les sources.
+     Sans elle, Ctrl+C mettait la pièce Tetris en réserve, Ctrl+P
+     bloquait l impression, Ctrl+F posait un drapeau au démineur. */
+  var fs = require('fs'), path = require('path');
+  ['sudoku.js', 'tetris.js', 'demineur.js', 'echecs.js'].forEach(function (f) {
+    var src = fs.readFileSync(path.join(__dirname, f), 'utf8');
+    vrai(src.indexOf('ev.ctrlKey || ev.metaKey || ev.altKey') >= 0,
+      'garde modificateurs absente de ' + f);
+  });
+});
+
 console.log('');
 console.log(passes + ' tests réussis, ' + echoues + ' échoués');
 process.exit(echoues ? 1 : 0);

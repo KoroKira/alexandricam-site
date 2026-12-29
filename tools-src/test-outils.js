@@ -51,6 +51,11 @@ assert.ok(diesel > 0 && diesel < outils.rendementOtto(18));
 /* Diesel impossible : ρ=2 fixe doit rester < r. */
 assert.throws(() => outils.rendementDiesel(1.1), RangeError);
 assert.throws(() => outils.rendementDiesel(2), RangeError);
+/* Diesel à gamma énorme : tend vers 1, jamais NaN (domaine logarithmique). */
+proche(outils.rendementDiesel(18, 1.4, 2),
+  1 - (2 ** 1.4 - 1) / (1.4 * 1 * 18 ** 0.4), 1e-12);
+assert.strictEqual(outils.rendementDiesel(18, 1e308, 2), 1);
+assert.ok(Number.isFinite(outils.rendementDiesel(18, 1000, 2)));
 const reel = outils.rendement({ type: 'reel', tc: 226.85, tf: 26.85, taux: 20 });
 proche(reel.ratioCarnot, 0.5, 1e-9);
 console.log(`Carnot 500/300 K = 40 % ; Otto r=10 = ${(outils.rendementOtto(10) * 100).toFixed(2)} % ; Diesel r=18 = ${(diesel * 100).toFixed(2)} %`);
