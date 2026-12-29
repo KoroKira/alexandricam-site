@@ -712,6 +712,9 @@ if (typeof document !== 'undefined') {
 
     /* Flèches : déplacer le focus de case en case (Entrée/Espace joue). */
     elPlateau.addEventListener('keydown', function (ev) {
+      /* Ctrl/Meta/Alt : raccourcis du navigateur ou du système,
+         jamais le jeu. */
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
       if (ev.key === 'Escape' && annulerPromotion()) {
         ev.preventDefault(); return;
       }
