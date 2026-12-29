@@ -235,6 +235,9 @@ if (typeof document !== 'undefined') {
     });
     /* Flèches : déplacer le focus ; F : drapeau sur la case focalisée. */
     elGrille.addEventListener('keydown', function (ev) {
+      /* Ctrl/Meta/Alt : raccourcis du navigateur (Ctrl+F chercher),
+         jamais le jeu. */
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
       var btn = ev.target.closest('.dem-cell');
       if (!btn) return;
       var x = Number(btn.dataset.x), y = Number(btn.dataset.y);

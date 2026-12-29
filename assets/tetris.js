@@ -592,6 +592,9 @@ if (typeof document !== 'undefined') {
     var majSeule = false;
     if (section) section.addEventListener('keydown', function (ev) {
       if (!demarree) return;
+      /* Ctrl/Meta/Alt : raccourcis du navigateur ou du système
+         (Ctrl+C copier, Ctrl+P imprimer), jamais le jeu. */
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) { majSeule = false; return; }
       var touche = ev.key;
       if (touche === 'Shift') { majSeule = !ev.repeat; return; }
       majSeule = false;
