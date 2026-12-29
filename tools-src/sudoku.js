@@ -408,6 +408,9 @@ if (typeof document !== 'undefined') {
 
     function chiffreClavier(ev) { return chiffreClavierSudoku(ev); }
     function clavier(ev) {
+      /* Ctrl/Meta/Alt : raccourcis du navigateur ou du système
+         (copier, imprimer, changer d'onglet), jamais le jeu. */
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
       if (ev.key === 'Escape') {
         var avant = selection;
         selection = -1; dessiner();

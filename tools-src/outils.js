@@ -140,8 +140,22 @@ function rendementDiesel(tauxCompression, gamma, rho) {
   if (rho >= tauxCompression) throw new RangeError(
     "Cycle Diesel impossible : le taux d'injection ρ (" + rho +
     ") doit rester inférieur au taux de compression r (" + tauxCompression + ").");
-  return 1 - (Math.pow(rho, gamma) - 1) /
-    (gamma * (rho - 1) * Math.pow(tauxCompression, gamma - 1));
+  /* Domaine logarithmique : à gamma énorme, rho^gamma et r^(gamma-1)
+     débordaient tous deux et le quotient valait NaN au lieu de tendre
+     vers 0 (rendement vers 1). log(rho^gamma - 1) sans débordement. */
+  var x = gamma * Math.log(rho);
+  var logTerme;
+  if (x > 36) {
+    /* Termes en gamma regroupés : gamma·(ln rho - ln r), négatif car
+       rho < r, donc jamais d'Infini moins Infini même à gamma = 1e308. */
+    logTerme = gamma * (Math.log(rho) - Math.log(tauxCompression)) +
+      Math.log(tauxCompression) - Math.log(gamma) - Math.log(rho - 1) +
+      Math.log1p(-Math.exp(-x));
+  } else {
+    logTerme = Math.log(Math.expm1(x)) - Math.log(gamma) -
+      Math.log(rho - 1) - (gamma - 1) * Math.log(tauxCompression);
+  }
+  return 1 - Math.exp(logTerme);
 }
 /** type : 'carnot' | 'otto' | 'diesel' | 'reel'.
  *  Pour 'reel', taux = rendement réel mesuré en % ; on le compare à Carnot.
